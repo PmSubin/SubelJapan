@@ -24,6 +24,7 @@
  *  - g71: Bao nhiêu tuổi? なんさい・おいくつ・なんねんせい (chặng 2 · Giới thiệu bản thân)
  *  - g72: Đến nhà người khác chơi おじゃまします・いらっしゃい・しつれいします (chặng 1 · Chào hỏi)
  *  - g73: Vừa… vừa… 〜ながら (chặng 7 · Một ngày của tôi)
+ *  - g74: Phải làm… 〜なければ なりません・〜なくても いいです (chặng 11 · Nhờ vả & xin phép)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -941,6 +942,42 @@ window.SJ = window.SJ || {};
         { sit: 'Thấy em trai vừa đi bộ vừa cắm mặt vào điện thoại, bạn nhắc em:', a: 3, wrong: [['スマホを みながら あるいて ください。', 'sumaho o minagara aruite kudasai.'], ['あるきますながら スマホを みないで ください。', 'arukimasu nagara sumaho o minaide kudasai.']] },
         { sit: 'Bạn muốn rủ bạn Nhật vào quán, vừa uống trà vừa nói chuyện:', a: 7, wrong: [['おちゃを のみながら はなしましたか。', 'ocha o nominagara hanashimashita ka?'], ['おちゃを のんで ながら はなしましょう。', 'ocha o nonde nagara hanashimashou.']] },
         { q: 'だいがくせいですか。', qr: 'daigakusei desu ka?', qv: 'Người mới quen hỏi bạn có phải sinh viên không — bạn vừa đi làm vừa học đại học.', a: 6, wrong: [['はい、はたらいて ながら だいがくで べんきょうして います。', 'hai, hataraite nagara daigaku de benkyou shite imasu.'], ['はい、だいがくで はたらきながら います。', 'hai, daigaku de hatarakinagara imasu.']] },
+      ],
+    },
+    g74: {
+      title: 'Phải làm…', jp: '〜なければ なりません', icon: 'alarm',
+      goal: 'Nói việc mình phải làm bằng 〜なければ なりません, hỏi "có phải… không?" và đáp "không cần đâu" bằng 〜なくても いいです',
+      pattern: { parts: [['Động từ dạng ない bỏ い (のまな・おきな…)', 'v'], ['ければ', 'p', 'kereba'], ['なりません', 'e', 'narimasen']], mean: 'Phải … (việc bắt buộc, không làm không được)' },
+      points: [
+        'Muốn nói <b>"phải làm…"</b>: lấy <b>dạng ない</b> (đã gặp ở bài <span class="jp">〜ないで ください</span>), bỏ <b>い</b> cuối rồi thêm <b class="jp">ければ なりません</b>: <span class="jp">のまない → <b>のまなければ なりません</b></span> = phải uống.',
+        'Ôn lại vài dạng ない: <span class="jp">のみます → のまない</span> (uống), <span class="jp">かえります → かえらない</span> (về), <span class="jp">ぬぎます → ぬがない</span> (cởi), <span class="jp">だします → ださない</span> (nộp), <span class="jp">いきます → いかない</span> (đi). Động từ như <span class="jp">おきます</span>, <span class="jp">たべます</span> chỉ cần bỏ ます thêm ない: <span class="jp">おきない</span>. Đặc biệt: <b class="jp">します → しない</b>, <b class="jp">きます → こない</b>.',
+        'Hỏi <b>"có phải… không?"</b>: thêm <b class="jp">か</b>: <span class="jp">ぬがなければ なりませんか</span>. Trả lời <b>"không cần đâu"</b>: dạng ない bỏ い + <b class="jp">くても いいです</b>: <span class="jp">ぬがなくても いいです</span> = không cởi cũng được.',
+        'Nói chuyện với bạn bè, người Nhật hay rút gọn <span class="jp">〜なければ</span> thành <b class="jp">〜なきゃ</b>: <span class="jp">もう かえらなきゃ</span> (phải về thôi). Nghe được là đủ, khi nói lịch sự cứ dùng <span class="jp">〜なければ なりません</span>.',
+      ],
+      tip: 'Vào nhà người Nhật, chùa hay nhiều quán ăn kiểu Nhật, bạn <b>phải cởi giày</b> ở bậc cửa (<span class="jp">げんかん</span>) rồi xỏ dép đi trong nhà. Ở Nhật còn phải <b>phân loại rác</b> (<span class="jp">ごみの ぶんべつ</span>) theo ngày: hôm đổ rác cháy được, hôm đổ chai lọ… nhớ xem lịch của phường nhé!',
+      ex: [
+        { j: 'まいにち |くすり|を |のまなければ |なりません。', r: 'mainichi|kusuri|o|nomanakereba|narimasen', v: 'Mỗi ngày tôi phải uống thuốc.', k: '毎日薬を飲まなければなりません。' },
+        { j: 'あした |はやく |おきなければ |なりません。', r: 'ashita|hayaku|okinakereba|narimasen', v: 'Ngày mai tôi phải dậy sớm.', k: '明日早く起きなければなりません。' },
+        { j: 'しゅくだい|を |しなければ |なりません。', r: 'shukudai|o|shinakereba|narimasen', v: 'Tôi phải làm bài tập về nhà.', k: '宿題をしなければなりません。' },
+        { j: 'もう |かえらなければ |なりません。', r: 'mou|kaeranakereba|narimasen', v: 'Tôi phải về rồi.', k: 'もう帰らなければなりません。' },
+        { j: 'くつ|を |ぬがなければ |なりませんか。', r: 'kutsu|o|nuganakereba|narimasen ka', v: 'Có phải cởi giày không ạ?', k: '靴を脱がなければなりませんか。' },
+        { j: 'はい、|ここ|で |ぬいで |ください。', r: 'hai,|koko|de|nuide|kudasai', v: 'Vâng, bạn cởi giày ở đây nhé.', k: 'はい、ここで脱いでください。' },
+        { j: 'いいえ、|ぬがなくても |いいです。', r: 'iie,|nuganakute mo|ii desu', v: 'Không, không cần cởi đâu.', k: 'いいえ、脱がなくてもいいです。' },
+        { j: 'きんようび|までに |レポート|を |ださなければ |なりません。', r: 'kin\'youbi|made ni|repooto|o|dasanakereba|narimasen', v: 'Tôi phải nộp báo cáo trước thứ Sáu.', k: '金曜日までにレポートを出さなければなりません。' },
+        { j: 'あした|は |がっこう|に |いかなくても |いいです。', r: 'ashita|wa|gakkou|ni|ikanakute mo|ii desu', v: 'Ngày mai không cần đến trường.', k: '明日は学校に行かなくてもいいです。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['のみなければ', 'のまないければ'], why: '<span class="jp">のみます</span> → dạng ない <span class="jp">のまない</span> → bỏ い + ければ: <b class="jp">のまなければ</b>.' },
+        { ex: 1, tok: 2, wrong: ['おきければ', 'おきますければ'], why: '<span class="jp">おきます</span> → <span class="jp">おきない</span> → <b class="jp">おきなければ</b> なりません.' },
+        { ex: 2, tok: 2, wrong: ['しないければ', 'すなければ'], why: '<span class="jp">します</span> → <span class="jp">しない</span> → bỏ い: <b class="jp">しなければ</b>. Đừng giữ lại い.' },
+        { ex: 6, tok: 1, wrong: ['ぬがなければ', 'ぬいでも'], why: '<b>Không cần</b> làm → <b class="jp">〜なくても いいです</b>: <span class="jp">ぬがなくても いいです</span>. (<span class="jp">ぬいでも いいです</span> = cởi ra cũng được)' },
+        { ex: 8, tok: 3, wrong: ['いきなくても', 'いかなければ'], why: '<span class="jp">いきます</span> → dạng ない <span class="jp">いかない</span> → <b class="jp">いかなくても</b> いいです = không đi cũng được.' },
+      ],
+      talk: [
+        { sit: 'Đến nhà bạn Nhật chơi, bạn không biết có phải cởi giày không. Bạn hỏi:', a: 4, wrong: [['くつを ぬがないで ください。', 'kutsu o nuganaide kudasai.'], ['くつを ぬぎなければ なりませんか。', 'kutsu o nuginakereba narimasen ka?']] },
+        { q: 'もう かえりますか。', qr: 'mou kaerimasu ka?', qv: 'Đã 9 giờ tối, bạn Nhật hỏi bạn về rồi à — bạn phải về thật rồi.', a: 3, wrong: [['もう かえらなくても いいです。', 'mou kaeranakute mo ii desu.'], ['もう かえりなければ なりません。', 'mou kaerinakereba narimasen.']] },
+        { q: 'こんばん いっしょに えいがを みませんか。', qr: 'konban issho ni eiga o mimasen ka?', qv: 'Bạn rủ tối nay đi xem phim, nhưng bạn còn phải làm bài tập.', a: 2, wrong: [['しゅくだいを しなくても いいです。', 'shukudai o shinakute mo ii desu.'], ['しゅくだいを しないければ なりません。', 'shukudai o shinaikereba narimasen.']] },
+        { q: 'あした、がっこうに いかなければ なりませんか。', qr: 'ashita, gakkou ni ikanakereba narimasen ka?', qv: 'Em hỏi ngày mai có phải đến trường không — mai là ngày nghỉ.', a: 8, wrong: [['あしたは がっこうに いかなければ なりません。', 'ashita wa gakkou ni ikanakereba narimasen.'], ['あしたは がっこうに いきなくても いいです。', 'ashita wa gakkou ni ikinakute mo ii desu.']] },
       ],
     },
   });
