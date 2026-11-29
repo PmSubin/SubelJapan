@@ -25,6 +25,7 @@
  *  - g72: Đến nhà người khác chơi おじゃまします・いらっしゃい・しつれいします (chặng 1 · Chào hỏi)
  *  - g73: Vừa… vừa… 〜ながら (chặng 7 · Một ngày của tôi)
  *  - g74: Phải làm… 〜なければ なりません・〜なくても いいです (chặng 11 · Nhờ vả & xin phép)
+ *  - g75: Làm xong… rồi mới… 〜てから (chặng 8 · Đã làm gì & rủ nhau)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -978,6 +979,42 @@ window.SJ = window.SJ || {};
         { q: 'もう かえりますか。', qr: 'mou kaerimasu ka?', qv: 'Đã 9 giờ tối, bạn Nhật hỏi bạn về rồi à — bạn phải về thật rồi.', a: 3, wrong: [['もう かえらなくても いいです。', 'mou kaeranakute mo ii desu.'], ['もう かえりなければ なりません。', 'mou kaerinakereba narimasen.']] },
         { q: 'こんばん いっしょに えいがを みませんか。', qr: 'konban issho ni eiga o mimasen ka?', qv: 'Bạn rủ tối nay đi xem phim, nhưng bạn còn phải làm bài tập.', a: 2, wrong: [['しゅくだいを しなくても いいです。', 'shukudai o shinakute mo ii desu.'], ['しゅくだいを しないければ なりません。', 'shukudai o shinaikereba narimasen.']] },
         { q: 'あした、がっこうに いかなければ なりませんか。', qr: 'ashita, gakkou ni ikanakereba narimasen ka?', qv: 'Em hỏi ngày mai có phải đến trường không — mai là ngày nghỉ.', a: 8, wrong: [['あしたは がっこうに いかなければ なりません。', 'ashita wa gakkou ni ikanakereba narimasen.'], ['あしたは がっこうに いきなくても いいです。', 'ashita wa gakkou ni ikinakute mo ii desu.']] },
+      ],
+    },
+    g75: {
+      title: 'Làm xong… rồi mới…', jp: '〜てから', icon: 'refresh',
+      goal: 'Kể hai việc theo thứ tự bằng động từ dạng て + から: làm bài tập xong rồi mới đi chơi, xem phim xong rồi đi ăn',
+      pattern: { parts: [['Việc làm trước: động từ dạng て (たべて・して…)', 'v'], ['から', 'p', 'kara'], ['Việc làm sau', 'n'], ['ます', 'e', 'masu']], mean: 'Làm (việc trước) xong rồi (mới) làm (việc sau)' },
+      points: [
+        '<b class="jp">〜てから</b> = <b>làm … xong rồi mới …</b>. Cách ghép: động từ <b>dạng て</b> (đã gặp ở bài <span class="jp">〜て ください</span>) rồi thêm <b class="jp">から</b>: <span class="jp">たべます → たべて → <b>たべてから</b></span>.',
+        'Ôn lại vài dạng て: <span class="jp">みます → みて</span>, <span class="jp">あびます → あびて</span>, <span class="jp">します → して</span>, <span class="jp">あらいます → あらって</span>, <span class="jp">かえります → かえって</span>, <span class="jp">おわります → おわって</span>, <span class="jp">やすみます → やすんで</span>.',
+        'Thì của cả câu nằm ở <b>việc sau</b>: <span class="jp">たべてから ねます</span> (sẽ…), <span class="jp">たべてから ねました</span> (đã…), <span class="jp">たべてから いきましょう</span> (cùng… nhé), <span class="jp">〜てから 〜ませんか</span> (rủ nhau). Việc trước luôn giữ nguyên dạng て.',
+        'Cẩn thận đừng nhầm với <span class="jp">から</span> = "vì": <span class="jp">たべ<b>ます</b>から</span> = vì ăn. Còn <span class="jp">たべ<b>て</b>から</span> = ăn xong rồi. Với danh từ thì dùng <span class="jp">〜の あとで</span> (bài trước): <span class="jp">しょくじの あとで</span> = sau bữa ăn.',
+      ],
+      tip: 'Đi tắm suối nước nóng (<span class="jp">おんせん</span>) ở Nhật, bạn phải <b>tắm sạch người trước rồi mới vào bồn</b>: <span class="jp">からだを あらってから おふろに はいります</span>. Còn đến nhà người Nhật, trước bữa ăn mọi người hay nhắc nhau <span class="jp">てを あらってから たべましょう</span> rồi cùng nói <span class="jp">いただきます</span>.',
+      ex: [
+        { j: 'しゅくだい|を |してから |あそびます。', r: 'shukudai|o|shite kara|asobimasu', v: 'Mình làm bài tập xong rồi mới đi chơi.', k: '宿題をしてから遊びます。' },
+        { j: 'て|を |あらってから |たべましょう。', r: 'te|o|aratte kara|tabemashou', v: 'Rửa tay xong rồi hãy ăn nhé.', k: '手を洗ってから食べましょう。' },
+        { j: 'シャワー|を |あびてから |ねます。', r: 'shawaa|o|abite kara|nemasu', v: 'Mình tắm xong rồi đi ngủ.', k: 'シャワーを浴びてから寝ます。' },
+        { j: 'うち|に |かえってから |なに|を |しますか。', r: 'uchi|ni|kaette kara|nani|o|shimasu ka', v: 'Về đến nhà rồi bạn làm gì?', k: '家に帰ってから何をしますか。' },
+        { j: 'ばんごはん|を |たべてから |テレビ|を |みます。', r: 'bangohan|o|tabete kara|terebi|o|mimasu', v: 'Ăn tối xong mình xem tivi.', k: '晩ご飯を食べてからテレビを見ます。' },
+        { j: 'きのう|は |しごと|が |おわってから |ともだち|に |あいました。', r: 'kinou|wa|shigoto|ga|owatte kara|tomodachi|ni|aimashita', v: 'Hôm qua làm xong việc, mình đi gặp bạn.', k: '昨日は仕事が終わってから友達に会いました。' },
+        { j: 'ちょっと |やすんでから |また |はじめましょう。', r: 'chotto|yasunde kara|mata|hajimemashou', v: 'Nghỉ một chút rồi mình bắt đầu lại nhé.', k: 'ちょっと休んでからまた始めましょう。' },
+        { j: 'でんわ|を |してから |いきます。', r: 'denwa|o|shite kara|ikimasu', v: 'Mình gọi điện trước rồi mới đi.', k: '電話をしてから行きます。' },
+        { j: 'えいが|を |みてから |しょくじ|を |しませんか。', r: 'eiga|o|mite kara|shokuji|o|shimasen ka', v: 'Xem phim xong mình đi ăn nhé?', k: '映画を見てから食事をしませんか。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['しますから', 'したから'], why: 'Làm bài tập <b>xong rồi</b> mới chơi → dạng て + から: <b class="jp">してから</b>. (<span class="jp">しますから</span> = vì làm)' },
+        { ex: 1, tok: 2, wrong: ['あらいてから', 'あらいますから'], why: '<span class="jp">あらいます</span> → dạng て <span class="jp">あらって</span> → <b class="jp">あらってから</b>.' },
+        { ex: 2, tok: 2, wrong: ['あびってから', 'あびたから'], why: '<span class="jp">あびます</span> chỉ cần bỏ ます thêm て: <span class="jp">あびて</span> → <b class="jp">あびてから</b>.' },
+        { ex: 6, tok: 1, wrong: ['やすみてから', 'やすんだから'], why: '<span class="jp">やすみます</span> → dạng て <span class="jp">やすんで</span> → <b class="jp">やすんでから</b> = nghỉ xong rồi.' },
+        { ex: 8, tok: 2, wrong: ['みってから', 'みますから'], why: '<span class="jp">みます</span> → <span class="jp">みて</span> → <b class="jp">みてから</b>: xem phim xong rồi.' },
+      ],
+      talk: [
+        { q: 'うちに かえってから なにを しますか。', qr: 'uchi ni kaette kara nani o shimasu ka?', qv: 'Bạn Nhật hỏi về nhà rồi bạn làm gì — bạn ăn tối xong thì xem tivi.', a: 4, wrong: [['ばんごはんを たべますから テレビを みます。', 'bangohan o tabemasu kara terebi o mimasu.'], ['ばんごはんを たべりてから テレビを みます。', 'bangohan o taberite kara terebi o mimasu.']] },
+        { sit: 'Em nhỏ vừa đi chơi về định bốc bánh ăn ngay, bạn nhắc em rửa tay trước:', a: 1, wrong: [['てを あらいてから たべましょう。', 'te o araite kara tabemashou.'], ['たべてから てを あらいましょう。', 'tabete kara te o araimashou.']] },
+        { sit: 'Cuối tuần, bạn muốn rủ bạn Nhật xem phim xong rồi cùng đi ăn:', a: 8, wrong: [['えいがを みますから しょくじを しませんか。', 'eiga o mimasu kara shokuji o shimasen ka?'], ['えいがを みってから しょくじを しませんか。', 'eiga o mitte kara shokuji o shimasen ka?']] },
+        { q: 'きのう なにを しましたか。', qr: 'kinou nani o shimashita ka?', qv: 'Bạn Nhật hỏi hôm qua bạn làm gì — làm xong việc, bạn đã đi gặp bạn bè.', a: 5, wrong: [['しごとが おわってから ともだちに あいます。', 'shigoto ga owatte kara tomodachi ni aimasu.'], ['しごとが おわりてから ともだちに あいました。', 'shigoto ga owarite kara tomodachi ni aimashita.']] },
       ],
     },
   });
