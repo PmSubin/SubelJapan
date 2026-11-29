@@ -23,6 +23,7 @@
  *  - g70: Sách gì? Hàng nước nào? なんの・どこの (chặng 3 · Đồ vật)
  *  - g71: Bao nhiêu tuổi? なんさい・おいくつ・なんねんせい (chặng 2 · Giới thiệu bản thân)
  *  - g72: Đến nhà người khác chơi おじゃまします・いらっしゃい・しつれいします (chặng 1 · Chào hỏi)
+ *  - g73: Vừa… vừa… 〜ながら (chặng 7 · Một ngày của tôi)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -904,6 +905,42 @@ window.SJ = window.SJ || {};
         { q: 'おちゃを どうぞ。', qr: 'ocha o douzo.', qv: 'Chủ nhà đã rót trà, đặt cốc trước mặt bạn.', a: 6, wrong: [2, ['ごちそうさまでした。', 'gochisousama deshita.']] },
         { sit: 'Trời đã tối, bạn muốn xin phép ra về:', a: 7, wrong: [2, ['いってきます。', 'ittekimasu.']] },
         { sit: 'Ra đến cửa, bạn cúi chào cảm ơn gia đình đã cho mình đến chơi:', a: 8, wrong: [2, 0] },
+      ],
+    },
+    g73: {
+      title: 'Vừa… vừa…', jp: '〜ながら', icon: 'headphones',
+      goal: 'Nói hai việc mình làm cùng một lúc bằng động từ bỏ ます + ながら: vừa nghe nhạc vừa học, vừa uống trà vừa nói chuyện',
+      pattern: { parts: [['Việc phụ: động từ bỏ ます (きき・のみ…)', 'v'], ['ながら', 'p', 'nagara'], ['Việc chính (べんきょう し…)', 'n'], ['ます', 'e', 'masu']], mean: 'Vừa (làm việc phụ) vừa (làm việc chính)' },
+      points: [
+        '<b class="jp">〜ながら</b> = <b>vừa … vừa …</b>: một người làm hai việc cùng lúc. Cách ghép: động từ <b>bỏ ます</b> rồi thêm <b class="jp">ながら</b>: <span class="jp">ききます → <b>ききながら</b></span>, <span class="jp">のみます → のみながら</span>, <span class="jp">みます → みながら</span>, <span class="jp">します → しながら</span>.',
+        'Việc đứng <b>sau</b> mới là việc <b>chính</b>: <span class="jp">おんがくを ききながら べんきょうします</span> = mình đang học bài là chính, nhạc chỉ là nghe kèm. Đuôi câu cũng nằm ở việc chính: <span class="jp">〜ながら べんきょうしました</span> (đã…), <span class="jp">〜ながら はなしましょう</span> (cùng… nhé), <span class="jp">〜ながら 〜ないで ください</span> (xin đừng…).',
+        'Đừng ghép ながら vào dạng ます hay dạng て: nói <span class="jp">ききながら</span>, không nói <span class="jp">ききますながら</span> hay <span class="jp">きいてながら</span>.',
+        'ながら cũng dùng cho hai việc làm song song trong <b>một thời gian dài</b>: <span class="jp">はたらきながら だいがくで べんきょうして います</span> = vừa đi làm vừa học đại học. Lưu ý: cả hai việc phải do <b>cùng một người</b> làm.',
+      ],
+      tip: 'Người Nhật có hẳn một từ <span class="jp">ながらスマホ</span> = vừa làm việc khác vừa nhìn điện thoại. Ở Nhật, vừa đạp xe vừa dùng điện thoại là <b>phạm luật</b>, có thể bị phạt nặng đấy! Ở nhà ga cũng hay có biển nhắc <span class="jp">あるきながら スマホを みないで ください</span>.',
+      ex: [
+        { j: 'おんがく|を |ききながら |べんきょうします。', r: 'ongaku|o|kikinagara|benkyou shimasu', v: 'Mình vừa nghe nhạc vừa học bài.', k: '音楽を聞きながら勉強します。' },
+        { j: 'コーヒー|を |のみながら |しんぶん|を |よみます。', r: 'koohii|o|nominagara|shinbun|o|yomimasu', v: 'Bố vừa uống cà phê vừa đọc báo.', k: 'コーヒーを飲みながら新聞を読みます。' },
+        { j: 'テレビ|を |みながら |ごはん|を |たべます。', r: 'terebi|o|minagara|gohan|o|tabemasu', v: 'Mình vừa xem tivi vừa ăn cơm.', k: 'テレビを見ながらご飯を食べます。' },
+        { j: 'あるきながら |スマホ|を |みないで |ください。', r: 'arukinagara|sumaho|o|minaide|kudasai', v: 'Xin đừng vừa đi vừa nhìn điện thoại.', k: '歩きながらスマホを見ないでください。' },
+        { j: 'うた|を |うたいながら |シャワー|を |あびます。', r: 'uta|o|utainagara|shawaa|o|abimasu', v: 'Mình vừa hát vừa tắm.', k: '歌を歌いながらシャワーを浴びます。' },
+        { j: 'いつも |なに|を |しながら |べんきょうしますか。', r: 'itsumo|nani|o|shinagara|benkyou shimasu ka', v: 'Bạn thường vừa làm gì vừa học bài?', k: 'いつも何をしながら勉強しますか。' },
+        { j: 'はい、|はたらきながら |だいがく|で |べんきょうして |います。', r: 'hai,|hatarakinagara|daigaku|de|benkyou shite|imasu', v: 'Vâng, mình vừa đi làm vừa học đại học.', k: 'はい、働きながら大学で勉強しています。' },
+        { j: 'おちゃ|を |のみながら |はなしましょう。', r: 'ocha|o|nominagara|hanashimashou', v: 'Mình vừa uống trà vừa nói chuyện nhé.', k: 'お茶を飲みながら話しましょう。' },
+        { j: 'ラジオ|を |ききながら |うんてんします。', r: 'rajio|o|kikinagara|unten shimasu', v: 'Anh ấy vừa nghe radio vừa lái xe.', k: 'ラジオを聞きながら運転します。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['ききますながら', 'きいてながら'], why: 'Động từ <b>bỏ ます</b> rồi thêm ながら: <span class="jp">ききます → <b>ききながら</b></span>. Không ghép ながら vào dạng ます hay dạng て.' },
+        { ex: 1, tok: 2, wrong: ['のみますながら', 'のんで'], why: '<span class="jp">のみます</span> bỏ ます → <b class="jp">のみながら</b> (vừa uống…).' },
+        { ex: 3, tok: 0, wrong: ['あるいて', 'あるきたり'], why: 'Hai việc diễn ra <b>cùng lúc</b> (vừa đi vừa nhìn điện thoại) → <b class="jp">あるきながら</b>. (<span class="jp">あるいて</span> = đi bộ rồi…, <span class="jp">あるきたり</span> = lúc thì đi bộ…)' },
+        { ex: 5, tok: 3, wrong: ['しますながら', 'するながら'], why: '<span class="jp">します</span> bỏ ます → <b class="jp">しながら</b>.' },
+        { ex: 2, tok: 2, wrong: ['みますながら', 'みたり'], why: '<span class="jp">みます</span> bỏ ます → <b class="jp">みながら</b>: vừa xem tivi vừa ăn.' },
+      ],
+      talk: [
+        { q: 'いつも なにを しながら べんきょうしますか。', qr: 'itsumo nani o shinagara benkyou shimasu ka?', qv: 'Bạn Nhật hỏi bạn thường vừa làm gì vừa học — bạn hay vừa nghe nhạc vừa học.', a: 0, wrong: [['おんがくを ききますながら べんきょうします。', 'ongaku o kikimasu nagara benkyou shimasu.'], ['おんがくを きいて ながら べんきょうします。', 'ongaku o kiite nagara benkyou shimasu.']] },
+        { sit: 'Thấy em trai vừa đi bộ vừa cắm mặt vào điện thoại, bạn nhắc em:', a: 3, wrong: [['スマホを みながら あるいて ください。', 'sumaho o minagara aruite kudasai.'], ['あるきますながら スマホを みないで ください。', 'arukimasu nagara sumaho o minaide kudasai.']] },
+        { sit: 'Bạn muốn rủ bạn Nhật vào quán, vừa uống trà vừa nói chuyện:', a: 7, wrong: [['おちゃを のみながら はなしましたか。', 'ocha o nominagara hanashimashita ka?'], ['おちゃを のんで ながら はなしましょう。', 'ocha o nonde nagara hanashimashou.']] },
+        { q: 'だいがくせいですか。', qr: 'daigakusei desu ka?', qv: 'Người mới quen hỏi bạn có phải sinh viên không — bạn vừa đi làm vừa học đại học.', a: 6, wrong: [['はい、はたらいて ながら だいがくで べんきょうして います。', 'hai, hataraite nagara daigaku de benkyou shite imasu.'], ['はい、だいがくで はたらきながら います。', 'hai, daigaku de hatarakinagara imasu.']] },
       ],
     },
   });
