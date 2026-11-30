@@ -27,6 +27,7 @@
  *  - g74: Phải làm… 〜なければ なりません・〜なくても いいです (chặng 11 · Nhờ vả & xin phép)
  *  - g75: Làm xong… rồi mới… 〜てから (chặng 8 · Đã làm gì & rủ nhau)
  *  - g76: Sở thích của bạn là gì? しゅみは 〜ことです (chặng 10 · Thích & muốn)
+ *  - g77: Quá… rồi! 〜すぎます (chặng 9 · Miêu tả)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1052,6 +1053,42 @@ window.SJ = window.SJ || {};
         { sit: 'Lần đầu gặp ông của bạn Nhật, bạn muốn hỏi thật lịch sự về sở thích của ông:', a: 7, wrong: [['ごしゅみは どこですか。', 'goshumi wa doko desu ka?'], ['ごしゅみを なんですか。', 'goshumi o nan desu ka?']] },
         { q: 'しゅみは なんですか。', qr: 'shumi wa nan desu ka?', qv: 'Cô giáo hỏi sở thích — bạn hay mang máy ảnh đi chụp khắp nơi.', a: 3, wrong: [['しゅみは しゃしんを とって ことです。', 'shumi wa shashin o totte koto desu.'], ['しゅみは しゃしんが とります。', 'shumi wa shashin ga torimasu.']] },
         { q: 'えいがを みる ことが すきです。', qr: 'eiga o miru koto ga suki desu.', qv: 'Bạn Nhật kể thích xem phim — bạn cũng vậy.', a: 8, wrong: [['わたしも えいがを みます ことが すきです。', 'watashi mo eiga o mimasu koto ga suki desu.'], ['わたしは えいがを みる ことです。', 'watashi wa eiga o miru koto desu.']] },
+      ],
+    },
+    g77: {
+      title: 'Quá… rồi!', jp: '〜すぎます', icon: 'tummy',
+      goal: 'Nói "quá đắt, quá cay, ăn quá nhiều…" bằng 〜すぎます với tính từ い, tính từ な và động từ',
+      pattern: { parts: [['Cái gì / mình', 'n'], ['は', 'p', 'wa'], ['Tính từ / động từ bỏ đuôi', 'a'], ['すぎます', 'v', 'sugimasu']], mean: '(Cái đó) quá … / (mình) làm … quá nhiều' },
+      points: [
+        '<b class="jp">すぎます</b> = "quá mức", dùng khi thấy <b>nhiều hơn mức vừa phải</b> và thường hơi phàn nàn một chút. Nó đứng sau tính từ hoặc động từ đã bỏ đuôi.',
+        'Tính từ い: bỏ <b class="jp">い</b> rồi thêm すぎます. <span class="jp">たかい → <b>たか</b>すぎます</span> (quá đắt), <span class="jp">からい → <b>から</b>すぎます</span> (quá cay), <span class="jp">おおきい → <b>おおき</b>すぎます</span> (quá to). Tính từ な: chỉ cần thêm すぎます, không có な: <span class="jp">かんたん → かんたんすぎます</span> (quá dễ).',
+        'Động từ: bỏ <b class="jp">ます</b> rồi thêm すぎます. <span class="jp">たべます → たべ<b>すぎます</b></span> (ăn quá nhiều), <span class="jp">のみます → のみすぎます</span> (uống quá nhiều), <span class="jp">します → しすぎます</span>. Kể chuyện đã qua thì dùng <b class="jp">〜すぎました</b>: <span class="jp">きのう たべすぎました</span>.',
+        'すぎます cũng biến đổi như động từ bình thường: dạng て <b class="jp">〜すぎて</b> = "quá … nên…" (<span class="jp">あつすぎて のめません</span> = nóng quá nên không uống được), và <b class="jp">〜すぎないで ください</b> = xin đừng … quá nhiều.',
+      ],
+      tip: 'Ở cửa hàng Nhật, muốn chê đồ đắt mà vẫn lịch sự thì nói nhẹ nhàng <span class="jp">ちょっと たかすぎますね</span> rồi hỏi <span class="jp">もう すこし やすいのは ありますか</span>. Thêm <span class="jp">ちょっと</span> (hơi, một chút) phía trước làm câu mềm hơn rất nhiều!',
+      ex: [
+        { j: 'この |くつ|は |たかすぎます。', r: 'kono|kutsu|wa|takasugimasu', v: 'Đôi giày này đắt quá.', k: 'この靴は高すぎます。' },
+        { j: 'この |カレー|は |からすぎます。', r: 'kono|karee|wa|karasugimasu', v: 'Món cà ri này cay quá.', k: 'このカレーは辛すぎます。' },
+        { j: 'きのう |たべすぎました。', r: 'kinou|tabesugimashita', v: 'Hôm qua mình ăn nhiều quá.', k: '昨日食べ過ぎました。' },
+        { j: 'この |もんだい|は |かんたんすぎます。', r: 'kono|mondai|wa|kantansugimasu', v: 'Câu hỏi này dễ quá.', k: 'この問題は簡単すぎます。' },
+        { j: 'ちょっと |おおきすぎます|ね。', r: 'chotto|ookisugimasu|ne', v: 'Hơi to quá nhỉ.', k: 'ちょっと大きすぎますね。' },
+        { j: 'ゆうべ |ゲーム|を |しすぎました。', r: 'yuube|geemu|o|shisugimashita', v: 'Tối qua mình chơi game nhiều quá.', k: 'ゆうべゲームをし過ぎました。' },
+        { j: 'おさけ|を |のみすぎないで |ください。', r: 'osake|o|nomisuginaide|kudasai', v: 'Đừng uống rượu nhiều quá nhé.', k: 'お酒を飲み過ぎないでください。' },
+        { j: 'もう |すこし |やすいのは |ありますか。', r: 'mou|sukoshi|yasui no wa|arimasu ka', v: 'Có cái nào rẻ hơn một chút không ạ?', k: 'もう少し安いのはありますか。' },
+        { j: 'この |スープ|は |あつすぎて |のめません。', r: 'kono|suupu|wa|atsusugite|nomemasen', v: 'Súp này nóng quá nên mình không uống được.', k: 'このスープは熱すぎて飲めません。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['たかいすぎます', 'たかくすぎます'], why: 'Tính từ い phải <b>bỏ い</b>: <span class="jp">たかい → たか</span> + すぎます = <b class="jp">たかすぎます</b>.' },
+        { ex: 1, tok: 3, wrong: ['からいすぎます', 'からくて'], why: '<span class="jp">からい</span> (cay) bỏ い → <b class="jp">からすぎます</b> = cay quá.' },
+        { ex: 2, tok: 1, wrong: ['たべますすぎました', 'たべるすぎました'], why: 'Động từ <b>bỏ ます</b>: <span class="jp">たべます → たべ</span> + すぎました = <b class="jp">たべすぎました</b>.' },
+        { ex: 3, tok: 3, wrong: ['かんたんなすぎます', 'かんたんいすぎます'], why: 'Tính từ な thêm thẳng すぎます, <b>không có な</b>: <b class="jp">かんたんすぎます</b>.' },
+        { ex: 8, tok: 3, wrong: ['あついすぎて', 'あつすぎます'], why: 'Quá nóng <b>nên</b> không uống được → dạng て: <span class="jp">あつい → あつ</span> + すぎて = <b class="jp">あつすぎて</b>.' },
+      ],
+      talk: [
+        { q: 'この くつは いちまんえんです。', qr: 'kono kutsu wa ichiman en desu.', qv: 'Nhân viên nói đôi giày giá 10.000 yên — bạn thấy đắt quá.', a: 0, wrong: [['この くつは たかいすぎます。', 'kono kutsu wa takaisugimasu.'], ['この くつは やすすぎます。', 'kono kutsu wa yasusugimasu.']] },
+        { q: 'カレーは どうですか。', qr: 'karee wa dou desu ka?', qv: 'Bạn Nhật hỏi món cà ri thế nào — bạn ăn mà cay chảy nước mắt.', a: 1, wrong: [['この カレーは からいすぎます。', 'kono karee wa karaisugimasu.'], ['この カレーは からくないです。', 'kono karee wa karakunai desu.']] },
+        { q: 'だいじょうぶですか。おなかが いたいですか。', qr: 'daijoubu desu ka? onaka ga itai desu ka?', qv: 'Bạn bè thấy bạn ôm bụng — hôm qua bạn ăn nhiều quá.', a: 2, wrong: [['きのう たべるすぎました。', 'kinou taberusugimashita.'], ['きのう たべませんでした。', 'kinou tabemasen deshita.']] },
+        { sit: 'Ở cửa hàng, áo khoác đẹp nhưng hơi đắt. Bạn muốn hỏi xem có cái rẻ hơn không:', a: 7, wrong: [['もう すこし たかいのは ありますか。', 'mou sukoshi takai no wa arimasu ka?'], ['もう すこし やすいを ありますか。', 'mou sukoshi yasui o arimasu ka?']] },
       ],
     },
   });
