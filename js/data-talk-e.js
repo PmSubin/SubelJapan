@@ -28,6 +28,7 @@
  *  - g75: Làm xong… rồi mới… 〜てから (chặng 8 · Đã làm gì & rủ nhau)
  *  - g76: Sở thích của bạn là gì? しゅみは 〜ことです (chặng 10 · Thích & muốn)
  *  - g77: Quá… rồi! 〜すぎます (chặng 9 · Miêu tả)
+ *  - g78: Khi… thì… 〜とき (chặng 12 · Trò chuyện tự nhiên)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1089,6 +1090,42 @@ window.SJ = window.SJ || {};
         { q: 'カレーは どうですか。', qr: 'karee wa dou desu ka?', qv: 'Bạn Nhật hỏi món cà ri thế nào — bạn ăn mà cay chảy nước mắt.', a: 1, wrong: [['この カレーは からいすぎます。', 'kono karee wa karaisugimasu.'], ['この カレーは からくないです。', 'kono karee wa karakunai desu.']] },
         { q: 'だいじょうぶですか。おなかが いたいですか。', qr: 'daijoubu desu ka? onaka ga itai desu ka?', qv: 'Bạn bè thấy bạn ôm bụng — hôm qua bạn ăn nhiều quá.', a: 2, wrong: [['きのう たべるすぎました。', 'kinou taberusugimashita.'], ['きのう たべませんでした。', 'kinou tabemasen deshita.']] },
         { sit: 'Ở cửa hàng, áo khoác đẹp nhưng hơi đắt. Bạn muốn hỏi xem có cái rẻ hơn không:', a: 7, wrong: [['もう すこし たかいのは ありますか。', 'mou sukoshi takai no wa arimasu ka?'], ['もう すこし やすいを ありますか。', 'mou sukoshi yasui o arimasu ka?']] },
+      ],
+    },
+    g78: {
+      title: 'Khi… thì…', jp: '〜とき', icon: 'clock',
+      goal: 'Nói "khi / lúc…" bằng 〜とき: hồi nhỏ, lúc rảnh, lúc trời lạnh, lúc đi ngủ…',
+      pattern: { parts: [['Danh từ の / tính từ / động từ gốc', 'n'], ['とき', 't', 'toki'], ['Việc mình làm…', 'v']], mean: 'Khi / lúc …, (mình) làm …' },
+      points: [
+        '<b class="jp">とき</b> = "khi, lúc". Nó đứng sau phần nói về <b>thời điểm</b>, rồi thường có dấu phẩy <b class="jp">、</b> và câu nói việc mình làm lúc đó.',
+        'Danh từ thì thêm <b class="jp">の</b>: <span class="jp">こども<b>の</b> とき</span> (hồi nhỏ), <span class="jp">びょうき<b>の</b> とき</span> (lúc bị ốm), <span class="jp">やすみ<b>の</b> とき</span> (lúc nghỉ).',
+        'Tính từ い giữ nguyên: <span class="jp">さむい とき</span> (lúc lạnh), <span class="jp">いそがしい とき</span> (lúc bận). Tính từ な giữ <b class="jp">な</b>: <span class="jp">ひま<b>な</b> とき</span> (lúc rảnh), <span class="jp">げんきな とき</span> (lúc khoẻ).',
+        'Động từ dùng <b>dạng gốc (dạng từ điển)</b>, không dùng ます trước とき: <span class="jp">ねます → <b>ねる</b> とき</span> (lúc đi ngủ), <span class="jp">いきます → <b>いく</b> とき</span> (lúc đi). Muốn hỏi "lúc nào?" thì dùng <b class="jp">どんな とき</b>.',
+      ],
+      tip: 'Người Nhật có câu nói riêng cho từng "とき": <span class="jp">ごはんを たべる とき</span> nói <span class="jp">いただきます</span>, <span class="jp">いえを でる とき</span> nói <span class="jp">いってきます</span>, <span class="jp">ねる とき</span> nói <span class="jp">おやすみなさい</span>. Thử tập nói theo từng lúc trong ngày nhé!',
+      ex: [
+        { j: 'こども|の |とき、|よく |サッカー|を |しました。', r: 'kodomo|no|toki,|yoku|sakkaa|o|shimashita', v: 'Hồi nhỏ, mình hay chơi bóng đá.', k: '子供の時、よくサッカーをしました。' },
+        { j: 'ひまな |とき、|なに|を |しますか。', r: 'hima na|toki,|nani|o|shimasu ka', v: 'Lúc rảnh bạn làm gì?', k: '暇な時、何をしますか。' },
+        { j: 'ひまな |とき、|まんが|を |よみます。', r: 'hima na|toki,|manga|o|yomimasu', v: 'Lúc rảnh, mình đọc truyện tranh.', k: '暇な時、漫画を読みます。' },
+        { j: 'さむい |とき、|あたたかい |おちゃ|を |のみます。', r: 'samui|toki,|atatakai|ocha|o|nomimasu', v: 'Lúc trời lạnh, mình uống trà nóng.', k: '寒い時、温かいお茶を飲みます。' },
+        { j: 'ねる |とき、|でんき|を |けします。', r: 'neru|toki,|denki|o|keshimasu', v: 'Lúc đi ngủ, mình tắt đèn.', k: '寝る時、電気を消します。' },
+        { j: 'びょうき|の |とき、|がっこう|を |やすみます。', r: 'byouki|no|toki,|gakkou|o|yasumimasu', v: 'Lúc bị ốm, mình nghỉ học.', k: '病気の時、学校を休みます。' },
+        { j: 'どんな |とき |うれしい|ですか。', r: 'donna|toki|ureshii|desu ka', v: 'Lúc nào thì bạn thấy vui?', k: 'どんな時うれしいですか。' },
+        { j: 'ともだち|と |あう |とき、|うれしい|です。', r: 'tomodachi|to|au|toki,|ureshii|desu', v: 'Lúc gặp bạn bè, mình thấy vui.', k: '友達と会う時、うれしいです。' },
+        { j: 'にほん|へ |いく |とき、|パスポート|を |もって |いきます。', r: 'nihon|e|iku|toki,|pasupooto|o|motte|ikimasu', v: 'Khi đi Nhật, mình mang theo hộ chiếu.', k: '日本へ行く時、パスポートを持って行きます。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['な', 'い'], why: 'Danh từ + <b class="jp">の</b> + とき: <span class="jp">こどもの とき</span> = hồi nhỏ.' },
+        { ex: 1, tok: 0, wrong: ['ひまの', 'ひまい'], why: 'Tính từ な giữ <b class="jp">な</b> trước とき: <b class="jp">ひまな とき</b> = lúc rảnh.' },
+        { ex: 3, tok: 0, wrong: ['さむいの', 'さむな'], why: 'Tính từ い giữ nguyên, không thêm の hay な: <b class="jp">さむい とき</b>.' },
+        { ex: 4, tok: 0, wrong: ['ねます', 'ねるの'], why: 'Trước とき dùng động từ <b>dạng gốc</b>: <span class="jp">ねます → <b>ねる</b></span> とき.' },
+        { ex: 8, tok: 2, wrong: ['いきます', 'いくの'], why: 'Động từ dạng gốc + とき: <span class="jp">いきます → <b>いく</b> とき</span> = khi đi.' },
+      ],
+      talk: [
+        { q: 'ひまな とき、なにを しますか。', qr: 'hima na toki, nani o shimasu ka?', qv: 'Bạn Nhật hỏi lúc rảnh bạn làm gì — bạn hay đọc truyện tranh.', a: 2, wrong: [['ひまの とき、まんがを よみます。', 'hima no toki, manga o yomimasu.'], ['ひまい とき、まんがを よみます。', 'himai toki, manga o yomimasu.']] },
+        { q: 'こどもの とき、なにを しましたか。', qr: 'kodomo no toki, nani o shimashita ka?', qv: 'Bạn bè hỏi hồi nhỏ bạn hay làm gì — bạn hay chơi bóng đá.', a: 0, wrong: [['こどもな とき、よく サッカーを しました。', 'kodomo na toki, yoku sakkaa o shimashita.'], ['こどもの とき、よく サッカーを します。', 'kodomo no toki, yoku sakkaa o shimasu.']] },
+        { q: 'さむい とき、なにを のみますか。', qr: 'samui toki, nani o nomimasu ka?', qv: 'Bạn hỏi lúc trời lạnh bạn uống gì — bạn thích uống trà nóng.', a: 3, wrong: [['さむいの とき、あたたかい おちゃを のみます。', 'samui no toki, atatakai ocha o nomimasu.'], ['さむい とき、つめたい ジュースを のみます。', 'samui toki, tsumetai juusu o nomimasu.']] },
+        { sit: 'Bạn muốn hỏi người bạn Nhật xem lúc nào thì họ thấy vui:', a: 6, wrong: [['なんの とき うれしいですか。', 'nan no toki ureshii desu ka?'], ['どこ とき うれしいですか。', 'doko toki ureshii desu ka?']] },
       ],
     },
   });
