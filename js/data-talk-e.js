@@ -26,6 +26,7 @@
  *  - g73: Vừa… vừa… 〜ながら (chặng 7 · Một ngày của tôi)
  *  - g74: Phải làm… 〜なければ なりません・〜なくても いいです (chặng 11 · Nhờ vả & xin phép)
  *  - g75: Làm xong… rồi mới… 〜てから (chặng 8 · Đã làm gì & rủ nhau)
+ *  - g76: Sở thích của bạn là gì? しゅみは 〜ことです (chặng 10 · Thích & muốn)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1015,6 +1016,42 @@ window.SJ = window.SJ || {};
         { sit: 'Em nhỏ vừa đi chơi về định bốc bánh ăn ngay, bạn nhắc em rửa tay trước:', a: 1, wrong: [['てを あらいてから たべましょう。', 'te o araite kara tabemashou.'], ['たべてから てを あらいましょう。', 'tabete kara te o araimashou.']] },
         { sit: 'Cuối tuần, bạn muốn rủ bạn Nhật xem phim xong rồi cùng đi ăn:', a: 8, wrong: [['えいがを みますから しょくじを しませんか。', 'eiga o mimasu kara shokuji o shimasen ka?'], ['えいがを みってから しょくじを しませんか。', 'eiga o mitte kara shokuji o shimasen ka?']] },
         { q: 'きのう なにを しましたか。', qr: 'kinou nani o shimashita ka?', qv: 'Bạn Nhật hỏi hôm qua bạn làm gì — làm xong việc, bạn đã đi gặp bạn bè.', a: 5, wrong: [['しごとが おわってから ともだちに あいます。', 'shigoto ga owatte kara tomodachi ni aimasu.'], ['しごとが おわりてから ともだちに あいました。', 'shigoto ga owarite kara tomodachi ni aimashita.']] },
+      ],
+    },
+    g76: {
+      title: 'Sở thích của bạn là gì?', jp: 'しゅみは 〜ことです', icon: 'camera',
+      goal: 'Hỏi và kể sở thích bằng しゅみは 〜です, dùng động từ thể từ điển + こと để nói "việc đọc sách, việc chụp ảnh…"',
+      pattern: { parts: [['Sở thích (しゅみ)', 'n'], ['は', 'p', 'wa'], ['Việc gì: động từ thể từ điển + こと', 'v'], ['です', 'e', 'desu']], mean: 'Sở thích (của mình) là (việc) …' },
+      points: [
+        '<b class="jp">しゅみ</b> = sở thích. Hỏi: <b class="jp">しゅみは なんですか</b> (sở thích của bạn là gì?). Với danh từ thì trả lời rất gọn: <span class="jp">しゅみは りょうりです</span> (nấu ăn), <span class="jp">しゅみは サッカーです</span> (bóng đá).',
+        'Muốn kể <b>một việc làm</b> thì biến động từ thành danh từ: <b>động từ thể từ điển + こと</b> = "việc …". <span class="jp">よむ こと</span> = việc đọc, <span class="jp">とる こと</span> = việc chụp. Thể từ điển đã học ở bài <span class="jp">〜ことが できます</span>: <span class="jp">よみます → よむ</span>, <span class="jp">みます → みる</span>.',
+        'Ghép lại: <span class="jp">しゅみは ほんを よむ ことです</span> = sở thích của mình là đọc sách. Trợ từ của việc vẫn giữ nguyên: <span class="jp">ほん<b>を</b> よむ</span>, <span class="jp">しゃしん<b>を</b> とる</span>. Đừng nói <span class="jp">よみます ことです</span> hay <span class="jp">よむです</span> nhé.',
+        'Hỏi người lớn tuổi, người mới gặp thì thêm <b class="jp">ご</b> cho lịch sự: <b class="jp">ごしゅみは なんですか</b>. Nghe bạn kể xong, muốn nói mình cũng thích thì dùng <span class="jp">わたしも 〜 ことが すきです</span>.',
+      ],
+      tip: 'Ở Nhật, khi tự giới thiệu (<span class="jp">じこしょうかい</span>) ở lớp học hay chỗ làm thêm, người ta thường nói thêm một câu về sở thích. Kể sở thích là cách bắt chuyện rất dễ: chỉ cần hỏi lại <span class="jp">〜さんの しゅみは？</span> là cuộc nói chuyện tiếp tục ngay!',
+      ex: [
+        { j: 'しゅみ|は |なん|ですか。', r: 'shumi|wa|nan|desu ka', v: 'Sở thích của bạn là gì?', k: '趣味は何ですか。' },
+        { j: 'わたし|の |しゅみ|は |りょうり|です。', r: 'watashi|no|shumi|wa|ryouri|desu', v: 'Sở thích của mình là nấu ăn.', k: '私の趣味は料理です。' },
+        { j: 'しゅみ|は |ほん|を |よむ |こと|です。', r: 'shumi|wa|hon|o|yomu|koto|desu', v: 'Sở thích của mình là đọc sách.', k: '趣味は本を読むことです。' },
+        { j: 'しゅみ|は |しゃしん|を |とる |こと|です。', r: 'shumi|wa|shashin|o|toru|koto|desu', v: 'Sở thích của mình là chụp ảnh.', k: '趣味は写真を撮ることです。' },
+        { j: 'わたし|の |しゅみ|は |うた|を |うたう |こと|です。', r: 'watashi|no|shumi|wa|uta|o|utau|koto|desu', v: 'Sở thích của mình là hát.', k: '私の趣味は歌を歌うことです。' },
+        { j: 'やすみ|の |ひ|は |よく |サッカー|を |します。', r: 'yasumi|no|hi|wa|yoku|sakkaa|o|shimasu', v: 'Ngày nghỉ mình hay chơi bóng đá.', k: '休みの日はよくサッカーをします。' },
+        { j: 'しゅみ|は |え|を |かく |こと|です。', r: 'shumi|wa|e|o|kaku|koto|desu', v: 'Sở thích của mình là vẽ tranh.', k: '趣味は絵を描くことです。' },
+        { j: 'ごしゅみ|は |なん|ですか。', r: 'goshumi|wa|nan|desu ka', v: 'Sở thích của bác / của anh chị là gì ạ? (lịch sự)', k: 'ご趣味は何ですか。' },
+        { j: 'わたし|も |えいが|を |みる |こと|が |すきです。', r: 'watashi|mo|eiga|o|miru|koto|ga|suki desu', v: 'Mình cũng thích xem phim.', k: '私も映画を見ることが好きです。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['どこ', 'だれ'], why: 'Hỏi sở thích là <b>cái gì</b> → <b class="jp">なん</b>ですか. (<span class="jp">どこ</span> = ở đâu, <span class="jp">だれ</span> = ai)' },
+        { ex: 2, tok: 4, wrong: ['よみます', 'よんで'], why: 'Trước <span class="jp">こと</span> là thể từ điển: <span class="jp">よみます → <b>よむ</b></span>.' },
+        { ex: 3, tok: 4, wrong: ['とります', 'とって'], why: '<span class="jp">とります</span> → thể từ điển <b class="jp">とる</b> → <span class="jp">しゃしんを とる こと</span> = việc chụp ảnh.' },
+        { ex: 4, tok: 6, wrong: ['うたいます', 'うたって'], why: '<span class="jp">うたいます</span> (hát) → thể từ điển <b class="jp">うたう</b>.' },
+        { ex: 6, tok: 4, wrong: ['かきます', 'かいて'], why: '<span class="jp">かきます</span> (vẽ) → thể từ điển <b class="jp">かく</b> → <span class="jp">えを かく こと</span> = việc vẽ tranh.' },
+      ],
+      talk: [
+        { q: 'しゅみは なんですか。', qr: 'shumi wa nan desu ka?', qv: 'Bạn Nhật hỏi sở thích của bạn — bạn rất thích đọc sách.', a: 2, wrong: [['しゅみは ほんを よみます ことです。', 'shumi wa hon o yomimasu koto desu.'], ['しゅみは ほんを よむです。', 'shumi wa hon o yomu desu.']] },
+        { sit: 'Lần đầu gặp ông của bạn Nhật, bạn muốn hỏi thật lịch sự về sở thích của ông:', a: 7, wrong: [['ごしゅみは どこですか。', 'goshumi wa doko desu ka?'], ['ごしゅみを なんですか。', 'goshumi o nan desu ka?']] },
+        { q: 'しゅみは なんですか。', qr: 'shumi wa nan desu ka?', qv: 'Cô giáo hỏi sở thích — bạn hay mang máy ảnh đi chụp khắp nơi.', a: 3, wrong: [['しゅみは しゃしんを とって ことです。', 'shumi wa shashin o totte koto desu.'], ['しゅみは しゃしんが とります。', 'shumi wa shashin ga torimasu.']] },
+        { q: 'えいがを みる ことが すきです。', qr: 'eiga o miru koto ga suki desu.', qv: 'Bạn Nhật kể thích xem phim — bạn cũng vậy.', a: 8, wrong: [['わたしも えいがを みます ことが すきです。', 'watashi mo eiga o mimasu koto ga suki desu.'], ['わたしは えいがを みる ことです。', 'watashi wa eiga o miru koto desu.']] },
       ],
     },
   });
