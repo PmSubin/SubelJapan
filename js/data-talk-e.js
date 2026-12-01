@@ -29,6 +29,7 @@
  *  - g76: Sở thích của bạn là gì? しゅみは 〜ことです (chặng 10 · Thích & muốn)
  *  - g77: Quá… rồi! 〜すぎます (chặng 9 · Miêu tả)
  *  - g78: Khi… thì… 〜とき (chặng 12 · Trò chuyện tự nhiên)
+ *  - g79: Đã… chưa? もう 〜ましたか・まだです (chặng 6 · Thời gian)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1126,6 +1127,42 @@ window.SJ = window.SJ || {};
         { q: 'こどもの とき、なにを しましたか。', qr: 'kodomo no toki, nani o shimashita ka?', qv: 'Bạn bè hỏi hồi nhỏ bạn hay làm gì — bạn hay chơi bóng đá.', a: 0, wrong: [['こどもな とき、よく サッカーを しました。', 'kodomo na toki, yoku sakkaa o shimashita.'], ['こどもの とき、よく サッカーを します。', 'kodomo no toki, yoku sakkaa o shimasu.']] },
         { q: 'さむい とき、なにを のみますか。', qr: 'samui toki, nani o nomimasu ka?', qv: 'Bạn hỏi lúc trời lạnh bạn uống gì — bạn thích uống trà nóng.', a: 3, wrong: [['さむいの とき、あたたかい おちゃを のみます。', 'samui no toki, atatakai ocha o nomimasu.'], ['さむい とき、つめたい ジュースを のみます。', 'samui toki, tsumetai juusu o nomimasu.']] },
         { sit: 'Bạn muốn hỏi người bạn Nhật xem lúc nào thì họ thấy vui:', a: 6, wrong: [['なんの とき うれしいですか。', 'nan no toki ureshii desu ka?'], ['どこ とき うれしいですか。', 'doko toki ureshii desu ka?']] },
+      ],
+    },
+    g79: {
+      title: 'Đã… chưa?', jp: 'もう 〜ましたか', icon: 'rice',
+      goal: 'Hỏi "đã… chưa?" bằng もう 〜ましたか, đáp "rồi" bằng もう 〜ました và "chưa" bằng まだです',
+      pattern: { parts: [['もう', 't', 'mou'], ['Việc… を', 'n'], ['Động từ ました', 'v'], ['か', 'e', 'ka']], mean: 'Đã làm … chưa?' },
+      points: [
+        '<b class="jp">もう</b> = "đã, rồi". Muốn hỏi "đã… chưa?", đặt <b class="jp">もう</b> ở đầu và dùng động từ <b class="jp">〜ましたか</b>: <span class="jp">もう ひるごはんを たべましたか</span> (bạn ăn trưa chưa?).',
+        'Trả lời "rồi": <b class="jp">はい、もう 〜ました</b>: <span class="jp">はい、もう たべました</span> (rồi, mình ăn rồi).',
+        'Trả lời "chưa": <b class="jp">いいえ、まだです</b>. <b class="jp">まだ</b> (mada) = "chưa, vẫn còn". Đừng nhầm với <span class="jp">また</span> (mata = lại, lần nữa). Đừng đáp <span class="jp">いいえ、たべませんでした</span>: câu này là "(lúc đó) đã không ăn", không phải "chưa ăn".',
+        'Muốn nói đủ câu "vẫn chưa làm" thì dùng <b class="jp">まだ + dạng て + いません</b>: <span class="jp">まだ <b>して いません</b></span> (vẫn chưa làm). Thêm <b class="jp">これから</b> (korekara = bây giờ mới…) để nói mình sắp làm: <span class="jp">これから します</span>.',
+      ],
+      tip: 'Người Việt hay hỏi "ăn cơm chưa?" để chào nhau, nhưng ở Nhật câu <span class="jp">もう ひるごはんを たべましたか</span> là câu hỏi thật. Thường người hỏi đang muốn rủ bạn đi ăn cùng đấy! Nếu chưa ăn, cứ vui vẻ đáp <span class="jp">いいえ、まだです</span> nhé.',
+      ex: [
+        { j: 'もう |ひるごはん|を |たべましたか。', r: 'mou|hirugohan|o|tabemashita ka', v: 'Bạn ăn trưa chưa?', k: 'もう昼ご飯を食べましたか。' },
+        { j: 'はい、|もう |たべました。', r: 'hai,|mou|tabemashita', v: 'Rồi, mình ăn rồi.', k: 'はい、もう食べました。' },
+        { j: 'いいえ、|まだ|です。', r: 'iie,|mada|desu', v: 'Chưa, mình chưa ăn.', k: 'いいえ、まだです。' },
+        { j: 'もう |しゅくだい|を |しましたか。', r: 'mou|shukudai|o|shimashita ka', v: 'Em làm bài tập về nhà chưa?', k: 'もう宿題をしましたか。' },
+        { j: 'いいえ、|まだ |して |いません。', r: 'iie,|mada|shite|imasen', v: 'Chưa ạ, em vẫn chưa làm.', k: 'いいえ、まだしていません。' },
+        { j: 'これから |します。', r: 'korekara|shimasu', v: 'Bây giờ em mới làm.', k: 'これからします。' },
+        { j: 'もう |チケット|を |かいましたか。', r: 'mou|chiketto|o|kaimashita ka', v: 'Bạn mua vé chưa?', k: 'もうチケットを買いましたか。' },
+        { j: 'はい、|きのう |かいました。', r: 'hai,|kinou|kaimashita', v: 'Rồi, mình mua hôm qua.', k: 'はい、昨日買いました。' },
+        { j: 'でんしゃ|は |もう |でました。', r: 'densha|wa|mou|demashita', v: 'Tàu chạy mất rồi.', k: '電車はもう出ました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 0, wrong: ['まだ', 'また'], why: 'Hỏi "đã… chưa?" thì mở đầu bằng <b class="jp">もう</b> + 〜ましたか.' },
+        { ex: 1, tok: 1, wrong: ['まだ', 'また'], why: 'Đáp "rồi": <b class="jp">はい、もう 〜ました</b>.' },
+        { ex: 2, tok: 1, wrong: ['もう', 'また'], why: 'Đáp "chưa": <b class="jp">いいえ、まだです</b>. <span class="jp">また</span> (mata) là "lại, lần nữa".' },
+        { ex: 4, tok: 2, wrong: ['します', 'しました'], why: '"Vẫn chưa làm" = <b class="jp">まだ</b> + dạng て + <b class="jp">いません</b>: <span class="jp">まだ <b>して</b> いません</span>.' },
+        { ex: 8, tok: 2, wrong: ['まだ', 'これから'], why: 'Tàu đã chạy đi rồi → <b class="jp">もう</b> でました.' },
+      ],
+      talk: [
+        { q: 'もう ひるごはんを たべましたか。', qr: 'mou hirugohan o tabemashita ka?', qv: 'Đồng nghiệp hỏi bạn ăn trưa chưa — bạn ăn rồi.', a: 1, wrong: [['はい、まだ たべました。', 'hai, mada tabemashita.'], ['はい、もう たべます。', 'hai, mou tabemasu.']] },
+        { q: 'もう しゅくだいを しましたか。', qr: 'mou shukudai o shimashita ka?', qv: 'Cô giáo hỏi em làm bài tập chưa — em vẫn chưa làm.', a: 4, wrong: [['いいえ、まだ しました。', 'iie, mada shimashita.'], ['はい、まだ して いません。', 'hai, mada shite imasen.']] },
+        { q: 'もう チケットを かいましたか。', qr: 'mou chiketto o kaimashita ka?', qv: 'Bạn hỏi bạn đã mua vé xem phim chưa — bạn mua hôm qua rồi.', a: 7, wrong: [['はい、あした かいました。', 'hai, ashita kaimashita.'], ['いいえ、きのう かいました。', 'iie, kinou kaimashita.']] },
+        { sit: 'Bạn chạy ra ga thì tàu vừa chạy mất. Bạn nói với bạn đi cùng:', a: 8, wrong: [['でんしゃは まだです。', 'densha wa mada desu.'], ['でんしゃは まだ でました。', 'densha wa mada demashita.']] },
       ],
     },
   });
