@@ -30,6 +30,7 @@
  *  - g77: Quá… rồi! 〜すぎます (chặng 9 · Miêu tả)
  *  - g78: Khi… thì… 〜とき (chặng 12 · Trò chuyện tự nhiên)
  *  - g79: Đã… chưa? もう 〜ましたか・まだです (chặng 6 · Thời gian)
+ *  - g80: Bên phải, bên trái, ở giữa みぎ・ひだり・あいだ・むかい (chặng 5 · Nơi chốn)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1163,6 +1164,44 @@ window.SJ = window.SJ || {};
         { q: 'もう しゅくだいを しましたか。', qr: 'mou shukudai o shimashita ka?', qv: 'Cô giáo hỏi em làm bài tập chưa — em vẫn chưa làm.', a: 4, wrong: [['いいえ、まだ しました。', 'iie, mada shimashita.'], ['はい、まだ して いません。', 'hai, mada shite imasen.']] },
         { q: 'もう チケットを かいましたか。', qr: 'mou chiketto o kaimashita ka?', qv: 'Bạn hỏi bạn đã mua vé xem phim chưa — bạn mua hôm qua rồi.', a: 7, wrong: [['はい、あした かいました。', 'hai, ashita kaimashita.'], ['いいえ、きのう かいました。', 'iie, kinou kaimashita.']] },
         { sit: 'Bạn chạy ra ga thì tàu vừa chạy mất. Bạn nói với bạn đi cùng:', a: 8, wrong: [['でんしゃは まだです。', 'densha wa mada desu.'], ['でんしゃは まだ でました。', 'densha wa mada demashita.']] },
+      ],
+    },
+    g80: {
+      title: 'Bên phải, bên trái, ở giữa', jp: 'みぎ・ひだり・あいだ', icon: 'map',
+      goal: 'Nói vị trí trong phố, trong phòng: bên phải みぎ, bên trái ひだり, ở giữa 〜と 〜の あいだ, đối diện むかい',
+      pattern: { parts: [['Vật mốc', 'n'], ['の', 'p', 'no'], ['みぎ / ひだり / むかい', 't', 'migi / hidari / mukai'], ['に', 'p', 'ni'], ['あります / います', 'e', 'arimasu / imasu']], mean: 'Ở bên phải / bên trái / đối diện … (vật mốc)' },
+      points: [
+        '<b class="jp">みぎ</b> = bên phải, <b class="jp">ひだり</b> = bên trái. Giống bài "trên, dưới": vật mốc + <b class="jp">の</b> + vị trí. "Bên phải nhà ga" = <span class="jp">えき<b>の</b> みぎ</span> (ga の phải), ngược với tiếng Việt.',
+        '"Ở giữa A và B" = <b class="jp">A と B の あいだ</b>: <span class="jp">ぎんこう<b>と</b> びょういん<b>の</b> あいだ</span> (giữa ngân hàng và bệnh viện). Nhớ nối hai vật bằng <b class="jp">と</b>, rồi mới tới <b class="jp">の あいだ</b>.',
+        '<b class="jp">むかい</b> = phía đối diện, bên kia đường: <span class="jp">こうえんの むかい</span> (đối diện công viên).',
+        'Đồ vật, toà nhà dùng <b class="jp">あります</b>; người và con vật dùng <b class="jp">います</b>. Trả lời ngắn thì dùng <b class="jp">です</b>: <span class="jp">エレベーターの ひだりです</span>. Hỏi lại cho chắc: <span class="jp">みぎですか、ひだりですか</span>.',
+      ],
+      tip: 'Ở Tokyo, người ta thường đứng bên <b>trái</b> thang cuốn (<span class="jp">ひだり</span>), còn ở Osaka lại quen đứng bên <b>phải</b> (<span class="jp">みぎ</span>). Ở Nhật xe chạy bên trái đường, nên lúc sang đường nhớ nhìn bên phải trước nhé!',
+      ex: [
+        { j: 'ぎんこう|は |えき|の |みぎ|に |あります。', r: 'ginkou|wa|eki|no|migi|ni|arimasu', v: 'Ngân hàng ở bên phải nhà ga.', k: '銀行は駅の右にあります。' },
+        { j: 'トイレ|は |エレベーター|の |ひだり|です。', r: 'toire|wa|erebeetaa|no|hidari|desu', v: 'Nhà vệ sinh ở bên trái thang máy.', k: 'トイレはエレベーターの左です。' },
+        { j: 'ゆうびんきょく|は |ぎんこう|と |びょういん|の |あいだ|に |あります。', r: 'yuubinkyoku|wa|ginkou|to|byouin|no|aida|ni|arimasu', v: 'Bưu điện ở giữa ngân hàng và bệnh viện.', k: '郵便局は銀行と病院の間にあります。' },
+        { j: 'コンビニ|は |こうえん|の |むかい|です。', r: 'konbini|wa|kouen|no|mukai|desu', v: 'Cửa hàng tiện lợi ở đối diện công viên.', k: 'コンビニは公園の向かいです。' },
+        { j: 'みぎ|ですか、|ひだり|ですか。', r: 'migi|desu ka,|hidari|desu ka', v: 'Bên phải hay bên trái ạ?', k: '右ですか、左ですか。' },
+        { j: 'ひだり|です。', r: 'hidari|desu', v: 'Bên trái ạ.', k: '左です。' },
+        { j: 'わたし|の |いえ|は |スーパー|の |ひだり|です。', r: 'watashi|no|ie|wa|suupaa|no|hidari|desu', v: 'Nhà mình ở bên trái siêu thị.', k: '私の家はスーパーの左です。' },
+        { j: 'ねこ|は |テレビ|と |ソファー|の |あいだ|に |います。', r: 'neko|wa|terebi|to|sofaa|no|aida|ni|imasu', v: 'Con mèo ở giữa cái TV và ghế sofa.', k: '猫はテレビとソファーの間にいます。' },
+        { j: 'えき|の |むかい|に |ホテル|が |あります。', r: 'eki|no|mukai|ni|hoteru|ga|arimasu', v: 'Đối diện nhà ga có khách sạn.', k: '駅の向かいにホテルがあります。' },
+      ],
+      fill: [
+        { ex: 0, tok: 4, wrong: ['ひだり', 'うえ'], why: 'Bên phải = <b class="jp">みぎ</b>. (<span class="jp">ひだり</span> = bên trái, <span class="jp">うえ</span> = trên)' },
+        { ex: 1, tok: 4, wrong: ['みぎ', 'した'], why: 'Bên trái = <b class="jp">ひだり</b>. (<span class="jp">みぎ</span> = bên phải, <span class="jp">した</span> = dưới)' },
+        { ex: 2, tok: 3, wrong: ['の', 'に'], why: 'Giữa A và B: nối hai vật bằng <b class="jp">と</b> → <span class="jp">ぎんこう<b>と</b> びょういんの あいだ</span>.' },
+        { ex: 2, tok: 6, wrong: ['となり', 'まえ'], why: 'Ở giữa = <b class="jp">あいだ</b>. (<span class="jp">となり</span> = bên cạnh, <span class="jp">まえ</span> = trước)' },
+        { ex: 3, tok: 4, wrong: ['うしろ', 'あいだ'], why: 'Đối diện, bên kia đường = <b class="jp">むかい</b>. (<span class="jp">うしろ</span> = phía sau)' },
+        { ex: 7, tok: 8, wrong: ['あります', 'です'], why: 'Con mèo là con vật nên dùng <b class="jp">います</b>.' },
+      ],
+      talk: [
+        { q: 'すみません、ぎんこうは どこに ありますか。', qr: 'sumimasen, ginkou wa doko ni arimasu ka?', qv: 'Người đi đường hỏi ngân hàng ở đâu — nó ở bên phải nhà ga.', a: 0, wrong: [['ぎんこうは みぎの えきに あります。', 'ginkou wa migi no eki ni arimasu.'], ['ぎんこうは えきの ひだりに あります。', 'ginkou wa eki no hidari ni arimasu.']] },
+        { q: 'すみません、トイレは どこですか。', qr: 'sumimasen, toire wa doko desu ka?', qv: 'Một vị khách trong trung tâm thương mại hỏi nhà vệ sinh ở đâu — nó ở bên trái thang máy.', a: 1, wrong: [['トイレは ひだりの エレベーターです。', 'toire wa hidari no erebeetaa desu.'], ['トイレは エレベーターの みぎです。', 'toire wa erebeetaa no migi desu.']] },
+        { q: 'ゆうびんきょくは どこですか。', qr: 'yuubinkyoku wa doko desu ka?', qv: 'Bạn mới chuyển đến hỏi bưu điện ở đâu — nó nằm giữa ngân hàng và bệnh viện.', a: 2, wrong: [['ゆうびんきょくは ぎんこうの びょういんと あいだに あります。', 'yuubinkyoku wa ginkou no byouin to aida ni arimasu.'], ['ゆうびんきょくは ぎんこうと びょういんの となりに います。', 'yuubinkyoku wa ginkou to byouin no tonari ni imasu.']] },
+        { q: 'ねこは どこに いますか。', qr: 'neko wa doko ni imasu ka?', qv: 'Em bé hỏi con mèo đâu rồi — nó đang nằm giữa cái TV và ghế sofa.', a: 7, wrong: [['ねこは テレビと ソファーの あいだに あります。', 'neko wa terebi to sofaa no aida ni arimasu.'], ['ねこは テレビの ソファーと あいだに います。', 'neko wa terebi no sofaa to aida ni imasu.']] },
+        { sit: 'Bạn muốn nói với bạn đi cùng rằng đối diện nhà ga có một khách sạn:', a: 8, wrong: [['えきの むかいに ホテルが います。', 'eki no mukai ni hoteru ga imasu.'], ['むかいの えきに ホテルが あります。', 'mukai no eki ni hoteru ga arimasu.']] },
       ],
     },
   });
