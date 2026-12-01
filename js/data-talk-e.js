@@ -31,6 +31,7 @@
  *  - g78: Khi… thì… 〜とき (chặng 12 · Trò chuyện tự nhiên)
  *  - g79: Đã… chưa? もう 〜ましたか・まだです (chặng 6 · Thời gian)
  *  - g80: Bên phải, bên trái, ở giữa みぎ・ひだり・あいだ・むかい (chặng 5 · Nơi chốn)
+ *  - g81: Cái nào? どれ・どの (chặng 3 · Đồ vật)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1202,6 +1203,43 @@ window.SJ = window.SJ || {};
         { q: 'ゆうびんきょくは どこですか。', qr: 'yuubinkyoku wa doko desu ka?', qv: 'Bạn mới chuyển đến hỏi bưu điện ở đâu — nó nằm giữa ngân hàng và bệnh viện.', a: 2, wrong: [['ゆうびんきょくは ぎんこうの びょういんと あいだに あります。', 'yuubinkyoku wa ginkou no byouin to aida ni arimasu.'], ['ゆうびんきょくは ぎんこうと びょういんの となりに います。', 'yuubinkyoku wa ginkou to byouin no tonari ni imasu.']] },
         { q: 'ねこは どこに いますか。', qr: 'neko wa doko ni imasu ka?', qv: 'Em bé hỏi con mèo đâu rồi — nó đang nằm giữa cái TV và ghế sofa.', a: 7, wrong: [['ねこは テレビと ソファーの あいだに あります。', 'neko wa terebi to sofaa no aida ni arimasu.'], ['ねこは テレビの ソファーと あいだに います。', 'neko wa terebi no sofaa to aida ni imasu.']] },
         { sit: 'Bạn muốn nói với bạn đi cùng rằng đối diện nhà ga có một khách sạn:', a: 8, wrong: [['えきの むかいに ホテルが います。', 'eki no mukai ni hoteru ga imasu.'], ['むかいの えきに ホテルが あります。', 'mukai no eki ni hoteru ga arimasu.']] },
+      ],
+    },
+    g81: {
+      title: 'Cái nào?', jp: 'どれ・どの', icon: 'umbrella',
+      goal: 'Hỏi "cái nào?" bằng どれ, "cái … nào?" bằng どの + danh từ, và trả lời bằng これ / あの …',
+      pattern: { parts: [['どれ / どの + đồ vật', 'n'], ['が', 'p', 'ga'], ['やすい / いい / …', 't'], ['ですか', 'e', 'desu ka']], mean: 'Cái nào / cái … nào thì rẻ / tốt / …?' },
+      points: [
+        '<b class="jp">どれ</b> = cái nào, dùng khi chọn trong <b>3 thứ trở lên</b>. Nó là "anh em" của <span class="jp">これ / それ / あれ</span>, nên trả lời bằng một trong ba từ đó: <span class="jp">あれです</span> (cái kia). Chỉ có 2 thứ thì dùng <span class="jp">どちら</span> như bài "Thích cái nào hơn?".',
+        '<b class="jp">どの</b> + danh từ = cái … nào: <span class="jp">どの かさ</span> (cái ô nào), <span class="jp">どの かばん</span> (cái cặp nào). Giống <span class="jp">この / その / あの</span>, <span class="jp">どの</span> <b>không đứng một mình</b>, phải có danh từ đi sau.',
+        'Khi từ để hỏi đứng đầu câu làm chủ ngữ thì dùng <b class="jp">が</b>, không dùng <span class="jp">は</span>: <span class="jp">どれ<b>が</b> やすいですか</span>. Trả lời cũng giữ <b class="jp">が</b>: <span class="jp">これ<b>が</b> やすいです</span>.',
+        'Muốn chỉ cho rõ thì thêm màu hoặc tính từ vào giữa: <span class="jp">あの <b>あかい</b> かさです</span> (cái ô màu đỏ kia), <span class="jp">その <b>くろい</b> かばんです</span> (cái cặp màu đen đó).',
+      ],
+      tip: 'Ở Nhật, trước cửa lớp học, cửa hàng hay nhà hàng thường có giá để ô (<span class="jp">かさたて</span>). Ô nilon trong suốt nhìn giống hệt nhau nên rất dễ cầm nhầm! Nhiều người buộc một sợi dây màu lên cán ô để biết <span class="jp">どれが わたしの かさ</span>.',
+      ex: [
+        { j: 'あなた|の |かさ|は |どれ|ですか。', r: 'anata|no|kasa|wa|dore|desu ka', v: 'Cái ô của bạn là cái nào?', k: 'あなたの傘はどれですか。' },
+        { j: 'あれ|です。', r: 'are|desu', v: 'Là cái đằng kia kìa.', k: 'あれです。' },
+        { j: 'どの |かさ|ですか。', r: 'dono|kasa|desu ka', v: 'Cái ô nào ạ?', k: 'どの傘ですか。' },
+        { j: 'あの |あかい |かさ|です。', r: 'ano|akai|kasa|desu', v: 'Cái ô màu đỏ đằng kia ạ.', k: 'あの赤い傘です。' },
+        { j: 'どれ|が |やすい|ですか。', r: 'dore|ga|yasui|desu ka', v: 'Cái nào rẻ ạ?', k: 'どれが安いですか。' },
+        { j: 'これ|が |やすい|です。', r: 'kore|ga|yasui|desu', v: 'Cái này rẻ ạ.', k: 'これが安いです。' },
+        { j: 'どの |かばん|が |たなか|さん|の|ですか。', r: 'dono|kaban|ga|Tanaka|-san|no|desu ka', v: 'Cái cặp nào là của anh Tanaka?', k: 'どの鞄が田中さんのですか。' },
+        { j: 'その |くろい |かばん|です。', r: 'sono|kuroi|kaban|desu', v: 'Cái cặp màu đen đó ạ.', k: 'その黒い鞄です。' },
+        { j: 'どれ|が |いい|ですか。', r: 'dore|ga|ii|desu ka', v: 'Bạn thấy cái nào được?', k: 'どれがいいですか。' },
+      ],
+      fill: [
+        { ex: 0, tok: 4, wrong: ['なに', 'だれ'], why: 'Hỏi "cái nào" → <b class="jp">どれ</b>. (<span class="jp">なに</span> = cái gì, <span class="jp">だれ</span> = ai)' },
+        { ex: 2, tok: 0, wrong: ['どれ', 'どこ'], why: 'Có danh từ <span class="jp">かさ</span> đi sau thì dùng <b class="jp">どの</b>. (<span class="jp">どれ</span> đứng một mình, <span class="jp">どこ</span> = ở đâu)' },
+        { ex: 3, tok: 0, wrong: ['あれ', 'あそこ'], why: 'Trước tính từ + danh từ dùng <b class="jp">あの</b>: <span class="jp">あの あかい かさ</span>. (<span class="jp">あれ</span> đứng một mình, <span class="jp">あそこ</span> = chỗ kia)' },
+        { ex: 4, tok: 1, wrong: ['は', 'を'], why: 'Từ để hỏi <span class="jp">どれ</span> làm chủ ngữ thì đi với <b class="jp">が</b>, không dùng <span class="jp">は</span>.' },
+        { ex: 5, tok: 1, wrong: ['は', 'を'], why: 'Trả lời câu <span class="jp">どれが…?</span> cũng giữ <b class="jp">が</b>: <span class="jp">これ<b>が</b> やすいです</span>.' },
+      ],
+      talk: [
+        { q: 'あなたの かさは どれですか。', qr: 'anata no kasa wa dore desu ka?', qv: 'Ở giá để ô trước cửa lớp có rất nhiều ô. Bạn cùng lớp hỏi ô của bạn là cái nào — nó ở đằng xa kia.', a: 1, wrong: [['あのです。', 'ano desu.'], ['どれです。', 'dore desu.']] },
+        { q: 'どの かさですか。', qr: 'dono kasa desu ka?', qv: 'Bạn nhờ nhân viên lấy giúp ô, họ hỏi lại "Cái ô nào ạ?" — là cái ô màu đỏ đằng kia.', a: 3, wrong: [['あれ あかい かさです。', 'are akai kasa desu.'], ['どの あかい かさです。', 'dono akai kasa desu.']] },
+        { q: 'どれが やすいですか。', qr: 'dore ga yasui desu ka?', qv: 'Ở chợ đồ cũ, bạn bè hỏi trong mấy món này cái nào rẻ — đó là món bạn đang cầm trên tay.', a: 5, wrong: [['これは やすいですか。', 'kore wa yasui desu ka.'], ['どれが やすいです。', 'dore ga yasui desu.']] },
+        { q: 'どの かばんが たなかさんのですか。', qr: 'dono kaban ga Tanaka-san no desu ka?', qv: 'Cô giáo hỏi cái cặp nào là của anh Tanaka — đó là cái cặp màu đen ở ngay cạnh cô.', a: 7, wrong: [['それ くろい かばんです。', 'sore kuroi kaban desu.'], ['その くろいの かばんです。', 'sono kuroi no kaban desu.']] },
+        { sit: 'Ở tiệm bánh có rất nhiều loại bánh. Bạn muốn hỏi bạn đi cùng xem nên chọn cái nào:', a: 8, wrong: [['どの いいですか。', 'dono ii desu ka.'], ['どれは いいですか。', 'dore wa ii desu ka.']] },
       ],
     },
   });
