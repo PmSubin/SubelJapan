@@ -422,7 +422,7 @@ window.SJ = window.SJ || {};
   BASE.forEach(l => { SJ.TALK_L[l.id] = l; });
   SJ.TALK_UNITS = [
     { id: 'tq1', title: 'Chào hỏi', jp: 'あいさつ', icon: 'wave_hand', color: '#ff6b9a', desc: 'Chào trong ngày, cảm ơn, xin lỗi, câu cửa miệng, đáp lời khi nghe, lời chúc mừng, đến nhà người khác chơi, chào ở lớp học & chỗ làm thêm', lessons: ['g1', 'g17', 'g18', 'g19', 'g50', 'g72', 'g83'] },
-    { id: 'tq2', title: 'Giới thiệu bản thân', jp: 'じこしょうかい', icon: 'nametag', color: '#ff8a3d', desc: 'Tên, nghề, quê quán; hỏi "phải không?", nói "không phải", "cũng vậy", hỏi tuổi', lessons: ['g2', 'g3', 'g4', 'g20', 'g21', 'g71'] },
+    { id: 'tq2', title: 'Giới thiệu bản thân', jp: 'じこしょうかい', icon: 'nametag', color: '#ff8a3d', desc: 'Tên, nghề, quê quán; hỏi "phải không?", nói "không phải", "cũng vậy", hỏi tuổi, kể về gia đình', lessons: ['g2', 'g3', 'g4', 'g20', 'g21', 'g71', 'g84'] },
     { id: 'tq3', title: 'Đồ vật', jp: 'これは なんですか', icon: 'gift', color: '#4aa8ff', desc: 'Cái này, cái đó, của ai, màu gì, tiếng Nhật gọi là gì, sách gì, hàng nước nào, cái nào? どれ・どの', lessons: ['g5', 'g6', 'g22', 'g23', 'g51', 'g70', 'g81'] },
     { id: 'tq4', title: 'Số & mua sắm', jp: 'かいもの', icon: 'shop', color: '#f2a516', desc: 'Đếm số, hỏi giá, đếm đồ vật, gọi món, mua ở cửa hàng tiện lợi, chọn & thử đồ, đếm tờ / cây / quyển', lessons: ['g24', 'g8', 'g52', 'g25', 'g26', 'g69', 'g82'] },
     { id: 'tq5', title: 'Nơi chốn', jp: 'どこですか', icon: 'map', color: '#1fb5a8', desc: 'Ở đâu, có không, trên dưới trong ngoài, có ai ở đó, ở tầng mấy, sống ở đâu, gần hay xa, bên phải / bên trái / ở giữa', lessons: ['g7', 'g27', 'g28', 'g29', 'g53', 'g68', 'g80'] },

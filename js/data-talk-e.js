@@ -34,6 +34,7 @@
  *  - g81: Cái nào? どれ・どの (chặng 3 · Đồ vật)
  *  - g82: Đếm tờ, cây, quyển 〜まい・〜ほん・〜さつ (chặng 4 · Số & mua sắm)
  *  - g83: Chào ở lớp học & chỗ làm thêm おつかれさまです・おさきに しつれいします (chặng 1 · Chào hỏi)
+ *  - g84: Gia đình tôi かぞくは なんにん？・ちち・おとうさん (chặng 2 · Giới thiệu bản thân)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1318,6 +1319,46 @@ window.SJ = window.SJ || {};
         { q: 'あ、リンさん！ おひさしぶりです。', qr: 'a, Rin-san! ohisashiburi desu.', qv: 'Một năm rồi mới gặp lại anh Tanaka ở nhà ga.', a: 6, wrong: [['はじめまして。', 'hajimemashite.'], 2] },
         { sit: 'Ngày đầu tiên đi làm thêm ở cửa hàng, bạn chào mọi người:', a: 7, wrong: [1, ['きょうから おめでとう ございます。', 'kyou kara omedetou gozaimasu.']] },
         { sit: 'Đến thang máy cùng lúc với cô giáo, bạn nhường cô vào trước:', a: 8, wrong: [2, 5] },
+      ],
+    },
+    g84: {
+      title: 'Gia đình tôi', jp: 'かぞくは なんにん？', icon: 'family',
+      goal: 'Nói nhà mình có mấy người, kể từng người bằng と, và phân biệt từ gọi người nhà mình (ちち・はは) với người nhà của người khác (おとうさん・おかあさん)',
+      pattern: { parts: [['わたしの かぞく', 'n'], ['は', 'p', 'wa'], ['Số người (〜にん)', 't'], ['です', 'e', 'desu']], mean: 'Gia đình tôi có … người' },
+      points: [
+        'Đếm người: <b class="jp">ひとり</b> (1 người), <b class="jp">ふたり</b> (2 người) đọc riêng. Từ 3 trở đi là số + <b class="jp">にん</b>: <span class="jp">さんにん</span>, <b class="jp">よにん</b> (4 — không nói よんにん), <span class="jp">ごにん</span>, <span class="jp">ろくにん</span>, <span class="jp">しちにん</span> (hoặc <span class="jp">ななにん</span>). Hỏi mấy người: <b class="jp">なんにん</b>.',
+        'Kể từng người, nối bằng <b class="jp">と</b> (và): <span class="jp">ちちと ははと あにと わたしです</span> = bố, mẹ, anh trai và tôi. Nhớ kể cả chính mình nhé!',
+        'Kể về nhà <b>mình</b> với người ngoài thì dùng từ khiêm tốn: <b class="jp">ちち</b> (bố), <b class="jp">はは</b> (mẹ), <span class="jp">あに</span> (anh trai), <span class="jp">あね</span> (chị gái), <span class="jp">おとうと</span>, <span class="jp">いもうと</span>.',
+        'Nói về nhà <b>người khác</b> thì dùng từ kính trọng: <b class="jp">おとうさん</b>, <b class="jp">おかあさん</b>, <span class="jp">おにいさん</span>, <span class="jp">おねえさん</span>, <span class="jp">おとうとさん</span>, <span class="jp">いもうとさん</span>. Hỏi lịch sự: <b class="jp">ごかぞくは なんにんですか</b>.',
+        'Không có anh chị em: <b class="jp">ひとりっこです</b> (tôi là con một). Có mấy người thì số đứng trước います: <span class="jp">あねが ふたり います</span>.',
+      ],
+      tip: 'Ở trong nhà, người Nhật vẫn gọi thẳng bố mẹ là <span class="jp">おとうさん</span>, <span class="jp">おかあさん</span> (trẻ nhỏ hay gọi <span class="jp">パパ</span>, <span class="jp">ママ</span>). Chỉ khi kể với người ngoài — thầy cô, đồng nghiệp, bạn mới quen — mới đổi sang <span class="jp">ちち</span>, <span class="jp">はは</span>. Nói đúng cách này là người nghe thấy bạn rất lễ phép đó!',
+      ex: [
+        { j: 'ごかぞく|は |なんにん|ですか。', r: 'gokazoku|wa|nannin|desu ka', v: 'Gia đình bạn có mấy người?', k: 'ご家族は何人ですか。' },
+        { j: 'よにん|です。', r: 'yonin|desu', v: 'Nhà mình có 4 người.', k: '4人です。' },
+        { j: 'ちち|と |はは|と |あに|と |わたし|です。', r: 'chichi|to|haha|to|ani|to|watashi|desu', v: 'Bố, mẹ, anh trai và mình.', k: '父と母と兄と私です。' },
+        { j: 'わたし|の |かぞく|は |ごにん|です。', r: 'watashi|no|kazoku|wa|gonin|desu', v: 'Gia đình tôi có 5 người.', k: '私の家族は5人です。' },
+        { j: 'ちち|は |かいしゃいん|です。', r: 'chichi|wa|kaishain|desu', v: 'Bố tôi là nhân viên công ty.', k: '父は会社員です。' },
+        { j: 'はは|は |かんごし|です。', r: 'haha|wa|kangoshi|desu', v: 'Mẹ tôi là y tá.', k: '母は看護師です。' },
+        { j: 'おかあさん|は |おげんき|ですか。', r: 'okaasan|wa|ogenki|desu ka', v: 'Mẹ bạn có khoẻ không?', k: 'お母さんはお元気ですか。' },
+        { j: 'あね|が |ふたり |います。', r: 'ane|ga|futari|imasu', v: 'Tôi có hai chị gái.', k: '姉が2人います。' },
+        { j: 'ひとりっこ|です。', r: 'hitorikko|desu', v: 'Mình là con một.', k: '一人っ子です。' },
+        { j: 'おねえさん|は |なんさい|ですか。', r: 'oneesan|wa|nansai|desu ka', v: 'Chị gái bạn bao nhiêu tuổi?', k: 'お姉さんは何歳ですか。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['なんさい', 'なんじ'], why: 'Hỏi mấy người = <b class="jp">なんにん</b>. (<span class="jp">なんさい</span> = mấy tuổi, <span class="jp">なんじ</span> = mấy giờ)' },
+        { ex: 1, tok: 0, wrong: ['よんにん', 'しにん'], why: '4 người đọc là <b class="jp">よにん</b>, không nói よんにん hay しにん.' },
+        { ex: 2, tok: 0, wrong: ['おとうさん', 'ちちさん'], why: 'Kể về bố <b>của mình</b> với người khác → <b class="jp">ちち</b>. (<span class="jp">おとうさん</span> dùng cho bố của người khác; không có từ ちちさん)' },
+        { ex: 6, tok: 0, wrong: ['はは', 'ははさん'], why: 'Hỏi thăm mẹ <b>của người khác</b> → <b class="jp">おかあさん</b>. (<span class="jp">はは</span> chỉ dùng cho mẹ mình)' },
+        { ex: 7, tok: 2, wrong: ['ににん', 'ふたつ'], why: '2 người đọc riêng là <b class="jp">ふたり</b>. (<span class="jp">ふたつ</span> dùng đếm đồ vật)' },
+      ],
+      talk: [
+        { q: 'ごかぞくは なんにんですか。', qr: 'gokazoku wa nannin desu ka?', qv: 'Người mới quen hỏi nhà bạn có mấy người — nhà bạn có 4 người.', a: 1, wrong: [['よんにんです。', 'yonnin desu.'], ['よっつです。', 'yottsu desu.']] },
+        { sit: 'Cô giáo hỏi nhà bạn có những ai. Nhà bạn có bố, mẹ, anh trai và bạn:', a: 2, wrong: [['おとうさんと おかあさんと おにいさんと わたしです。', 'otousan to okaasan to oniisan to watashi desu.'], ['ちちさんと ははさんと あにさんと わたしです。', 'chichi-san to haha-san to ani-san to watashi desu.']] },
+        { q: 'おかあさんは おげんきですか。', qr: 'okaasan wa ogenki desu ka?', qv: 'Bác chủ nhà người Nhật hỏi thăm mẹ bạn ở Việt Nam — mẹ bạn vẫn khoẻ.', a: ['はい、ははは げんきです。', 'hai, haha wa genki desu.', 'Vâng, mẹ cháu khoẻ ạ.'], wrong: [['はい、おかあさんは おげんきです。', 'hai, okaasan wa ogenki desu.'], ['はい、ははさんは げんきです。', 'hai, haha-san wa genki desu.']] },
+        { sit: 'Bạn muốn hỏi thăm mẹ của một người bạn Nhật:', a: 6, wrong: [['ははは おげんきですか。', 'haha wa ogenki desu ka?'], ['おかあさんは なんにんですか。', 'okaasan wa nannin desu ka?']] },
+        { q: 'きょうだいは いますか。', qr: 'kyoudai wa imasu ka?', qv: 'Bạn cùng lớp hỏi bạn có anh chị em không — bạn không có ai, bạn là con một.', a: 8, wrong: [['ひとつっこです。', 'hitotsukko desu.'], ['ひとりっこが います。', 'hitorikko ga imasu.']] },
+        { sit: 'Xem ảnh của bạn Yuki, bạn thấy chị gái của Yuki và muốn hỏi chị ấy bao nhiêu tuổi:', a: 9, wrong: [['あねは なんさいですか。', 'ane wa nansai desu ka?'], ['おねえさんは なんにんですか。', 'oneesan wa nannin desu ka?']] },
       ],
     },
   });
