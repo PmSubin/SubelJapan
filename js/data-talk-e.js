@@ -33,6 +33,7 @@
  *  - g80: Bên phải, bên trái, ở giữa みぎ・ひだり・あいだ・むかい (chặng 5 · Nơi chốn)
  *  - g81: Cái nào? どれ・どの (chặng 3 · Đồ vật)
  *  - g82: Đếm tờ, cây, quyển 〜まい・〜ほん・〜さつ (chặng 4 · Số & mua sắm)
+ *  - g83: Chào ở lớp học & chỗ làm thêm おつかれさまです・おさきに しつれいします (chặng 1 · Chào hỏi)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1279,6 +1280,44 @@ window.SJ = window.SJ || {};
         { q: 'えんぴつは なんぼん ありますか。', qr: 'enpitsu wa nanbon arimasu ka?', qv: 'Cô giáo hỏi trong hộp bút của bạn có mấy cây bút chì — có 3 cây.', a: 4, wrong: [['えんぴつが さんまい あります。', 'enpitsu ga sanmai arimasu.'], ['えんぴつが さんほん あります。', 'enpitsu ga sanhon arimasu.']] },
         { q: 'ほんを なんさつ かりましたか。', qr: 'hon o nansatsu karimashita ka?', qv: 'Bạn vừa ra khỏi thư viện, bạn cùng lớp hỏi bạn đã mượn mấy quyển — bạn mượn 2 quyển.', a: 6, wrong: [['ほんを にほん かりました。', 'hon o nihon karimashita.'], ['ほんを にまい かりました。', 'hon o nimai karimashita.']] },
         { sit: 'Ở quầy bán vé rạp phim, nhóm bạn có 4 người. Bạn muốn mua 4 vé:', a: 8, wrong: [['チケットを よんほん ください。', 'chiketto o yonhon kudasai.'], ['チケットを よにん ください。', 'chiketto o yonin kudasai.']] },
+      ],
+    },
+    g83: {
+      title: 'Chào ở lớp học & chỗ làm thêm', jp: 'おつかれさまです', icon: 'worker', kind: 'phrase',
+      goal: 'Chào đồng nghiệp, xin phép về trước, vào và ra phòng giáo viên, xin lỗi vì để người khác chờ và chào người lâu ngày gặp lại',
+      points: [
+        '<b class="jp">おつかれさまです</b> là câu chào "quốc dân" ở chỗ làm và câu lạc bộ: gặp đồng nghiệp trong giờ làm, gặp nhau ở hành lang đều nói được (nghĩa đen: "bạn vất vả rồi"). Khi ai đó vừa <b>làm xong</b> việc hay ra về thì nói <b class="jp">おつかれさまでした</b>.',
+        'Hết giờ mà mọi người còn đang làm, mình về trước thì nói <b class="jp">おさきに しつれいします</b> (xin phép về trước ạ). Mọi người sẽ đáp <span class="jp">おつかれさまでした</span>. Đừng nói <span class="jp">いってきます</span>: câu đó là khi ra khỏi nhà rồi sẽ quay lại.',
+        'Gõ cửa bước vào phòng giáo viên hay phòng sếp: <b class="jp">しつれいします</b> (xin phép ạ). Xong việc, cúi chào ra về: <b class="jp">しつれいしました</b> — đuôi <span class="jp">ました</span> vì đã làm phiền xong.',
+        'Để ai đó phải chờ mình: <b class="jp">おまたせしました</b> (xin lỗi đã để bạn chờ). Lâu ngày mới gặp lại: <b class="jp">おひさしぶりです</b>; với bạn thân chỉ cần <span class="jp">ひさしぶり！</span>',
+        'Ngày đầu đi làm hay vào lớp mới: <b class="jp">きょうから よろしく おねがいします</b>. Nhường người khác đi trước: <b class="jp">おさきに どうぞ</b> (mời bạn trước ạ).',
+      ],
+      tip: 'Ở nhiều chỗ làm thêm như nhà hàng, cửa hàng tiện lợi, người Nhật chào nhau <span class="jp">おはようございます</span> lúc <b>bắt đầu ca</b>, kể cả ca chiều hay ca tối! Còn <span class="jp">おつかれさまです</span> thì nghe suốt cả ngày — học câu này trước là đi làm thêm tự tin hơn hẳn.',
+      ex: [
+        { j: 'おつかれさま|です。', r: 'otsukaresama|desu', v: 'Chào anh / chị ạ. (chào đồng nghiệp trong giờ làm)', k: 'お疲れ様です。' },
+        { j: 'おつかれさま|でした。', r: 'otsukaresama|deshita', v: 'Anh / chị vất vả rồi ạ. (khi ai đó làm xong hay ra về)', k: 'お疲れ様でした。' },
+        { j: 'おさきに |しつれいします。', r: 'osaki ni|shitsurei shimasu', v: 'Em xin phép về trước ạ.', k: 'お先に失礼します。' },
+        { j: 'しつれいします。', r: 'shitsurei shimasu', v: 'Em xin phép ạ. (khi bước vào phòng)', k: '失礼します。' },
+        { j: 'しつれいしました。', r: 'shitsurei shimashita', v: 'Em xin phép ra ạ. (khi rời phòng)', k: '失礼しました。' },
+        { j: 'おまたせしました。', r: 'omatase shimashita', v: 'Xin lỗi đã để bạn chờ.', k: 'お待たせしました。' },
+        { j: 'おひさしぶり|です。', r: 'ohisashiburi|desu', v: 'Lâu lắm rồi mới gặp ạ!', k: 'お久しぶりです。' },
+        { j: 'きょう|から |よろしく |おねがいします。', r: 'kyou|kara|yoroshiku|onegaishimasu', v: 'Từ hôm nay mong mọi người giúp đỡ ạ.', k: '今日からよろしくお願いします。' },
+        { j: 'おさきに |どうぞ。', r: 'osaki ni|douzo', v: 'Mời bạn đi trước ạ.', k: 'お先にどうぞ。' },
+      ],
+      fill: [
+        { ex: 2, tok: 1, wrong: ['いってきます。', 'おかえりなさい。'], why: 'Về trước đồng nghiệp: おさきに <b class="jp">しつれいします</b> (xin phép về trước). <span class="jp">いってきます</span> là khi ra khỏi nhà rồi sẽ quay lại, <span class="jp">おかえりなさい</span> là câu đón người về nhà.' },
+        { ex: 5, tok: 0, wrong: ['おつかれさまでした。', 'おじゃましました。'], why: 'Để người khác phải chờ mình thì nói <b class="jp">おまたせしました</b>. (<span class="jp">おつかれさまでした</span> = bạn vất vả rồi, <span class="jp">おじゃましました</span> = lúc ra về từ nhà người khác)' },
+        { ex: 6, tok: 0, wrong: ['おげんき', 'おさきに'], why: 'Lâu ngày gặp lại: <b class="jp">おひさしぶり</b>です. (<span class="jp">おげんきですか</span> là câu hỏi "có khoẻ không?", <span class="jp">おさきに</span> = trước)' },
+        { ex: 7, tok: 3, wrong: ['ください。', 'ありがとう。'], why: 'Câu chào ngày đầu: よろしく <b class="jp">おねがいします</b> (mong được giúp đỡ). Không nói よろしく ください.' },
+      ],
+      talk: [
+        { sit: 'Hết ca làm thêm, các đồng nghiệp vẫn đang làm việc. Bạn xin phép về trước:', a: 2, wrong: [['いってきます。', 'ittekimasu.'], ['おじゃましました。', 'ojamashimashita.']] },
+        { q: 'おさきに しつれいします。', qr: 'osaki ni shitsurei shimasu.', qv: 'Hết giờ, chị đồng nghiệp chào mọi người để về trước.', a: 1, wrong: [['いってらっしゃい。', 'itterasshai.'], ['おまたせしました。', 'omatase shimashita.']] },
+        { sit: 'Bạn gõ cửa phòng giáo viên rồi bước vào:', a: 3, wrong: [['ただいま。', 'tadaima.'], ['しつれいしました。', 'shitsurei shimashita.']] },
+        { sit: 'Bạn đến điểm hẹn muộn 5 phút, bạn bè đang đứng chờ. Bạn chạy tới và nói:', a: 5, wrong: [8, 6] },
+        { q: 'あ、リンさん！ おひさしぶりです。', qr: 'a, Rin-san! ohisashiburi desu.', qv: 'Một năm rồi mới gặp lại anh Tanaka ở nhà ga.', a: 6, wrong: [['はじめまして。', 'hajimemashite.'], 2] },
+        { sit: 'Ngày đầu tiên đi làm thêm ở cửa hàng, bạn chào mọi người:', a: 7, wrong: [1, ['きょうから おめでとう ございます。', 'kyou kara omedetou gozaimasu.']] },
+        { sit: 'Đến thang máy cùng lúc với cô giáo, bạn nhường cô vào trước:', a: 8, wrong: [2, 5] },
       ],
     },
   });
