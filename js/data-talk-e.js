@@ -32,6 +32,7 @@
  *  - g79: Đã… chưa? もう 〜ましたか・まだです (chặng 6 · Thời gian)
  *  - g80: Bên phải, bên trái, ở giữa みぎ・ひだり・あいだ・むかい (chặng 5 · Nơi chốn)
  *  - g81: Cái nào? どれ・どの (chặng 3 · Đồ vật)
+ *  - g82: Đếm tờ, cây, quyển 〜まい・〜ほん・〜さつ (chặng 4 · Số & mua sắm)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1240,6 +1241,44 @@ window.SJ = window.SJ || {};
         { q: 'どれが やすいですか。', qr: 'dore ga yasui desu ka?', qv: 'Ở chợ đồ cũ, bạn bè hỏi trong mấy món này cái nào rẻ — đó là món bạn đang cầm trên tay.', a: 5, wrong: [['これは やすいですか。', 'kore wa yasui desu ka.'], ['どれが やすいです。', 'dore ga yasui desu.']] },
         { q: 'どの かばんが たなかさんのですか。', qr: 'dono kaban ga Tanaka-san no desu ka?', qv: 'Cô giáo hỏi cái cặp nào là của anh Tanaka — đó là cái cặp màu đen ở ngay cạnh cô.', a: 7, wrong: [['それ くろい かばんです。', 'sore kuroi kaban desu.'], ['その くろいの かばんです。', 'sono kuroi no kaban desu.']] },
         { sit: 'Ở tiệm bánh có rất nhiều loại bánh. Bạn muốn hỏi bạn đi cùng xem nên chọn cái nào:', a: 8, wrong: [['どの いいですか。', 'dono ii desu ka.'], ['どれは いいですか。', 'dore wa ii desu ka.']] },
+      ],
+    },
+    g82: {
+      title: 'Đếm tờ, cây, quyển', jp: '〜まい・〜ほん・〜さつ', icon: 'books',
+      goal: 'Đếm đồ mỏng bằng 〜まい, đồ dài bằng 〜ほん, sách vở bằng 〜さつ và hỏi なんまい / なんぼん / なんさつ',
+      pattern: { parts: [['Đồ vật', 'n'], ['を', 'p', 'o'], ['số + まい / ほん / さつ', 't'], ['ください', 'e', 'kudasai']], mean: 'Cho tôi … tờ / cây / quyển …' },
+      points: [
+        '<b class="jp">〜まい</b> đếm đồ <b>mỏng, phẳng</b>: giấy, tem, vé, đĩa, áo phông. Đọc rất đều, không biến âm: <span class="jp">いちまい, にまい, さんまい, よんまい, ごまい</span>… Hỏi mấy tờ: <b class="jp">なんまい</b>.',
+        '<b class="jp">〜ほん</b> đếm đồ <b>dài, thon</b>: bút, chai, ô, quả chuối. Có biến âm, phải học thuộc: <b class="jp">いっぽん</b> (1), <span class="jp">にほん</span> (2), <b class="jp">さんぼん</b> (3), <span class="jp">よんほん</span> (4), <span class="jp">ごほん</span> (5), <b class="jp">ろっぽん</b> (6), <span class="jp">ななほん</span> (7), <b class="jp">はっぽん</b> (8), <span class="jp">きゅうほん</span> (9), <b class="jp">じゅっぽん</b> (10). Hỏi mấy cây: <b class="jp">なんぼん</b>.',
+        '<b class="jp">〜さつ</b> đếm <b>sách, vở, tạp chí</b>: <b class="jp">いっさつ</b> (1), <span class="jp">にさつ</span> (2), <span class="jp">さんさつ</span> (3), <span class="jp">よんさつ</span> (4)… 8 và 10 cũng biến âm: <span class="jp">はっさつ</span>, <span class="jp">じゅっさつ</span>. Hỏi mấy quyển: <b class="jp">なんさつ</b>.',
+        'Số lượng đứng chỗ giống bài "Đếm đồ vật": <b>sau</b> <span class="jp">を / が</span>, <b>trước</b> động từ: <span class="jp">きってを <b>にまい</b> ください</span>, <span class="jp">えんぴつが <b>さんぼん</b> あります</span>.',
+      ],
+      tip: 'Cẩn thận: <span class="jp">にほん</span> vừa là "2 cây / 2 chai", vừa là "nước Nhật"! Gọi <span class="jp">ビールを にほん ください</span> ở quán là xin 2 chai bia, không phải xin nước Nhật đâu nhé. Người Nhật nghe theo ngữ cảnh nên không ai nhầm cả.',
+      ex: [
+        { j: 'きって|を |にまい |ください。', r: 'kitte|o|nimai|kudasai', v: 'Cho tôi 2 con tem.', k: '切手を2枚ください。' },
+        { j: 'かみ|は |なんまい |ありますか。', r: 'kami|wa|nanmai|arimasu ka', v: 'Có mấy tờ giấy?', k: '紙は何枚ありますか。' },
+        { j: 'さんまい |あります。', r: 'sanmai|arimasu', v: 'Có 3 tờ.', k: '3枚あります。' },
+        { j: 'みず|を |いっぽん |ください。', r: 'mizu|o|ippon|kudasai', v: 'Cho tôi 1 chai nước.', k: '水を1本ください。' },
+        { j: 'えんぴつ|が |さんぼん |あります。', r: 'enpitsu|ga|sanbon|arimasu', v: 'Có 3 cây bút chì.', k: '鉛筆が3本あります。' },
+        { j: 'かさ|は |なんぼん |ありますか。', r: 'kasa|wa|nanbon|arimasu ka', v: 'Có mấy cây ô?', k: '傘は何本ありますか。' },
+        { j: 'ほん|を |にさつ |かりました。', r: 'hon|o|nisatsu|karimashita', v: 'Tôi đã mượn 2 quyển sách.', k: '本を2冊借りました。' },
+        { j: 'ノート|を |いっさつ |ください。', r: 'nooto|o|issatsu|kudasai', v: 'Cho tôi 1 quyển vở.', k: 'ノートを1冊ください。' },
+        { j: 'チケット|を |よんまい |ください。', r: 'chiketto|o|yonmai|kudasai', v: 'Cho tôi 4 vé.', k: 'チケットを4枚ください。' },
+        { j: 'バナナ|を |ろっぽん |かいました。', r: 'banana|o|roppon|kaimashita', v: 'Tôi đã mua 6 quả chuối.', k: 'バナナを6本買いました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['にほん', 'にさつ'], why: 'Tem mỏng, phẳng → đếm bằng <b class="jp">まい</b>: <span class="jp">にまい</span> (2 con tem). (<span class="jp">にほん</span> cho đồ dài, <span class="jp">にさつ</span> cho sách vở)' },
+        { ex: 3, tok: 2, wrong: ['いちほん', 'いちまい'], why: 'Chai nước dài → <b class="jp">ほん</b>. Số 1 + ほん biến âm thành <b class="jp">いっぽん</b>, không nói いちほん.' },
+        { ex: 4, tok: 2, wrong: ['さんほん', 'さんぽん'], why: 'Số 3 + ほん đọc là <b class="jp">さんぼん</b> (ほ → ぼ).' },
+        { ex: 6, tok: 2, wrong: ['にまい', 'にほん'], why: 'Sách, vở đếm bằng <b class="jp">さつ</b>: <span class="jp">にさつ</span> (2 quyển).' },
+        { ex: 5, tok: 2, wrong: ['なんほん', 'なんまい'], why: 'Hỏi mấy cây / mấy chai → <b class="jp">なんぼん</b> (ほ → ぼ, giống さんぼん).' },
+      ],
+      talk: [
+        { q: 'きっては なんまいですか。', qr: 'kitte wa nanmai desu ka?', qv: 'Ở bưu điện, nhân viên hỏi bạn cần mấy con tem — bạn cần 2 con.', a: ['にまい おねがいします。', 'nimai onegaishimasu.', '2 con ạ.'], wrong: [['にほん おねがいします。', 'nihon onegaishimasu.'], ['ふたり おねがいします。', 'futari onegaishimasu.']] },
+        { sit: 'Ở cửa hàng tiện lợi, bạn muốn mua 1 chai nước:', a: 3, wrong: [['みずを いちほん ください。', 'mizu o ichihon kudasai.'], ['みずを いちまい ください。', 'mizu o ichimai kudasai.']] },
+        { q: 'えんぴつは なんぼん ありますか。', qr: 'enpitsu wa nanbon arimasu ka?', qv: 'Cô giáo hỏi trong hộp bút của bạn có mấy cây bút chì — có 3 cây.', a: 4, wrong: [['えんぴつが さんまい あります。', 'enpitsu ga sanmai arimasu.'], ['えんぴつが さんほん あります。', 'enpitsu ga sanhon arimasu.']] },
+        { q: 'ほんを なんさつ かりましたか。', qr: 'hon o nansatsu karimashita ka?', qv: 'Bạn vừa ra khỏi thư viện, bạn cùng lớp hỏi bạn đã mượn mấy quyển — bạn mượn 2 quyển.', a: 6, wrong: [['ほんを にほん かりました。', 'hon o nihon karimashita.'], ['ほんを にまい かりました。', 'hon o nimai karimashita.']] },
+        { sit: 'Ở quầy bán vé rạp phim, nhóm bạn có 4 người. Bạn muốn mua 4 vé:', a: 8, wrong: [['チケットを よんほん ください。', 'chiketto o yonhon kudasai.'], ['チケットを よにん ください。', 'chiketto o yonin kudasai.']] },
       ],
     },
   });
