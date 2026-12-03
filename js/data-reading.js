@@ -650,6 +650,24 @@ window.SJ = window.SJ || {};
         ['B', 'はい、がんばります。ありがとうございます。', 'hai, ganbarimasu. arigatou gozaimasu.', 'Dạ được ạ, em sẽ cố gắng. Em cảm ơn ạ.'],
       ],
       note: 'アルバイト (バイト) = việc làm thêm. めんせつ = buổi phỏng vấn. Khi vào phòng phỏng vấn, nói しつれいします (xin phép), rồi giới thiệu tên bằng 〜と もうします (cách nói khiêm tốn của 〜です). 〜た ことが あります = đã từng làm …. はたらけます là thể "có thể" của はたらきます (làm việc), nên はたらけますか = bạn làm được không? Đếm ngày: みっか (3 ngày), いつか (5 ngày). じきゅう = lương tính theo giờ; せんひゃくえん = 1.100 yên. せいふく = đồng phục. Cuối buổi nhớ nói がんばります (em sẽ cố gắng) để thể hiện tinh thần nhé.' },
+    { id: 'd19', title: 'Gửi đồ ở tiệm giặt khô', jp: 'クリーニングやで', icon: 'coat', level: 2,
+      people: { A: ['Bác chủ tiệm', 'grandma'], B: ['Bạn', 'student'] },
+      lines: [
+        ['A', 'いらっしゃいませ。', 'irasshaimase.', 'Xin chào quý khách.'],
+        ['B', 'すみません、この コートを クリーニング おねがいします。', 'sumimasen, kono kooto o kuriiningu onegaishimasu.', 'Xin lỗi, nhờ bác giặt giúp cái áo khoác này ạ.'],
+        ['A', 'はい、コートですね。ほかにも ありますか。', 'hai, kooto desu ne. hoka ni mo arimasu ka.', 'Vâng, áo khoác nhỉ. Còn đồ nào khác nữa không?'],
+        ['B', 'この シャツも おねがいします。ここに しみが あります。', 'kono shatsu mo onegaishimasu. koko ni shimi ga arimasu.', 'Nhờ bác cả cái áo sơ mi này nữa. Chỗ này có vết bẩn ạ.'],
+        ['A', 'わかりました。しみぬきは {三百円|さんびゃくえん}です。', 'wakarimashita. shiminuki wa sanbyaku en desu.', 'Được rồi. Tẩy vết bẩn thì 300 yên nhé.'],
+        ['B', 'はい、だいじょうぶです。いつ できますか。', 'hai, daijoubu desu. itsu dekimasu ka.', 'Dạ được ạ. Khi nào thì xong ạ?'],
+        ['A', 'あさっての ごご {四時|よじ}に できます。', 'asatte no gogo yoji ni dekimasu.', '4 giờ chiều ngày kia là xong nhé.'],
+        ['B', 'ぜんぶで いくらですか。', 'zenbu de ikura desu ka.', 'Tất cả hết bao nhiêu tiền ạ?'],
+        ['A', 'コートが {千二百円|せんにひゃくえん}、シャツが {三百円|さんびゃくえん}、しみぬきが {三百円|さんびゃくえん}で、ぜんぶで {千八百円|せんはっぴゃくえん}です。', 'kooto ga sennihyaku en, shatsu ga sanbyaku en, shiminuki ga sanbyaku en de, zenbu de senhappyaku en desu.', 'Áo khoác 1.200 yên, áo sơ mi 300 yên, tẩy vết bẩn 300 yên, tất cả là 1.800 yên.'],
+        ['B', 'はい、{二千円|にせんえん}で おねがいします。', 'hai, nisen en de onegaishimasu.', 'Dạ, cháu gửi 2.000 yên ạ.'],
+        ['A', '{二百円|にひゃくえん}の おつりです。こちらは ひきかえけんです。なくさないで くださいね。', 'nihyaku en no otsuri desu. kochira wa hikikaeken desu. nakusanaide kudasai ne.', 'Tiền thừa 200 yên đây. Còn đây là phiếu nhận đồ. Đừng làm mất nhé.'],
+        ['B', 'はい。とりに くる とき、これを もって きます。', 'hai. tori ni kuru toki, kore o motte kimasu.', 'Dạ. Khi đến lấy đồ, cháu sẽ mang phiếu này theo ạ.'],
+        ['A', 'はい、おまちして います。ありがとうございました。', 'hai, omachi shite imasu. arigatou gozaimashita.', 'Ừ, bác đợi cháu nhé. Cảm ơn cháu nhiều.'],
+      ],
+      note: 'クリーニングや = tiệm giặt khô (giặt đồ đẹp như áo khoác, vest). Còn コインランドリー là tiệm giặt tự động bỏ xu. しみ = vết bẩn, しみぬき = tẩy vết bẩn. あさって = ngày kia (sau ngày mai). Nhớ biến âm: さんびゃく (300), はっぴゃく (800), よじ (4 giờ, không đọc là よんじ). おつり = tiền thừa. ひきかえけん = phiếu nhận đồ, lúc đến lấy phải đưa phiếu này. 〜ないで ください = xin đừng …; とりに くる = đến để lấy (〜に くる = đến để làm gì).' },
   ];
 
   // ===== CÂU GIAO TIẾP: [tiếng Nhật, romaji, nghĩa] =====
