@@ -668,6 +668,26 @@ window.SJ = window.SJ || {};
         ['A', 'はい、おまちして います。ありがとうございました。', 'hai, omachi shite imasu. arigatou gozaimashita.', 'Ừ, bác đợi cháu nhé. Cảm ơn cháu nhiều.'],
       ],
       note: 'クリーニングや = tiệm giặt khô (giặt đồ đẹp như áo khoác, vest). Còn コインランドリー là tiệm giặt tự động bỏ xu. しみ = vết bẩn, しみぬき = tẩy vết bẩn. あさって = ngày kia (sau ngày mai). Nhớ biến âm: さんびゃく (300), はっぴゃく (800), よじ (4 giờ, không đọc là よんじ). おつり = tiền thừa. ひきかえけん = phiếu nhận đồ, lúc đến lấy phải đưa phiếu này. 〜ないで ください = xin đừng …; とりに くる = đến để lấy (〜に くる = đến để làm gì).' },
+    { id: 'd20', title: 'Đăng ký cư trú ở phường', jp: 'しやくしょで', icon: 'town', level: 2,
+      people: { A: ['Chị nhân viên', 'sis'], B: ['Bạn', 'student'] },
+      lines: [
+        ['A', 'こんにちは。ごようけんは なんでしょうか。', 'konnichiwa. goyouken wa nan deshou ka.', 'Xin chào. Bạn cần làm việc gì ạ?'],
+        ['B', 'すみません、ひっこして きました。じゅうみんとうろくを おねがいします。', 'sumimasen, hikkoshite kimashita. juumin touroku o onegaishimasu.', 'Xin lỗi, mình mới chuyển đến đây. Nhờ chị làm đăng ký cư trú giúp ạ.'],
+        ['A', 'はい。ざいりゅうカードと パスポートを おねがいします。', 'hai. zairyuu kaado to pasupooto o onegaishimasu.', 'Vâng. Cho tôi xem thẻ cư trú và hộ chiếu nhé.'],
+        ['B', 'はい、どうぞ。', 'hai, douzo.', 'Dạ, đây ạ.'],
+        ['A', 'ありがとうございます。では、この かみに じゅうしょと なまえを かいて ください。', 'arigatou gozaimasu. dewa, kono kami ni juusho to namae o kaite kudasai.', 'Cảm ơn bạn. Vậy bạn viết địa chỉ và tên vào tờ giấy này nhé.'],
+        ['B', 'なまえは カタカナで かきますか。', 'namae wa katakana de kakimasu ka.', 'Tên thì viết bằng Katakana ạ?'],
+        ['A', 'はい、カタカナで おねがいします。わからない ところは きいて くださいね。', 'hai, katakana de onegaishimasu. wakaranai tokoro wa kiite kudasai ne.', 'Vâng, viết bằng Katakana nhé. Chỗ nào không hiểu thì cứ hỏi tôi nhé.'],
+        ['B', 'すみません、ここは なにを かきますか。', 'sumimasen, koko wa nani o kakimasu ka.', 'Xin lỗi, chỗ này thì viết gì ạ?'],
+        ['A', 'そこは ひっこしの ひです。いつ ひっこしましたか。', 'soko wa hikkoshi no hi desu. itsu hikkoshimashita ka.', 'Chỗ đó là ngày chuyển nhà. Bạn chuyển đến hôm nào?'],
+        ['B', '{先週|せんしゅう}の {土曜日|どようび}、{十一月|じゅういちがつ}{二十日|はつか}です。', 'senshuu no doyoubi, juuichigatsu hatsuka desu.', 'Thứ bảy tuần trước, ngày 20 tháng 11 ạ.'],
+        ['A', 'わかりました。では、あちらで すこし おまちください。', 'wakarimashita. dewa, achira de sukoshi omachi kudasai.', 'Tôi hiểu rồi. Vậy bạn đợi một chút ở đằng kia nhé.'],
+        ['A', 'グエンさん、おまたせしました。ざいりゅうカードの うらに あたらしい じゅうしょを かきました。', 'guen san, omatase shimashita. zairyuu kaado no ura ni atarashii juusho o kakimashita.', 'Bạn Nguyễn ơi, xin lỗi đã để bạn đợi. Tôi đã ghi địa chỉ mới vào mặt sau thẻ cư trú rồi nhé.'],
+        ['B', 'ありがとうございます。こくみんけんこうほけんも ここで できますか。', 'arigatou gozaimasu. kokumin kenkou hoken mo koko de dekimasu ka.', 'Cảm ơn chị. Bảo hiểm y tế quốc dân cũng làm ở đây được không ạ?'],
+        ['A', 'ほけんは {二番|にばん}の まどぐちです。あちらへ どうぞ。', 'hoken wa niban no madoguchi desu. achira e douzo.', 'Bảo hiểm thì ở quầy số 2. Mời bạn qua bên kia ạ.'],
+        ['B', 'わかりました。ありがとうございました。', 'wakarimashita. arigatou gozaimashita.', 'Mình hiểu rồi. Cảm ơn chị nhiều ạ.'],
+      ],
+      note: 'しやくしょ = toà thị chính thành phố; ở Tokyo thì là くやくしょ (văn phòng quận), giống "phường" ở mình. Chuyển nhà đến chỗ mới thì trong 14 ngày phải đi làm じゅうみんとうろく (đăng ký cư trú). ざいりゅうカード = thẻ cư trú của người nước ngoài; nhân viên sẽ ghi địa chỉ mới ở うら (mặt sau) thẻ. ごようけん = việc cần làm (cách nói lịch sự). じゅうしょ = địa chỉ, ひっこし = chuyển nhà. Nhớ biến âm ngày: はつか (ngày 20), không đọc là にじゅうにち. まどぐち = quầy giao dịch. おまちください = xin vui lòng đợi; おまたせしました = xin lỗi đã để bạn đợi. こくみんけんこうほけん = bảo hiểm y tế quốc dân, thường làm luôn cùng ngày ở しやくしょ. あちらへ どうぞ: へ đọc là "e".' },
   ];
 
   // ===== CÂU GIAO TIẾP: [tiếng Nhật, romaji, nghĩa] =====
