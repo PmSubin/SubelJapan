@@ -246,6 +246,15 @@ window.SJ = window.SJ || {};
     ['強','CƯỜNG','mạnh','キョウ・ゴウ','つよ(い)','Cây cung (弓) to bên con bọ (虫) cứng cáp — mạnh mẽ ghê',[['強い','つよい','tsuyoi','mạnh'],['勉強','べんきょう','benkyou','việc học']]],
     ['弱','NHƯỢC','yếu','ジャク','よわ(い)','Hai cây cung (弓 弓) cong oặt, dây chùng lỏng (冫 冫) — yếu xìu',[['弱い','よわい','yowai','yếu'],['弱虫','よわむし','yowamushi','đồ nhát gan']]],
     ['明','MINH','sáng','メイ・ミョウ','あか(るい)・あ(かり)','Mặt trời (日) đứng cạnh mặt trăng (月) — sáng rực cả ngày lẫn đêm',[['明るい','あかるい','akarui','sáng sủa, vui tươi'],['明日','あした','ashita','ngày mai']]],
+    // bài j16 — màu sắc, âm nhạc & cơ thể
+    ['色','SẮC','màu sắc','ショク・シキ','いろ','Một người (⺈) cúi xuống ôm người kia (巴) — mặt đỏ ửng lên đủ màu',[['色','いろ','iro','màu sắc'],['景色','けしき','keshiki','phong cảnh']]],
+    ['赤','XÍCH','màu đỏ','セキ','あか(い)','Đất (土) ở trên, ngọn lửa (灬 biến thể) cháy ở dưới — đất nung đỏ rực',[['赤い','あかい','akai','màu đỏ'],['赤ちゃん','あかちゃん','akachan','em bé']]],
+    ['青','THANH','màu xanh','セイ','あお(い)','Cây non (龶) mọc lên dưới ánh trăng (月) — xanh mướt',[['青い','あおい','aoi','màu xanh'],['青空','あおぞら','aozora','trời xanh']]],
+    ['黒','HẮC','màu đen','コク','くろ(い)','Ống khói (里) đặt trên ngọn lửa (灬) — bồ hóng đen sì',[['黒い','くろい','kuroi','màu đen'],['黒板','こくばん','kokuban','bảng đen']]],
+    ['音','ÂM','âm thanh','オン','おと・ね','Đứng (立) há miệng (日) cất tiếng — phát ra âm thanh',[['音','おと','oto','âm thanh, tiếng'],['音楽','おんがく','ongaku','âm nhạc']]],
+    ['楽','LẠC, NHẠC','vui; âm nhạc','ガク・ラク','たの(しい)','Cái trống (白) có dây hai bên đặt trên giá gỗ (木) — gõ trống vui ghê',[['楽しい','たのしい','tanoshii','vui'],['楽器','がっき','gakki','nhạc cụ']]],
+    ['歌','CA','bài hát','カ','うた・うた(う)','Hai chữ 可 chồng lên nhau bên người há miệng to (欠) — hát vang',[['歌','うた','uta','bài hát'],['歌手','かしゅ','kashu','ca sĩ']]],
+    ['体','THỂ','cơ thể','タイ・テイ','からだ','Người (亻) là gốc rễ (本) — chính là cơ thể của mình',[['体','からだ','karada','cơ thể'],['体育','たいいく','taiiku','môn thể dục']]],
   ];
   SJ.KANJI = KJ.map(a => ({ key:'j:' + a[0], k: a[0], hv: a[1], m: a[2], on: a[3], kun: a[4], tip: a[5], ex: a[6].map(e => ({ jp: e[0], kana: e[1], r: e[2], vi: e[3] })) }));
   SJ.KANJI_MAP = {};

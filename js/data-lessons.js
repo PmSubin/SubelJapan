@@ -92,6 +92,7 @@ window.SJ = window.SJ || {};
         { id:'j13', title:'朝 昼 春 冬', sub:'Thời gian trong ngày & bốn mùa', type:'kanji', items: ch('朝昼夜夕春夏秋冬'), icon:'sakura', intro:'Sáng 朝, trưa 昼, chiều tối 夕, đêm 夜 — và bốn mùa 春 xuân, 夏 hạ, 秋 thu, 冬 đông. Hán Việt y hệt tiếng Việt luôn! 七夕 (THẤT TỊCH) là lễ ngày 7/7 đó.' },
         { id:'j14', title:'魚 肉 犬 鳥', sub:'Đồ ăn, con vật & nơi ở', type:'kanji', items: ch('魚肉米茶牛犬鳥町'), icon:'fish', intro:'Đi chợ là gặp: 魚 cá, 肉 thịt, 米 gạo, お茶 trà. Con vật thân quen: 牛 bò, 犬 chó, 鳥 chim. Ghép lại: 牛肉 là thịt bò, 焼き鳥 là gà nướng xiên. Còn 町 là thị trấn nơi bạn ở đó!' },
         { id:'j15', title:'多 少 強 弱', sub:'Tính chất đối nghĩa', type:'kanji', items: ch('少多早近遠強弱明'), icon:'sun', intro:'Học theo cặp ngược nghĩa cho dễ nhớ: 多い nhiều ↔ 少ない ít, 近い gần ↔ 遠い xa, 強い mạnh ↔ 弱い yếu. Thêm 早い sớm và 明るい sáng sủa nữa. Mẹo nhỏ: 明 = 日 mặt trời + 月 mặt trăng, còn 明日 (ngày mai) đọc đặc biệt là あした đó!' },
+        { id:'j16', title:'色 赤 音 歌', sub:'Màu sắc, âm nhạc & cơ thể', type:'kanji', items: ch('色赤青黒音楽歌体'), icon:'palette', intro:'色 là màu sắc: 赤い đỏ, 青い xanh, 黒い đen. Thêm 音 âm thanh, 楽しい vui, 歌 bài hát — ghép 音 + 楽 thành 音楽 âm nhạc! Cuối cùng là 体 cơ thể. Mẹo vui: em bé 赤ちゃん đỏ hỏn nên mới gọi là "bé đỏ" đó.' },
       ],
     },
     {
