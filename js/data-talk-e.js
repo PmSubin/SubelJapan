@@ -35,6 +35,7 @@
  *  - g82: Đếm tờ, cây, quyển 〜まい・〜ほん・〜さつ (chặng 4 · Số & mua sắm)
  *  - g83: Chào ở lớp học & chỗ làm thêm おつかれさまです・おさきに しつれいします (chặng 1 · Chào hỏi)
  *  - g84: Gia đình tôi かぞくは なんにん？・ちち・おとうさん (chặng 2 · Giới thiệu bản thân)
+ *  - g85: Mình định… 〜つもりです (chặng 10 · Thích & muốn)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1359,6 +1360,43 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn muốn hỏi thăm mẹ của một người bạn Nhật:', a: 6, wrong: [['ははは おげんきですか。', 'haha wa ogenki desu ka?'], ['おかあさんは なんにんですか。', 'okaasan wa nannin desu ka?']] },
         { q: 'きょうだいは いますか。', qr: 'kyoudai wa imasu ka?', qv: 'Bạn cùng lớp hỏi bạn có anh chị em không — bạn không có ai, bạn là con một.', a: 8, wrong: [['ひとつっこです。', 'hitotsukko desu.'], ['ひとりっこが います。', 'hitorikko ga imasu.']] },
         { sit: 'Xem ảnh của bạn Yuki, bạn thấy chị gái của Yuki và muốn hỏi chị ấy bao nhiêu tuổi:', a: 9, wrong: [['あねは なんさいですか。', 'ane wa nansai desu ka?'], ['おねえさんは なんにんですか。', 'oneesan wa nannin desu ka?']] },
+      ],
+    },
+    g85: {
+      title: 'Mình định…', jp: '〜つもりです', icon: 'bulb',
+      goal: 'Kể kế hoạch, dự định của mình bằng thể từ điển / thể ない + つもりです, và hỏi người khác định làm gì',
+      pattern: { parts: [['Việc (くにへ・にほんごを…)', 'n'], ['Động từ thể từ điển / thể ない', 'v'], ['つもりです', 'e', 'tsumori desu']], mean: 'Tôi định (làm / không làm) …' },
+      points: [
+        '<b class="jp">Động từ thể từ điển + つもりです</b> = định làm …, có ý định … (kế hoạch mình đã nghĩ sẵn trong đầu): <span class="jp">くにへ かえる つもりです</span> = mình định về nước.',
+        'Đổi sang thể từ điển giống bài <span class="jp">〜ことが できます</span>: <span class="jp">いきます → いく</span>, <span class="jp">かいます → かう</span>, <span class="jp">かえります → かえる</span>, <span class="jp">みます → みる</span>, <span class="jp">します → する</span>, <span class="jp">きます → くる</span>.',
+        'Định <b>không</b> làm thì dùng thể ない (giống bài <span class="jp">〜ないで ください</span>): <span class="jp">みます → みない</span>, <span class="jp">すいます → すわない</span> (い đổi thành わ), <span class="jp">します → しない</span>, rồi thêm <b class="jp">つもりです</b>.',
+        'Hỏi kế hoạch của bạn bè: <b class="jp">なにを する つもりですか</b> (định làm gì?), <span class="jp">どこへ いく つもりですか</span> (định đi đâu?). Chưa có kế hoạch thì nói <b class="jp">まだ きめて いません</b> (mình chưa quyết định).',
+      ],
+      tip: 'Hỏi thẳng thầy cô hay cấp trên "<span class="jp">〜つもりですか</span>" nghe hơi giống tra hỏi. Với người lớn, người Nhật hỏi mềm hơn: <span class="jp">なつやすみは どう されますか</span>. Còn kể kế hoạch của chính mình thì cứ thoải mái dùng つもりです nhé! Lịch đã chốt chắc chắn (chuyến bay, cuộc họp) thì hay nói <span class="jp">〜よていです</span> (theo lịch là…).',
+      ex: [
+        { j: 'なつやすみ|は |なに|を |する |つもり|ですか。', r: 'natsuyasumi|wa|nani|o|suru|tsumori|desu ka', v: 'Nghỉ hè bạn định làm gì?', k: '夏休みは何をするつもりですか。' },
+        { j: 'くに|へ |かえる |つもり|です。', r: 'kuni|e|kaeru|tsumori|desu', v: 'Mình định về nước.', k: '国へ帰るつもりです。' },
+        { j: 'らいねん |にほん|へ |いく |つもり|です。', r: 'rainen|nihon|e|iku|tsumori|desu', v: 'Năm sau mình định sang Nhật.', k: '来年日本へ行くつもりです。' },
+        { j: 'まいにち |にほんご|を |べんきょうする |つもり|です。', r: 'mainichi|nihongo|o|benkyou suru|tsumori|desu', v: 'Mình định ngày nào cũng học tiếng Nhật.', k: '毎日日本語を勉強するつもりです。' },
+        { j: 'こんばん|は |テレビ|を |みない |つもり|です。', r: 'konban|wa|terebi|o|minai|tsumori|desu', v: 'Tối nay mình định không xem TV.', k: '今晩はテレビを見ないつもりです。' },
+        { j: 'しゅうまつ|は |どこ|へ |いく |つもり|ですか。', r: 'shuumatsu|wa|doko|e|iku|tsumori|desu ka', v: 'Cuối tuần bạn định đi đâu?', k: '週末はどこへ行くつもりですか。' },
+        { j: 'ともだち|と |うみ|へ |いく |つもり|です。', r: 'tomodachi|to|umi|e|iku|tsumori|desu', v: 'Mình định đi biển với bạn.', k: '友達と海へ行くつもりです。' },
+        { j: 'もう |たばこ|を |すわない |つもり|です。', r: 'mou|tabako|o|suwanai|tsumori|desu', v: 'Từ nay mình định không hút thuốc nữa.', k: 'もうたばこを吸わないつもりです。' },
+        { j: 'あたらしい |パソコン|を |かう |つもり|です。', r: 'atarashii|pasokon|o|kau|tsumori|desu', v: 'Mình định mua máy tính mới.', k: '新しいパソコンを買うつもりです。' },
+        { j: 'まだ |きめて |いません。', r: 'mada|kimete|imasen', v: 'Mình vẫn chưa quyết định.', k: 'まだ決めていません。' },
+      ],
+      fill: [
+        { ex: 1, tok: 2, wrong: ['かえります', 'かえって'], why: 'Trước <b class="jp">つもり</b> là động từ thể từ điển: <span class="jp">かえります → <b>かえる</b></span>.' },
+        { ex: 2, tok: 3, wrong: ['いきます', 'いって'], why: '<span class="jp">いきます</span> → đổi き (hàng い) thành く (hàng う) → <b class="jp">いく</b> つもりです.' },
+        { ex: 4, tok: 3, wrong: ['みません', 'みる'], why: 'Định <b>không</b> làm → thể ない + つもり: <b class="jp">みない</b> つもりです. (<span class="jp">みる つもり</span> = định xem; không ghép dạng ません với つもり)' },
+        { ex: 7, tok: 3, wrong: ['すいません', 'すわないで'], why: '<span class="jp">すいます</span> → thể ない là <b class="jp">すわない</b> (い đổi thành わ). Dạng <span class="jp">〜ないで</span> chỉ dùng với ください.' },
+        { ex: 0, tok: 5, wrong: ['こと', 'とき'], why: 'Hỏi "định làm gì?" = <span class="jp">なにを する</span> <b class="jp">つもり</b>ですか. (<span class="jp">こと</span> = việc, <span class="jp">とき</span> = khi)' },
+      ],
+      talk: [
+        { q: 'なつやすみは なにを する つもりですか。', qr: 'natsuyasumi wa nani o suru tsumori desu ka?', qv: 'Bạn Nhật hỏi nghỉ hè bạn định làm gì — bạn định về nước.', a: 1, wrong: [['くにへ かえります つもりです。', 'kuni e kaerimasu tsumori desu.'], ['くにへ かえる ことです。', 'kuni e kaeru koto desu.']] },
+        { sit: 'Bạn muốn hỏi bạn cùng lớp xem cuối tuần bạn ấy định đi đâu:', a: 5, wrong: [['しゅうまつは どこへ いきます つもりですか。', 'shuumatsu wa doko e ikimasu tsumori desu ka?'], ['しゅうまつは どこへ いく ことですか。', 'shuumatsu wa doko e iku koto desu ka?']] },
+        { sit: 'Bác sĩ khuyên bạn bỏ thuốc lá. Bạn hứa từ nay sẽ không hút nữa:', a: 7, wrong: [['もう たばこを すう つもりです。', 'mou tabako o suu tsumori desu.'], ['もう たばこを すいません つもりです。', 'mou tabako o suimasen tsumori desu.']] },
+        { q: 'らいねんは どう する つもりですか。', qr: 'rainen wa dou suru tsumori desu ka?', qv: 'Bạn hỏi năm sau bạn định thế nào — bạn vẫn chưa quyết định.', a: 9, wrong: [['まだ きめる つもりです。', 'mada kimeru tsumori desu.'], ['もう きめません。', 'mou kimemasen.']] },
       ],
     },
   });
