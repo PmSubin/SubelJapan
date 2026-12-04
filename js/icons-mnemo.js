@@ -435,5 +435,11 @@ window.SJ = window.SJ || {};
       + K.P('M35 37 L39 33 A3.6 3.6 0 0 1 44 38 L40 42 A3.6 3.6 0 0 1 35 37 Z', K.C.wht)
       + K.P('M37 35 L39 33 A3.6 3.6 0 0 1 44 38 L42 40 Z', K.C.rose)
       + spark(41, 10, 2.6) + spark(4.5, 30, 2, '#ffc4d4'),
+    // ポイントカード — thẻ tích điểm: tấm thẻ xanh nghiêng nhẹ, dải hồng trên cùng, mặt cười bên trái, hàng ô tích điểm (đã đóng dấu vàng)
+    pointcard: K => '<g transform="rotate(-8 24 25)">' + K.R(4, 12, 40, 26, 4, K.C.sky) + K.R(4, 12, 40, 7, 3, K.C.rose)
+      + K.O(14, 28.5, 6.5, K.C.wht) + face(14, 28.8, .6)
+      + K.O(26, 25, 2.8, K.C.yel) + K.O(33, 25, 2.8, K.C.yel) + K.O(40, 25, 2.8, K.C.wht)
+      + K.O(26, 32.5, 2.8, K.C.wht) + K.O(33, 32.5, 2.8, K.C.wht) + K.O(40, 32.5, 2.8, K.C.wht) + '</g>'
+      + spark(42, 7, 2.6) + spark(6, 42, 2, '#ffc4d4'),
   });
 })(window.SJ);

@@ -688,6 +688,27 @@ window.SJ = window.SJ || {};
         ['B', 'わかりました。ありがとうございました。', 'wakarimashita. arigatou gozaimashita.', 'Mình hiểu rồi. Cảm ơn chị nhiều ạ.'],
       ],
       note: 'しやくしょ = toà thị chính thành phố; ở Tokyo thì là くやくしょ (văn phòng quận), giống "phường" ở mình. Chuyển nhà đến chỗ mới thì trong 14 ngày phải đi làm じゅうみんとうろく (đăng ký cư trú). ざいりゅうカード = thẻ cư trú của người nước ngoài; nhân viên sẽ ghi địa chỉ mới ở うら (mặt sau) thẻ. ごようけん = việc cần làm (cách nói lịch sự). じゅうしょ = địa chỉ, ひっこし = chuyển nhà. Nhớ biến âm ngày: はつか (ngày 20), không đọc là にじゅうにち. まどぐち = quầy giao dịch. おまちください = xin vui lòng đợi; おまたせしました = xin lỗi đã để bạn đợi. こくみんけんこうほけん = bảo hiểm y tế quốc dân, thường làm luôn cùng ngày ở しやくしょ. あちらへ どうぞ: へ đọc là "e".' },
+    { id: 'd21', title: 'Làm thẻ thành viên ở cửa hàng', jp: 'ポイントカードを つくる', icon: 'pointcard', level: 2,
+      people: { A: ['Chị thu ngân', 'sis'], B: ['Bạn', 'student'] },
+      lines: [
+        ['A', 'いらっしゃいませ。ポイントカードは おもちですか。', 'irasshaimase. pointo kaado wa omochi desu ka.', 'Xin chào quý khách. Quý khách có thẻ tích điểm không ạ?'],
+        ['B', 'いいえ、もって いません。', 'iie, motte imasen.', 'Dạ không, mình không có ạ.'],
+        ['A', 'では、おつくりしましょうか。おかねは かかりません。', 'dewa, otsukuri shimashou ka. okane wa kakarimasen.', 'Vậy để tôi làm cho quý khách nhé? Không mất tiền đâu ạ.'],
+        ['B', 'どんな カードですか。', 'donna kaado desu ka.', 'Thẻ đó như thế nào ạ?'],
+        ['A', '{百円|ひゃくえん}で {一|いち}ポイント たまります。{一|いち}ポイントは {一円|いちえん}として つかえます。', 'hyaku en de ichi pointo tamarimasu. ichi pointo wa ichi en to shite tsukaemasu.', 'Cứ 100 yên được tích 1 điểm. 1 điểm dùng được như 1 yên ạ.'],
+        ['B', 'いいですね。じゃ、おねがいします。', 'ii desu ne. ja, onegaishimasu.', 'Hay quá. Vậy nhờ chị làm giúp ạ.'],
+        ['A', 'では、この かみに おなまえと でんわばんごうを かいて ください。', 'dewa, kono kami ni onamae to denwa bangou o kaite kudasai.', 'Vậy quý khách viết tên và số điện thoại vào tờ giấy này nhé.'],
+        ['B', 'じゅうしょも かきますか。', 'juusho mo kakimasu ka.', 'Có cần viết cả địa chỉ không ạ?'],
+        ['A', 'いいえ、じゅうしょは いりません。おたんじょうびを おねがいします。', 'iie, juusho wa irimasen. otanjoubi o onegaishimasu.', 'Không, địa chỉ thì không cần ạ. Cho tôi xin ngày sinh nhé.'],
+        ['B', 'はい、かきました。これで いいですか。', 'hai, kakimashita. kore de ii desu ka.', 'Dạ, mình viết xong rồi. Thế này được chưa ạ?'],
+        ['A', 'ありがとうございます。こちらが カードです。おたんじょうびの つきは ポイントが {二倍|にばい}に なります。', 'arigatou gozaimasu. kochira ga kaado desu. otanjoubi no tsuki wa pointo ga nibai ni narimasu.', 'Cảm ơn quý khách. Thẻ đây ạ. Vào tháng sinh nhật, điểm sẽ được nhân đôi đó.'],
+        ['B', 'うれしいです。きょうの かいものにも ポイントが つきますか。', 'ureshii desu. kyou no kaimono ni mo pointo ga tsukimasu ka.', 'Vui quá. Lần mua hôm nay cũng được tích điểm chứ ạ?'],
+        ['A', 'はい、つきます。ぜんぶで {二千四百八十円|にせんよんひゃくはちじゅうえん}ですから、{二十四|にじゅうよん}ポイントです。', 'hai, tsukimasu. zenbu de nisen yonhyaku hachijuu en desu kara, nijuuyon pointo desu.', 'Vâng, có ạ. Tất cả là 2.480 yên, nên quý khách được 24 điểm.'],
+        ['A', 'レジぶくろは ごりようですか。', 'reji bukuro wa goriyou desu ka.', 'Quý khách có cần túi nilon không ạ?'],
+        ['B', 'だいじょうぶです。エコバッグが あります。', 'daijoubu desu. eko baggu ga arimasu.', 'Không cần đâu ạ. Mình có túi vải rồi.'],
+        ['A', 'ありがとうございました。また おこしください。', 'arigatou gozaimashita. mata okoshi kudasai.', 'Cảm ơn quý khách. Hẹn gặp lại quý khách ạ.'],
+      ],
+      note: 'ポイントカード = thẻ tích điểm (thẻ thành viên), cửa hàng nào ở Nhật cũng hay hỏi câu đầu tiên: ポイントカードは おもちですか (quý khách có thẻ không?). おもちですか là cách nói kính trọng của もって いますか. おつくりしましょうか = để tôi làm giúp nhé (〜ましょうか = đề nghị giúp). おかねは かかりません = không tốn tiền. たまります = (điểm) tích lại; ポイントが つきます = được cộng điểm. 〜として つかえます = dùng được như …. Đọc số: よんひゃく (400), はちじゅう (80); 2.480 yên chia 100 thì được 24 điểm. にばい = gấp đôi. レジぶくろ = túi ở quầy thu ngân, ở Nhật túi này phải trả tiền nên nhiều người mang エコバッグ (túi vải). また おこしください = mời quý khách lại ghé.' },
   ];
 
   // ===== CÂU GIAO TIẾP: [tiếng Nhật, romaji, nghĩa] =====
