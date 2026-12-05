@@ -37,6 +37,7 @@
  *  - g84: Gia đình tôi かぞくは なんにん？・ちち・おとうさん (chặng 2 · Giới thiệu bản thân)
  *  - g85: Mình định… 〜つもりです (chặng 10 · Thích & muốn)
  *  - g86: Nên… thì hơn 〜た ほうが いいです・〜ない ほうが いいです (chặng 11 · Nhờ vả & xin phép)
+ *  - g87: Chắc là… 〜でしょう (chặng 12 · Trò chuyện tự nhiên)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1435,6 +1436,43 @@ window.SJ = window.SJ || {};
         { sit: 'Dự báo nói chiều nay mưa. Bạn nhắc em mình nên mang ô theo:', a: 3, wrong: [['かさを もって いく ことが いいです。', 'kasa o motte iku koto ga ii desu.'], ['かさを もって いかない ほうが いいです。', 'kasa o motte ikanai hou ga ii desu.']] },
         { sit: 'Bạn bè làm việc đến khuya, trông rất mệt. Bạn nhắc bạn ấy đừng cố quá sức:', a: 4, wrong: [['むりを した ほうが いいですよ。', 'muri o shita hou ga ii desu yo.'], ['むりを しません ほうが いいですよ。', 'muri o shimasen hou ga ii desu yo.']] },
         { q: 'ねつが ありますね。びょういんへ いった ほうが いいですよ。', qr: 'netsu ga arimasu ne. byouin e itta hou ga ii desu yo.', qv: 'Cô giáo thấy bạn bị sốt và khuyên nên đi bệnh viện. Bạn đồng ý.', a: 9, wrong: [['いいえ、いった ことが あります。', 'iie, itta koto ga arimasu.'], ['はい、いく つもりでした。', 'hai, iku tsumori deshita.']] },
+      ],
+    },
+    g87: {
+      title: 'Chắc là…', jp: '〜でしょう', icon: 'cloudy',
+      goal: 'Đoán chuyện chưa chắc chắn (thời tiết, ai đó có đến không…) bằng 〜でしょう, và hỏi "không biết… nhỉ?" bằng 〜でしょうか',
+      pattern: { parts: [['Danh từ / tính từ / động từ thể từ điển', 'v'], ['でしょう', 'e', 'deshou']], mean: 'Chắc là … / Có lẽ …' },
+      points: [
+        '<b class="jp">〜でしょう</b> = chắc là…, có lẽ… Dùng khi đoán điều mình chưa chắc chắn, nhất là chuyện ngày mai. Dự báo thời tiết trên tivi Nhật dùng câu này suốt: <span class="jp">あしたは あめでしょう</span> = ngày mai chắc là mưa.',
+        'Danh từ và tính từ な: bỏ です, thay bằng でしょう: <span class="jp">あめです → あめでしょう</span>, <span class="jp">にぎやかです → にぎやかでしょう</span>. Tính từ い: giữ nguyên rồi thêm でしょう: <span class="jp">さむいでしょう</span>.',
+        'Động từ: dùng <b>thể từ điển</b> (giống bài <span class="jp">〜つもりです</span>): <span class="jp">ふります → ふる</span> でしょう. Đoán "chắc là không" thì dùng thể ない: <span class="jp">こない でしょう</span>. Hay đi cùng <b class="jp">たぶん</b> (có lẽ).',
+        'Hỏi <b class="jp">〜でしょうか</b> = "không biết … nhỉ?", nghe mềm và lịch sự hơn <span class="jp">ですか</span>. Còn <b class="jp">〜でしょう？</b> lên giọng ở cuối = "… nhỉ?", khi mình đoán và muốn người kia đồng ý: <span class="jp">つかれたでしょう？</span> = chắc bạn mệt rồi nhỉ?',
+      ],
+      tip: 'Khi bạn bè đi xa về, người Nhật hay hỏi han <b class="jp">つかれたでしょう？</b> (chắc mệt lắm nhỉ?) để thể hiện sự quan tâm. Còn bản tin thời tiết thì luôn kết thúc bằng <span class="jp">〜でしょう</span>, vì ngày mai thì ai mà biết chắc được!',
+      ex: [
+        { j: 'あした|は |あめ|でしょう。', r: 'ashita|wa|ame|deshou', v: 'Ngày mai chắc là mưa.', k: '明日は雨でしょう。' },
+        { j: 'あした|は |さむい|でしょう。', r: 'ashita|wa|samui|deshou', v: 'Ngày mai chắc là lạnh.', k: '明日は寒いでしょう。' },
+        { j: 'ごご|から |ゆき|が |ふる|でしょう。', r: 'gogo|kara|yuki|ga|furu|deshou', v: 'Từ buổi chiều chắc sẽ có tuyết rơi.', k: '午後から雪が降るでしょう。' },
+        { j: 'たぶん |かれ|は |こない|でしょう。', r: 'tabun|kare|wa|konai|deshou', v: 'Có lẽ anh ấy sẽ không đến.', k: 'たぶん彼は来ないでしょう。' },
+        { j: 'たなか|さん|は |たぶん |うち|に |いる|でしょう。', r: 'Tanaka|-san|wa|tabun|uchi|ni|iru|deshou', v: 'Chắc là anh Tanaka đang ở nhà.', k: '田中さんはたぶん家にいるでしょう。' },
+        { j: 'にちようび|の |こうえん|は |にぎやか|でしょう。', r: 'nichiyoubi|no|kouen|wa|nigiyaka|deshou', v: 'Công viên ngày Chủ nhật chắc là đông vui.', k: '日曜日の公園はにぎやかでしょう。' },
+        { j: 'つかれた|でしょう？', r: 'tsukareta|deshou', v: 'Chắc bạn mệt rồi nhỉ?', k: '疲れたでしょう？' },
+        { j: 'あした|は |はれる|でしょうか。', r: 'ashita|wa|hareru|deshou ka', v: 'Không biết ngày mai có nắng không nhỉ?', k: '明日は晴れるでしょうか。' },
+        { j: 'ええ、|たぶん |はれる|でしょう。', r: 'ee,|tabun|hareru|deshou', v: 'Ừ, chắc là sẽ nắng.', k: 'ええ、たぶん晴れるでしょう。' },
+        { j: 'たぶん |だいじょうぶ|でしょう。', r: 'tabun|daijoubu|deshou', v: 'Chắc là không sao đâu.', k: 'たぶん大丈夫でしょう。' },
+      ],
+      fill: [
+        { ex: 2, tok: 4, wrong: ['ふります', 'ふって'], why: 'Trước <b class="jp">でしょう</b>, động từ ở <b>thể từ điển</b>: <span class="jp">ふります → <b>ふる</b></span> でしょう.' },
+        { ex: 3, tok: 3, wrong: ['きません', 'こなくて'], why: 'Đoán "chắc là không" → thể ない + でしょう: <span class="jp">きます → <b>こない</b></span> でしょう.' },
+        { ex: 1, tok: 2, wrong: ['さむくて', 'さむさ'], why: 'Tính từ い giữ nguyên rồi thêm でしょう: <b class="jp">さむい</b>でしょう.' },
+        { ex: 3, tok: 0, wrong: ['ぜんぜん', 'いつも'], why: '<b class="jp">たぶん</b> = có lẽ, rất hay đi cùng でしょう. (<span class="jp">ぜんぜん</span> = hoàn toàn không, <span class="jp">いつも</span> = luôn luôn)' },
+        { ex: 7, tok: 3, wrong: ['でしたか。', 'ましょうか。'], why: 'Hỏi "không biết … nhỉ?" về chuyện ngày mai → <b class="jp">でしょうか</b>. (<span class="jp">でしたか</span> là hỏi chuyện đã qua)' },
+      ],
+      talk: [
+        { q: 'あしたの てんきは どうですか。', qr: 'ashita no tenki wa dou desu ka?', qv: 'Bạn bè hỏi thời tiết ngày mai. Bạn vừa xem dự báo: chắc là mưa.', a: 0, wrong: [['あしたは あめだ でしょう。', 'ashita wa ame da deshou.'], ['あしたは あめでした。', 'ashita wa ame deshita.']] },
+        { sit: 'Bạn của bạn vừa đi bộ leo núi cả ngày về. Bạn hỏi han:', a: 6, wrong: [['つかれた ことが あります。', 'tsukareta koto ga arimasu.'], ['つかれた ほうが いいです。', 'tsukareta hou ga ii desu.']] },
+        { q: 'あした ピクニックですね。はれるでしょうか。', qr: 'ashita pikunikku desu ne. hareru deshou ka?', qv: 'Mai đi dã ngoại, bạn bè lo không biết có nắng không. Bạn đoán là chắc sẽ nắng.', a: 8, wrong: [['ええ、たぶん はれました。', 'ee, tabun haremashita.'], ['ええ、たぶん はれて でしょう。', 'ee, tabun harete deshou.']] },
+        { sit: 'Bạn cùng lớp lo lắng vì nộp bài muộn một chút. Bạn trấn an:', a: 9, wrong: [['たぶん だいじょうぶだ でしょう。', 'tabun daijoubu da deshou.'], ['ぜんぜん だいじょうぶでしょうか。', 'zenzen daijoubu deshou ka?']] },
       ],
     },
   });

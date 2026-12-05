@@ -101,7 +101,7 @@ Có thể thêm việc mới vào cuối danh sách nếu thấy app còn thiế
 - [x] Câu giao tiếp: thêm nhóm mới (ở nhà ga / mua vé tàu, ở bưu điện, làm quen bạn mới), mỗi nhóm 8 câu — đã thêm 3 nhóm (icon ticket, postoffice, friends), nay có 12 nhóm × 8 câu
 - [x] Thêm hội thoại tình huống đời sống khác: ở tiệm giặt là, đăng ký ở phường (しやくしょ), làm thẻ thành viên ở cửa hàng (mỗi bài ≥ 10 câu) — đã có: d19 Gửi đồ ở tiệm giặt khô (13 câu, icon `coat`), d20 Đăng ký cư trú ở しやくしょ (15 câu, icon `town`), d21 Làm thẻ tích điểm ポイントカード (16 câu, icon mới `pointcard` cuối `js/icons-mnemo.js`); id tiếp theo d22
 - [x] Kanji bài mới: 色 赤 青 黒 音 楽 歌 体 — bài j16 (Màu sắc, âm nhạc & cơ thể, icon `palette`)
-- [ ] Nói & Ngữ pháp: thêm bài thứ 8 cho các chặng, bắt đầu từ chặng ít bài nhất (ý tưởng: 〜でしょう, 〜て みます, 〜ほうが いいです), bài mới ở `js/data-talk-e.js` — đã có: tq10 (g85 Mình định… 〜つもりです), tq11 (g86 Nên… thì hơn 〜た ほうが いいです・〜ない ほうが いいです); id tiếp theo g87
+- [ ] Nói & Ngữ pháp: thêm bài thứ 8 cho các chặng, bắt đầu từ chặng ít bài nhất (ý tưởng: 〜でしょう, 〜て みます, 〜ほうが いいです), bài mới ở `js/data-talk-e.js` — đã có: tq10 (g85 Mình định… 〜つもりです), tq11 (g86 Nên… thì hơn 〜た ほうが いいです・〜ない ほうが いいです), tq12 (g87 Chắc là… 〜でしょう); id tiếp theo g88
 - [ ] Câu giao tiếp: thêm nhóm mới (ở tiệm cắt tóc, ở trường học / lớp học, ở chỗ làm thêm), mỗi nhóm 8 câu
 - [ ] Thêm hội thoại tình huống: mua điện thoại / làm SIM, mở thẻ thư viện, hẹn khám răng (mỗi bài ≥ 10 câu), id tiếp theo d22
 - [ ] Kanji bài mới: 立 待 作 使 言 思 持 自 (động từ hay dùng, bài j17) — đã kiểm tra: 8 chữ này chưa có trong KJ
