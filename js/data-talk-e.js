@@ -36,6 +36,7 @@
  *  - g83: Chào ở lớp học & chỗ làm thêm おつかれさまです・おさきに しつれいします (chặng 1 · Chào hỏi)
  *  - g84: Gia đình tôi かぞくは なんにん？・ちち・おとうさん (chặng 2 · Giới thiệu bản thân)
  *  - g85: Mình định… 〜つもりです (chặng 10 · Thích & muốn)
+ *  - g86: Nên… thì hơn 〜た ほうが いいです・〜ない ほうが いいです (chặng 11 · Nhờ vả & xin phép)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1397,6 +1398,43 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn muốn hỏi bạn cùng lớp xem cuối tuần bạn ấy định đi đâu:', a: 5, wrong: [['しゅうまつは どこへ いきます つもりですか。', 'shuumatsu wa doko e ikimasu tsumori desu ka?'], ['しゅうまつは どこへ いく ことですか。', 'shuumatsu wa doko e iku koto desu ka?']] },
         { sit: 'Bác sĩ khuyên bạn bỏ thuốc lá. Bạn hứa từ nay sẽ không hút nữa:', a: 7, wrong: [['もう たばこを すう つもりです。', 'mou tabako o suu tsumori desu.'], ['もう たばこを すいません つもりです。', 'mou tabako o suimasen tsumori desu.']] },
         { q: 'らいねんは どう する つもりですか。', qr: 'rainen wa dou suru tsumori desu ka?', qv: 'Bạn hỏi năm sau bạn định thế nào — bạn vẫn chưa quyết định.', a: 9, wrong: [['まだ きめる つもりです。', 'mada kimeru tsumori desu.'], ['もう きめません。', 'mou kimemasen.']] },
+      ],
+    },
+    g86: {
+      title: 'Nên… thì hơn', jp: '〜た ほうが いいです', icon: 'medicine',
+      goal: 'Khuyên ai đó nên / không nên làm gì bằng thể た / thể ない + ほうが いいです, và hỏi xin lời khuyên',
+      pattern: { parts: [['Động từ thể た / thể ない', 'v'], ['ほうが', 'p', 'hou ga'], ['いいです', 'e', 'ii desu']], mean: 'Nên (làm / không làm) … thì hơn' },
+      points: [
+        '<b class="jp">Động từ thể た + ほうが いいです</b> = nên làm … thì hơn (lời khuyên): <span class="jp">はやく ねた ほうが いいです</span> = bạn nên đi ngủ sớm.',
+        'Thể た làm giống bài <span class="jp">〜た ことが あります</span>: lấy thể て rồi đổi て → た, で → だ: <span class="jp">ねて → ねた</span>, <span class="jp">いって → いった</span>, <span class="jp">のんで → のんだ</span>, <span class="jp">あるいて → あるいた</span>, <span class="jp">して → した</span>.',
+        'Khuyên <b>không nên</b> làm thì dùng thể ない (không đổi sang た nhé): <span class="jp">たべない ほうが いいです</span>, <span class="jp">のまない ほうが いいです</span>, <span class="jp">しない ほうが いいです</span>.',
+        'Muốn hỏi "mình có nên … không?" thì thêm か: <b class="jp">〜た ほうが いいですか</b>. Thêm <b class="jp">よ</b> ở cuối (<span class="jp">いいですよ</span>) nghe như lời nhắc nhẹ nhàng, thân thiện hơn.',
+      ],
+      tip: 'Câu <span class="jp">〜た ほうが いいです</span> khá thẳng, giống "bạn nên làm vậy đi". Với bạn bè thì thoải mái, còn với thầy cô hay cấp trên thì người Nhật ít khi khuyên trực tiếp. Khi bạn bè mệt hay ốm, người Nhật rất hay nói <b class="jp">むりしないで くださいね</b> (đừng cố quá sức nhé) và <span class="jp">おだいじに</span> (mau khỏe nhé).',
+      ex: [
+        { j: 'はやく |ねた |ほうが |いい|ですよ。', r: 'hayaku|neta|hou ga|ii|desu yo', v: 'Bạn nên đi ngủ sớm đi.', k: '早く寝たほうがいいですよ。' },
+        { j: 'くすり|を |のんだ |ほうが |いい|です。', r: 'kusuri|o|nonda|hou ga|ii|desu', v: 'Bạn nên uống thuốc thì hơn.', k: '薬を飲んだほうがいいです。' },
+        { j: 'びょういん|へ |いった |ほうが |いい|ですよ。', r: 'byouin|e|itta|hou ga|ii|desu yo', v: 'Bạn nên đi bệnh viện đi.', k: '病院へ行ったほうがいいですよ。' },
+        { j: 'かさ|を |もって |いった |ほうが |いい|です。', r: 'kasa|o|motte|itta|hou ga|ii|desu', v: 'Nên mang ô theo thì hơn.', k: '傘を持って行ったほうがいいです。' },
+        { j: 'むり|を |しない |ほうが |いい|ですよ。', r: 'muri|o|shinai|hou ga|ii|desu yo', v: 'Đừng cố quá sức thì hơn đấy.', k: '無理をしないほうがいいですよ。' },
+        { j: 'あまい |もの|を |たべない |ほうが |いい|です。', r: 'amai|mono|o|tabenai|hou ga|ii|desu', v: 'Không nên ăn đồ ngọt thì hơn.', k: '甘い物を食べないほうがいいです。' },
+        { j: 'よる |コーヒー|を |のまない |ほうが |いい|です。', r: 'yoru|koohii|o|nomanai|hou ga|ii|desu', v: 'Buổi tối không nên uống cà phê.', k: '夜コーヒーを飲まないほうがいいです。' },
+        { j: 'まいにち |すこし |あるいた |ほうが |いい|です。', r: 'mainichi|sukoshi|aruita|hou ga|ii|desu', v: 'Mỗi ngày nên đi bộ một chút.', k: '毎日少し歩いたほうがいいです。' },
+        { j: 'びょういん|へ |いった |ほうが |いい|ですか。', r: 'byouin|e|itta|hou ga|ii|desu ka', v: 'Mình có nên đi bệnh viện không?', k: '病院へ行ったほうがいいですか。' },
+        { j: 'そう|ですね。|そう |します。', r: 'sou|desu ne|sou|shimasu', v: 'Đúng nhỉ. Mình sẽ làm vậy.', k: 'そうですね。そうします。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['ねます', 'ねて'], why: 'Trước <b class="jp">ほうが いいです</b> là thể た: <span class="jp">ねます → ねて → <b>ねた</b></span>.' },
+        { ex: 1, tok: 2, wrong: ['のみた', 'のんで'], why: '<span class="jp">のみます</span> → thể て là <span class="jp">のんで</span> → đổi で thành だ → <b class="jp">のんだ</b>.' },
+        { ex: 5, tok: 3, wrong: ['たべた', 'たべません'], why: 'Khuyên <b>không nên</b> ăn → thể ない: <b class="jp">たべない</b> ほうが いいです. (<span class="jp">たべた ほうが</span> = nên ăn)' },
+        { ex: 2, tok: 2, wrong: ['いきた', 'いって'], why: '<span class="jp">いきます</span> đặc biệt: thể て là <span class="jp">いって</span> → thể た là <b class="jp">いった</b>.' },
+        { ex: 4, tok: 3, wrong: ['こと', 'とき'], why: 'Lời khuyên = thể た / ない + <b class="jp">ほうが</b> いいです. (<span class="jp">こと</span> = việc, <span class="jp">とき</span> = khi)' },
+      ],
+      talk: [
+        { q: 'あたまが いたいです…。', qr: 'atama ga itai desu…', qv: 'Bạn cùng lớp kêu đau đầu. Bạn khuyên bạn ấy nên uống thuốc.', a: 1, wrong: [['くすりを のみます ほうが いいです。', 'kusuri o nomimasu hou ga ii desu.'], ['くすりを のんで ほうが いいです。', 'kusuri o nonde hou ga ii desu.']] },
+        { sit: 'Dự báo nói chiều nay mưa. Bạn nhắc em mình nên mang ô theo:', a: 3, wrong: [['かさを もって いく ことが いいです。', 'kasa o motte iku koto ga ii desu.'], ['かさを もって いかない ほうが いいです。', 'kasa o motte ikanai hou ga ii desu.']] },
+        { sit: 'Bạn bè làm việc đến khuya, trông rất mệt. Bạn nhắc bạn ấy đừng cố quá sức:', a: 4, wrong: [['むりを した ほうが いいですよ。', 'muri o shita hou ga ii desu yo.'], ['むりを しません ほうが いいですよ。', 'muri o shimasen hou ga ii desu yo.']] },
+        { q: 'ねつが ありますね。びょういんへ いった ほうが いいですよ。', qr: 'netsu ga arimasu ne. byouin e itta hou ga ii desu yo.', qv: 'Cô giáo thấy bạn bị sốt và khuyên nên đi bệnh viện. Bạn đồng ý.', a: 9, wrong: [['いいえ、いった ことが あります。', 'iie, itta koto ga arimasu.'], ['はい、いく つもりでした。', 'hai, iku tsumori deshita.']] },
       ],
     },
   });
