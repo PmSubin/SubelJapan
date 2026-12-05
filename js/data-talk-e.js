@@ -38,6 +38,7 @@
  *  - g85: Mình định… 〜つもりです (chặng 10 · Thích & muốn)
  *  - g86: Nên… thì hơn 〜た ほうが いいです・〜ない ほうが いいです (chặng 11 · Nhờ vả & xin phép)
  *  - g87: Chắc là… 〜でしょう (chặng 12 · Trò chuyện tự nhiên)
+ *  - g88: Trông có vẻ… 〜そうです (chặng 9 · Miêu tả)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1473,6 +1474,43 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn của bạn vừa đi bộ leo núi cả ngày về. Bạn hỏi han:', a: 6, wrong: [['つかれた ことが あります。', 'tsukareta koto ga arimasu.'], ['つかれた ほうが いいです。', 'tsukareta hou ga ii desu.']] },
         { q: 'あした ピクニックですね。はれるでしょうか。', qr: 'ashita pikunikku desu ne. hareru deshou ka?', qv: 'Mai đi dã ngoại, bạn bè lo không biết có nắng không. Bạn đoán là chắc sẽ nắng.', a: 8, wrong: [['ええ、たぶん はれました。', 'ee, tabun haremashita.'], ['ええ、たぶん はれて でしょう。', 'ee, tabun harete deshou.']] },
         { sit: 'Bạn cùng lớp lo lắng vì nộp bài muộn một chút. Bạn trấn an:', a: 9, wrong: [['たぶん だいじょうぶだ でしょう。', 'tabun daijoubu da deshou.'], ['ぜんぜん だいじょうぶでしょうか。', 'zenzen daijoubu deshou ka?']] },
+      ],
+    },
+    g88: {
+      title: 'Trông có vẻ…', jp: '〜そうです', icon: 'cake',
+      goal: 'Nói điều mình đoán khi nhìn thấy (trông ngon, trông đắt, sắp mưa…) bằng 〜そうです',
+      pattern: { parts: [['Tính từ bỏ い / bỏ な · động từ bỏ ます', 'v'], ['そうです', 'e', 'sou desu']], mean: 'Trông có vẻ … / Sắp … đến nơi' },
+      points: [
+        '<b class="jp">〜そうです</b> = trông có vẻ… Dùng khi <b>nhìn thấy</b> rồi đoán, chưa thử, chưa biết chắc. Thấy bánh kem đẹp mắt (chưa ăn): <span class="jp">おいしそうです</span> = trông ngon quá.',
+        'Tính từ い: bỏ <b>い</b> rồi thêm そう: <span class="jp">おいしい → おいし<b>そう</b></span>, <span class="jp">たかい → たか<b>そう</b></span>. Đặc biệt: <b class="jp">いい → よさそう</b>. Tính từ な: bỏ な: <span class="jp">げんき → げんき<b>そう</b></span>, <span class="jp">ひま → ひま<b>そう</b></span>.',
+        'Động từ: bỏ <b>ます</b> rồi thêm そう = sắp… đến nơi: <span class="jp">ふります → ふり<b>そう</b>です</span> (trông như sắp mưa), <span class="jp">おちます → おち<b>そう</b>です</span> (sắp rơi).',
+        'Đứng trước danh từ thì thêm <b class="jp">な</b>: <span class="jp">おいしそう<b>な</b> ラーメン</span> = bát mì trông ngon. Lưu ý: thứ nhìn là thấy ngay như <span class="jp">きれい</span>, <span class="jp">かわいい</span> thì nói thẳng <span class="jp">きれいです</span>, không dùng そう.',
+      ],
+      tip: 'Trước khi ăn, người Nhật rất hay reo lên <b class="jp">おいしそう！</b> (trông ngon quá!) khi món ăn được mang ra. Đó là một cách khen người nấu rất dễ thương, bạn thử dùng nhé!',
+      ex: [
+        { j: 'この |ケーキ|は |おいしそう|ですね。', r: 'kono|keeki|wa|oishisou|desu ne', v: 'Cái bánh kem này trông ngon quá nhỉ.', k: 'このケーキはおいしそうですね。' },
+        { j: 'あの |かばん|は |たかそう|です。', r: 'ano|kaban|wa|takasou|desu', v: 'Cái túi kia trông có vẻ đắt.', k: 'あのかばんは高そうです。' },
+        { j: 'たなか|さん|は |げんきそう|ですね。', r: 'Tanaka|-san|wa|genkisou|desu ne', v: 'Anh Tanaka trông khoẻ nhỉ.', k: '田中さんは元気そうですね。' },
+        { j: 'きょう|は |ひまそう|ですね。', r: 'kyou|wa|himasou|desu ne', v: 'Hôm nay trông bạn có vẻ rảnh nhỉ.', k: '今日は暇そうですね。' },
+        { j: 'あめ|が |ふりそう|です。', r: 'ame|ga|furisou|desu', v: 'Trông như trời sắp mưa.', k: '雨が降りそうです。' },
+        { j: 'コップ|が |おちそう|ですよ！', r: 'koppu|ga|ochisou|desu yo', v: 'Cái cốc sắp rơi kìa!', k: 'コップが落ちそうですよ！' },
+        { j: 'この |えいが|は |おもしろそう|です。', r: 'kono|eiga|wa|omoshirosou|desu', v: 'Bộ phim này trông có vẻ hay.', k: 'この映画は面白そうです。' },
+        { j: 'おいしそうな |ラーメン|ですね。', r: 'oishisou na|raamen|desu ne', v: 'Bát mì ramen trông ngon ghê.', k: 'おいしそうなラーメンですね。' },
+        { j: 'この |ほん|は |むずかしそう|です。', r: 'kono|hon|wa|muzukashisou|desu', v: 'Quyển sách này trông có vẻ khó.', k: 'この本は難しそうです。' },
+        { j: 'きょう|は |てんき|が |よさそう|ですね。', r: 'kyou|wa|tenki|ga|yosasou|desu ne', v: 'Hôm nay trời trông có vẻ đẹp nhỉ.', k: '今日は天気が良さそうですね。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['おいしいそう', 'おいしくそう'], why: 'Tính từ い: bỏ <b>い</b> rồi thêm そう: <span class="jp">おいしい → <b>おいしそう</b></span>.' },
+        { ex: 9, tok: 3, wrong: ['いいそう', 'よそう'], why: 'Ngoại lệ cần nhớ: <span class="jp">いい → <b>よさそう</b></span> (trông có vẻ tốt).' },
+        { ex: 2, tok: 2, wrong: ['げんきなそう', 'げんきだそう'], why: 'Tính từ な: bỏ な rồi thêm そう: <b class="jp">げんきそう</b>.' },
+        { ex: 4, tok: 2, wrong: ['ふりますそう', 'ふってそう'], why: 'Động từ: bỏ <b>ます</b> rồi thêm そう: <span class="jp">ふります → <b>ふりそう</b></span> = trông như sắp mưa.' },
+        { ex: 7, tok: 0, wrong: ['おいしそうの', 'おいしそうい'], why: 'Đứng trước danh từ, 〜そう thêm <b class="jp">な</b>: <b class="jp">おいしそうな</b> ラーメン.' },
+      ],
+      talk: [
+        { sit: 'Bạn của bạn bưng ra một cái bánh kem tự làm, bạn chưa ăn thử. Bạn khen:', a: 0, wrong: [['この ケーキは おいしいそうですね。', 'kono keeki wa oishiisou desu ne.'], ['この ケーキは おいしかったです。', 'kono keeki wa oishikatta desu.']] },
+        { sit: 'Bầu trời tối sầm lại, mây đen kéo đến. Bạn nói với bạn đi cùng:', a: 4, wrong: [['あめが ふりましょう。', 'ame ga furimashou.'], ['あめが ふった ことが あります。', 'ame ga futta koto ga arimasu.']] },
+        { q: 'ひさしぶり！', qr: 'hisashiburi!', qv: 'Lâu lắm mới gặp lại một người bạn, trông bạn ấy rất tươi tắn, khoẻ mạnh. Bạn nói:', a: ['げんきそうですね！', 'genkisou desu ne!', 'Trông bạn khoẻ quá nhỉ!'], wrong: [['げんきなそうですね！', 'genki na sou desu ne!'], ['げんきでしょうか。', 'genki deshou ka?']] },
+        { sit: 'Bạn thấy cái cốc nằm sát mép bàn, sắp rơi xuống. Bạn vội nhắc:', a: 5, wrong: [['コップが おちましたよ！', 'koppu ga ochimashita yo!'], ['コップが おちたいですよ！', 'koppu ga ochitai desu yo!']] },
       ],
     },
   });
