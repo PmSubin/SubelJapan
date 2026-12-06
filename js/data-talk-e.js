@@ -39,6 +39,7 @@
  *  - g86: Nên… thì hơn 〜た ほうが いいです・〜ない ほうが いいです (chặng 11 · Nhờ vả & xin phép)
  *  - g87: Chắc là… 〜でしょう (chặng 12 · Trò chuyện tự nhiên)
  *  - g88: Trông có vẻ… 〜そうです (chặng 9 · Miêu tả)
+ *  - g89: Thử làm xem… 〜て みます (chặng 8 · Đã làm gì & rủ nhau)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1511,6 +1512,43 @@ window.SJ = window.SJ || {};
         { sit: 'Bầu trời tối sầm lại, mây đen kéo đến. Bạn nói với bạn đi cùng:', a: 4, wrong: [['あめが ふりましょう。', 'ame ga furimashou.'], ['あめが ふった ことが あります。', 'ame ga futta koto ga arimasu.']] },
         { q: 'ひさしぶり！', qr: 'hisashiburi!', qv: 'Lâu lắm mới gặp lại một người bạn, trông bạn ấy rất tươi tắn, khoẻ mạnh. Bạn nói:', a: ['げんきそうですね！', 'genkisou desu ne!', 'Trông bạn khoẻ quá nhỉ!'], wrong: [['げんきなそうですね！', 'genki na sou desu ne!'], ['げんきでしょうか。', 'genki deshou ka?']] },
         { sit: 'Bạn thấy cái cốc nằm sát mép bàn, sắp rơi xuống. Bạn vội nhắc:', a: 5, wrong: [['コップが おちましたよ！', 'koppu ga ochimashita yo!'], ['コップが おちたいですよ！', 'koppu ga ochitai desu yo!']] },
+      ],
+    },
+    g89: {
+      title: 'Thử làm xem…', jp: '〜て みます', icon: 'ramen',
+      goal: 'Nói "thử làm…" (ăn thử, mặc thử, đi thử…) và rủ bạn cùng thử bằng 〜て みます',
+      pattern: { parts: [['Động từ thể て', 'v'], ['みます', 'e', 'mimasu']], mean: 'Thử làm … (xem sao)' },
+      points: [
+        '<b class="jp">〜て みます</b> = làm thử xem sao. Lấy động từ ở <b>thể て</b> rồi thêm <b class="jp">みます</b>: <span class="jp">たべます → たべて みます</span> (ăn thử), <span class="jp">いきます → いって みます</span> (đi thử).',
+        'Nhớ cách đổi sang thể て: <span class="jp">はなします → はなして</span>, <span class="jp">よみます → よんで</span>, <span class="jp">のぼります → のぼって</span>, <span class="jp">きます (mặc) → きて</span>. Riêng <b class="jp">いきます → いって</b> là ngoại lệ.',
+        'みます chia như động từ thường: <b class="jp">〜て みました</b> (đã thử), <b class="jp">〜て みたいです</b> (muốn thử), <b class="jp">〜て みましょう</b> (cùng thử nào), <b class="jp">〜て みませんか</b> (thử… không?), <b class="jp">〜て みて ください</b> (bạn thử… đi).',
+        'Xin phép thử đồ ở cửa hàng: <span class="jp">〜て みても いいですか</span>. Ví dụ: <span class="jp">はいて みても いいですか</span> (đi thử giày được không?).',
+      ],
+      tip: 'Sang Nhật, bạn sẽ gặp nhiều món lạ như <span class="jp">なっとう</span> (đậu tương lên men, dính dính). Nói <b class="jp">たべて みます！</b> (mình ăn thử xem!) thì người Nhật sẽ rất vui vì bạn dám thử đó.',
+      ex: [
+        { j: 'この |ラーメン|を |たべて みます。', r: 'kono|raamen|o|tabete mimasu', v: 'Mình sẽ ăn thử bát mì này.', k: 'このラーメンを食べてみます。' },
+        { j: 'にほんごで |はなして みます。', r: 'nihongo de|hanashite mimasu', v: 'Mình sẽ thử nói bằng tiếng Nhật.', k: '日本語で話してみます。' },
+        { j: 'この |くつ|を |はいて みても |いいですか。', r: 'kono|kutsu|o|haite mite mo|ii desu ka', v: 'Tôi đi thử đôi giày này được không?', k: 'この靴を履いてみてもいいですか。' },
+        { j: 'いっしょに |いって みましょう。', r: 'issho ni|itte mimashou', v: 'Cùng đi thử xem nào!', k: '一緒に行ってみましょう。' },
+        { j: 'きのう |なっとう|を |たべて みました。', r: 'kinou|nattou|o|tabete mimashita', v: 'Hôm qua mình đã ăn thử natto.', k: '昨日、納豆を食べてみました。' },
+        { j: 'きもの|を |きて みたいです。', r: 'kimono|o|kite mitai desu', v: 'Mình muốn mặc thử kimono.', k: '着物を着てみたいです。' },
+        { j: 'この |ほん|を |よんで みて ください。', r: 'kono|hon|o|yonde mite kudasai', v: 'Bạn đọc thử quyển sách này đi.', k: 'この本を読んでみてください。' },
+        { j: 'ふじさん|に |のぼって みたいです。', r: 'Fujisan|ni|nobotte mitai desu', v: 'Mình muốn thử leo núi Phú Sĩ.', k: '富士山に登ってみたいです。' },
+        { j: 'もう いちど |かいて みます。', r: 'mou ichido|kaite mimasu', v: 'Mình sẽ viết thử lại một lần nữa.', k: 'もう一度書いてみます。' },
+        { j: 'あたらしい |カフェ|に |いって みませんか。', r: 'atarashii|kafe|ni|itte mimasen ka', v: 'Mình đi thử quán cà phê mới không?', k: '新しいカフェに行ってみませんか。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['たべます みます', 'たべって みます'], why: 'Lấy thể て rồi thêm みます: <span class="jp">たべます → <b>たべて みます</b></span>.' },
+        { ex: 3, tok: 1, wrong: ['いきて みましょう', 'いいて みましょう'], why: 'Ngoại lệ cần nhớ: <span class="jp">いきます → <b>いって</b></span>, nên là <b class="jp">いって みましょう</b>.' },
+        { ex: 1, tok: 1, wrong: ['はなって みます', 'はなしって みます'], why: '<span class="jp">はなします → <b>はなして</b></span> (đuôi し đổi thành して).' },
+        { ex: 6, tok: 3, wrong: ['よみて みて ください', 'よんで みって ください'], why: '<span class="jp">よみます → <b>よんで</b></span>, rồi みます → みて ください: <b class="jp">よんで みて ください</b>.' },
+        { ex: 5, tok: 2, wrong: ['きます みたいです', 'きって みたいです'], why: 'Muốn thử = thể て + <b class="jp">みたいです</b>. きます (mặc) → <b class="jp">きて</b>: <b class="jp">きて みたいです</b>.' },
+      ],
+      talk: [
+        { sit: 'Lần đầu thấy món natto ở Nhật, bạn tò mò và muốn nếm thử. Bạn nói:', a: ['なっとうを たべて みます！', 'nattou o tabete mimasu!', 'Mình ăn thử natto xem!'], wrong: [['なっとうを たべて います。', 'nattou o tabete imasu.'], ['なっとうを たべた ことが あります。', 'nattou o tabeta koto ga arimasu.']] },
+        { sit: 'Ở cửa hàng giày, bạn thích một đôi và muốn đi thử. Bạn hỏi nhân viên:', a: 2, wrong: [['この くつを はいて ください。', 'kono kutsu o haite kudasai.'], ['この くつを はきたいですか。', 'kono kutsu o hakitai desu ka?']] },
+        { sit: 'Nghe nói gần trường mới mở một quán cà phê, bạn rủ bạn cùng lớp:', a: 9, wrong: [['あたらしい カフェに いきましたか。', 'atarashii kafe ni ikimashita ka?'], ['あたらしい カフェに いって います。', 'atarashii kafe ni itte imasu.']] },
+        { q: 'にほんで なにを して みたいですか。', qr: 'nihon de nani o shite mitai desu ka?', qv: 'Ở Nhật, bạn muốn thử làm gì?', a: 7, wrong: [['ふじさんに のぼりました。', 'Fujisan ni noborimashita.'], ['ふじさんに のぼって ください。', 'Fujisan ni nobotte kudasai.']] },
       ],
     },
   });
