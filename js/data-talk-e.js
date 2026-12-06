@@ -40,6 +40,7 @@
  *  - g87: Chắc là… 〜でしょう (chặng 12 · Trò chuyện tự nhiên)
  *  - g88: Trông có vẻ… 〜そうです (chặng 9 · Miêu tả)
  *  - g89: Thử làm xem… 〜て みます (chặng 8 · Đã làm gì & rủ nhau)
+ *  - g90: Rồi… rồi… 〜て、〜て、〜ます (chặng 7 · Một ngày của tôi)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1549,6 +1550,43 @@ window.SJ = window.SJ || {};
         { sit: 'Ở cửa hàng giày, bạn thích một đôi và muốn đi thử. Bạn hỏi nhân viên:', a: 2, wrong: [['この くつを はいて ください。', 'kono kutsu o haite kudasai.'], ['この くつを はきたいですか。', 'kono kutsu o hakitai desu ka?']] },
         { sit: 'Nghe nói gần trường mới mở một quán cà phê, bạn rủ bạn cùng lớp:', a: 9, wrong: [['あたらしい カフェに いきましたか。', 'atarashii kafe ni ikimashita ka?'], ['あたらしい カフェに いって います。', 'atarashii kafe ni itte imasu.']] },
         { q: 'にほんで なにを して みたいですか。', qr: 'nihon de nani o shite mitai desu ka?', qv: 'Ở Nhật, bạn muốn thử làm gì?', a: 7, wrong: [['ふじさんに のぼりました。', 'Fujisan ni noborimashita.'], ['ふじさんに のぼって ください。', 'Fujisan ni nobotte kudasai.']] },
+      ],
+    },
+    g90: {
+      title: 'Rồi… rồi…', jp: '〜て、〜て、〜ます', icon: 'sunrise',
+      goal: 'Kể nhiều việc làm liên tiếp theo đúng thứ tự bằng thể て: thức dậy, rửa mặt, rồi ăn sáng…',
+      pattern: { parts: [['Việc 1: động từ thể て、', 'v'], ['Việc 2: động từ thể て…', 'v'], ['Việc cuối: động từ ます / ました', 'n']], mean: 'Làm việc 1, (rồi) việc 2, rồi việc cuối' },
+      points: [
+        'Muốn kể nhiều việc theo thứ tự, chỉ cần đổi các động từ <b>đứng trước</b> sang <b>thể て</b>, còn động từ <b>cuối cùng</b> mới giữ đuôi ます: <span class="jp">あさ <b>おきて</b>、かおを <b>あらって</b>、あさごはんを たべます</span> = sáng dậy, rửa mặt, rồi ăn sáng.',
+        'Quá khứ hay hiện tại chỉ nằm ở <b>động từ cuối</b>: <span class="jp">デパートへ いって、くつを <b>かいました</b></span> = đã đi trung tâm thương mại rồi mua giày. Các động từ thể て ở giữa không đổi.',
+        'Ôn lại thể て: <span class="jp">たべます → たべて</span>, <span class="jp">あらいます → あらって</span>, <span class="jp">のみます → のんで</span>, <span class="jp">みがきます → みがいて</span>, <span class="jp">かえります → かえって</span>, <span class="jp">します → して</span>. Nhớ ngoại lệ <b class="jp">いきます → いって</b>.',
+        'Khác với <span class="jp">〜てから</span> (làm xong việc này <b>rồi mới</b> làm việc kia, nhấn mạnh thứ tự), <b class="jp">〜て、〜て</b> chỉ kể nhẹ nhàng các việc nối tiếp nhau, nối được 2, 3 hay 4 việc liền.',
+      ],
+      tip: 'Nhiều người Nhật tắm bồn vào <b>buổi tối</b> chứ không phải buổi sáng: <span class="jp">おふろに はいって、ねます</span> (tắm bồn rồi đi ngủ). Cả nhà dùng chung một bồn nước nóng, nên phải tắm rửa sạch sẽ bên ngoài trước rồi mới ngâm mình vào bồn nhé.',
+      ex: [
+        { j: 'あさ |おきて、|かおを |あらいます。', r: 'asa|okite,|kao o|araimasu', v: 'Buổi sáng mình thức dậy rồi rửa mặt.', k: '朝起きて、顔を洗います。' },
+        { j: 'シャワーを |あびて、|あさごはんを |たべます。', r: 'shawaa o|abite,|asagohan o|tabemasu', v: 'Mình tắm vòi sen rồi ăn sáng.', k: 'シャワーを浴びて、朝ご飯を食べます。' },
+        { j: 'はを |みがいて、|ねます。', r: 'ha o|migaite,|nemasu', v: 'Mình đánh răng rồi đi ngủ.', k: '歯を磨いて、寝ます。' },
+        { j: 'うちへ |かえって、|しゅくだいを |します。', r: 'uchi e|kaette,|shukudai o|shimasu', v: 'Mình về nhà rồi làm bài tập.', k: '家へ帰って、宿題をします。' },
+        { j: 'きのう |デパートへ |いって、|くつを |かいました。', r: 'kinou|depaato e|itte,|kutsu o|kaimashita', v: 'Hôm qua mình đi trung tâm thương mại rồi mua giày.', k: '昨日デパートへ行って、靴を買いました。' },
+        { j: 'ばんごはんを |たべて、|テレビを |みて、|ねました。', r: 'bangohan o|tabete,|terebi o|mite,|nemashita', v: 'Mình đã ăn tối, xem ti vi rồi đi ngủ.', k: '晩ご飯を食べて、テレビを見て、寝ました。' },
+        { j: 'あさ |コーヒーを |のんで、|しんぶんを |よみます。', r: 'asa|koohii o|nonde,|shinbun o|yomimasu', v: 'Buổi sáng mình uống cà phê rồi đọc báo.', k: '朝コーヒーを飲んで、新聞を読みます。' },
+        { j: 'えきで |でんしゃを |おりて、|バスに |のります。', r: 'eki de|densha o|orite,|basu ni|norimasu', v: 'Xuống tàu ở nhà ga rồi đi xe buýt nhé.', k: '駅で電車を降りて、バスに乗ります。' },
+        { j: 'ともだちに |あって、|いっしょに |ひるごはんを |たべました。', r: 'tomodachi ni|atte,|issho ni|hirugohan o|tabemashita', v: 'Mình gặp bạn rồi cùng ăn trưa.', k: '友達に会って、一緒に昼ご飯を食べました。' },
+        { j: 'にちようびは |せんたくを |して、|そうじを |して、|やすみます。', r: 'nichiyoubi wa|sentaku o|shite,|souji o|shite,|yasumimasu', v: 'Chủ nhật mình giặt đồ, dọn nhà rồi nghỉ ngơi.', k: '日曜日は洗濯をして、掃除をして、休みます。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['おきます、', 'おきって、'], why: 'Việc đứng trước phải ở thể て: <span class="jp">おきます → <b>おきて</b></span>. Chỉ động từ cuối mới giữ ます.' },
+        { ex: 2, tok: 1, wrong: ['みがきて、', 'みがって、'], why: 'Đuôi き đổi thành いて: <span class="jp">みがきます → <b>みがいて</b></span> (giống かきます → かいて).' },
+        { ex: 6, tok: 2, wrong: ['のみて、', 'のって、'], why: 'Đuôi み đổi thành んで: <span class="jp">のみます → <b>のんで</b></span> (giống よみます → よんで).' },
+        { ex: 4, tok: 2, wrong: ['いきて、', 'いきました、'], why: 'Ngoại lệ cần nhớ: <span class="jp">いきます → <b>いって</b></span>. Quá khứ chỉ đặt ở động từ cuối (<span class="jp">かいました</span>).' },
+        { ex: 9, tok: 2, wrong: ['します、', 'しって、'], why: '<span class="jp">します → <b>して</b></span>. Kể nhiều việc thì các động từ ở giữa đều là thể て.' },
+      ],
+      talk: [
+        { sit: 'Bạn Nhật hỏi buổi sáng bạn thường làm gì đầu tiên. Bạn kể: thức dậy rồi rửa mặt.', a: 0, wrong: [['あさ おきます、かおを あらって。', 'asa okimasu, kao o aratte.'], ['あさ おきたり、かおを あらいます。', 'asa okitari, kao o araimasu.']] },
+        { q: 'きのう なにを しましたか。', qr: 'kinou nani o shimashita ka?', qv: 'Hôm qua bạn đã làm gì? — Bạn đi trung tâm thương mại rồi mua giày.', a: 4, wrong: [['きのう デパートへ いきて、くつを かいました。', 'kinou depaato e ikite, kutsu o kaimashita.'], ['きのう デパートへ いって、くつを かいます。', 'kinou depaato e itte, kutsu o kaimasu.']] },
+        { sit: 'Kể về ngày chủ nhật của bạn: giặt đồ, dọn nhà rồi nghỉ ngơi. Bạn nói:', a: 9, wrong: [['にちようびは せんたくを します、そうじを します、やすみます。', 'nichiyoubi wa sentaku o shimasu, souji o shimasu, yasumimasu.'], ['にちようびは せんたくを して、そうじを して、やすんで。', 'nichiyoubi wa sentaku o shite, souji o shite, yasunde.']] },
+        { sit: 'Bạn chỉ đường đến nhà mình cho bạn mới quen: xuống tàu ở nhà ga rồi đi xe buýt. Bạn nói:', a: 7, wrong: [['えきで でんしゃを おります、バスに のって。', 'eki de densha o orimasu, basu ni notte.'], ['えきで でんしゃを おりたい、バスに のります。', 'eki de densha o oritai, basu ni norimasu.']] },
       ],
     },
   });
