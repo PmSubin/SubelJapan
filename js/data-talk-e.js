@@ -321,7 +321,7 @@ window.SJ = window.SJ || {};
       ],
       fill: [
         { ex: 0, tok: 4, wrong: ['かいます', 'かって'], why: 'Đi để mua → bỏ <span class="jp">ます</span> của <span class="jp">かいます</span>, thêm に: <b class="jp">かいに</b> いきます.' },
-        { ex: 1, tok: 3, wrong: ['みます', 'みて'], why: 'Đi để xem → <span class="jp">みます</span> bỏ ます + に = <b class="jp">みに</b>.' },
+        { ex: 1, tok: 4, wrong: ['みます', 'みて'], why: 'Đi để xem → <span class="jp">みます</span> bỏ ます + に = <b class="jp">みに</b>.' },
         { ex: 3, tok: 3, wrong: ['を', 'で'], why: 'Danh từ chỉ hoạt động (<span class="jp">さんぽ</span>) + <b class="jp">に</b> いきます = đi dạo.' },
         { ex: 2, tok: 3, wrong: ['します', 'して'], why: 'Hỏi đi để làm gì → <span class="jp">なにを</span> <b class="jp">しに</b> いきますか.' },
         { ex: 9, tok: 4, wrong: ['およぎます', 'およいで'], why: 'Đi để bơi → <span class="jp">およぎます</span> bỏ ます + に = <b class="jp">およぎに</b>.' },
@@ -985,7 +985,7 @@ window.SJ = window.SJ || {};
         { ex: 1, tok: 2, wrong: ['おきければ', 'おきますければ'], why: '<span class="jp">おきます</span> → <span class="jp">おきない</span> → <b class="jp">おきなければ</b> なりません.' },
         { ex: 2, tok: 2, wrong: ['しないければ', 'すなければ'], why: '<span class="jp">します</span> → <span class="jp">しない</span> → bỏ い: <b class="jp">しなければ</b>. Đừng giữ lại い.' },
         { ex: 6, tok: 1, wrong: ['ぬがなければ', 'ぬいでも'], why: '<b>Không cần</b> làm → <b class="jp">〜なくても いいです</b>: <span class="jp">ぬがなくても いいです</span>. (<span class="jp">ぬいでも いいです</span> = cởi ra cũng được)' },
-        { ex: 8, tok: 3, wrong: ['いきなくても', 'いかなければ'], why: '<span class="jp">いきます</span> → dạng ない <span class="jp">いかない</span> → <b class="jp">いかなくても</b> いいです = không đi cũng được.' },
+        { ex: 8, tok: 4, wrong: ['いきなくても', 'いかなければ'], why: '<span class="jp">いきます</span> → dạng ない <span class="jp">いかない</span> → <b class="jp">いかなくても</b> いいです = không đi cũng được.' },
       ],
       talk: [
         { sit: 'Đến nhà bạn Nhật chơi, bạn không biết có phải cởi giày không. Bạn hỏi:', a: 4, wrong: [['くつを ぬがないで ください。', 'kutsu o nuganaide kudasai.'], ['くつを ぬぎなければ なりませんか。', 'kutsu o nuginakereba narimasen ka?']] },
@@ -1391,7 +1391,7 @@ window.SJ = window.SJ || {};
       fill: [
         { ex: 1, tok: 2, wrong: ['かえります', 'かえって'], why: 'Trước <b class="jp">つもり</b> là động từ thể từ điển: <span class="jp">かえります → <b>かえる</b></span>.' },
         { ex: 2, tok: 3, wrong: ['いきます', 'いって'], why: '<span class="jp">いきます</span> → đổi き (hàng い) thành く (hàng う) → <b class="jp">いく</b> つもりです.' },
-        { ex: 4, tok: 3, wrong: ['みません', 'みる'], why: 'Định <b>không</b> làm → thể ない + つもり: <b class="jp">みない</b> つもりです. (<span class="jp">みる つもり</span> = định xem; không ghép dạng ません với つもり)' },
+        { ex: 4, tok: 4, wrong: ['みません', 'みる'], why: 'Định <b>không</b> làm → thể ない + つもり: <b class="jp">みない</b> つもりです. (<span class="jp">みる つもり</span> = định xem; không ghép dạng ません với つもり)' },
         { ex: 7, tok: 3, wrong: ['すいません', 'すわないで'], why: '<span class="jp">すいます</span> → thể ない là <b class="jp">すわない</b> (い đổi thành わ). Dạng <span class="jp">〜ないで</span> chỉ dùng với ください.' },
         { ex: 0, tok: 5, wrong: ['こと', 'とき'], why: 'Hỏi "định làm gì?" = <span class="jp">なにを する</span> <b class="jp">つもり</b>ですか. (<span class="jp">こと</span> = việc, <span class="jp">とき</span> = khi)' },
       ],
@@ -1501,8 +1501,8 @@ window.SJ = window.SJ || {};
       ],
       fill: [
         { ex: 0, tok: 3, wrong: ['おいしいそう', 'おいしくそう'], why: 'Tính từ い: bỏ <b>い</b> rồi thêm そう: <span class="jp">おいしい → <b>おいしそう</b></span>.' },
-        { ex: 9, tok: 3, wrong: ['いいそう', 'よそう'], why: 'Ngoại lệ cần nhớ: <span class="jp">いい → <b>よさそう</b></span> (trông có vẻ tốt).' },
-        { ex: 2, tok: 2, wrong: ['げんきなそう', 'げんきだそう'], why: 'Tính từ な: bỏ な rồi thêm そう: <b class="jp">げんきそう</b>.' },
+        { ex: 9, tok: 4, wrong: ['いいそう', 'よそう'], why: 'Ngoại lệ cần nhớ: <span class="jp">いい → <b>よさそう</b></span> (trông có vẻ tốt).' },
+        { ex: 2, tok: 3, wrong: ['げんきなそう', 'げんきだそう'], why: 'Tính từ な: bỏ な rồi thêm そう: <b class="jp">げんきそう</b>.' },
         { ex: 4, tok: 2, wrong: ['ふりますそう', 'ふってそう'], why: 'Động từ: bỏ <b>ます</b> rồi thêm そう: <span class="jp">ふります → <b>ふりそう</b></span> = trông như sắp mưa.' },
         { ex: 7, tok: 0, wrong: ['おいしそうの', 'おいしそうい'], why: 'Đứng trước danh từ, 〜そう thêm <b class="jp">な</b>: <b class="jp">おいしそうな</b> ラーメン.' },
       ],

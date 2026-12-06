@@ -180,6 +180,10 @@ window.__audit = function () {
       if (!(f.tok >= 0 && f.tok < e.toks.length)) return E(t, 'vị trí cụm cần điền sai: ' + f.tok);
       const right = clean(e.toks[f.tok]);
       (f.wrong || []).forEach(x => { if (clean(x) === right) E(t, 'đáp án sai trùng đáp án đúng: ' + x); });
+      // cụm cần điền lệch vị trí: đáp án đúng là trợ từ mà các đáp án sai đều là từ dài (hoặc ngược lại)
+      const PTC = /^(は|が|を|に|で|へ|と|も|の|か|や)$/, ws = (f.wrong || []).map(clean);
+      if (ws.length && PTC.test(right) && ws.every(x => x.length >= 3)) E(t, `cụm cần điền (tok ${f.tok}) là trợ từ "${right}" nhưng đáp án sai là ${ws.join(', ')} — có lẽ lệch vị trí cụm`);
+      if (ws.length && right.length >= 3 && ws.every(x => PTC.test(x))) E(t, `cụm cần điền (tok ${f.tok}) là "${right}" nhưng đáp án sai đều là trợ từ — có lẽ lệch vị trí cụm`);
       if (!f.why) G(t, 'chưa có lời giải thích (why)');
     });
     const opt = x => typeof x === 'number' ? (l.ex[x] ? l.ex[x].jp : null) : (Array.isArray(x) ? x[0] : null);

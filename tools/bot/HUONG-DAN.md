@@ -105,3 +105,4 @@ Có thể thêm việc mới vào cuối danh sách nếu thấy app còn thiế
 - [ ] Câu giao tiếp: thêm nhóm mới (ở tiệm cắt tóc, ở trường học / lớp học, ở chỗ làm thêm), mỗi nhóm 8 câu
 - [ ] Thêm hội thoại tình huống: mua điện thoại / làm SIM, mở thẻ thư viện, hẹn khám răng (mỗi bài ≥ 10 câu), id tiếp theo d22
 - [ ] Kanji bài mới: 立 待 作 使 言 思 持 自 (động từ hay dùng, bài j17) — đã kiểm tra: 8 chữ này chưa có trong KJ
+- [x] Sửa câu điền chỗ trống trỏ lệch vị trí cụm (g56, g74, g85, g88 ×2: `tok` lệch 1 nên ô trống rơi vào trợ từ) và thêm kiểm tra trong `tools/bot/audit.js` (báo LỖI khi đáp án đúng là trợ từ mà đáp án sai đều là từ dài, hoặc ngược lại). Lưu ý khi viết `fill.tok`: đếm cụm từ 0 theo dấu `|` trong `j`
