@@ -1414,3 +1414,32 @@ body[data-route="write"] .pet, body[data-route="write"] .pet-shadow { opacity: 0
 
 /* phần trang đã cuộn khuất (app.js gắn .anim-off): dừng hiệu ứng chạy mãi cho máy đỡ tốn sức */
 .anim-off, .anim-off * { animation-play-state: paused !important; }
+
+/* ---------- Luyện viết: tab "Viết từ" (chính tả) ---------- */
+.wl-tabs button { padding-left: 6px; padding-right: 6px; }
+.wt-list { display: flex; flex-direction: column; gap: 6px; }
+.wt-topic { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); text-align: left; cursor: pointer; transition: border-color .2s, transform .2s var(--spring); }
+.wt-topic:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--pri) 40%, var(--line)); }
+.wt-topic.on { border-color: var(--pri); background: var(--pri-l); }
+.wt-topic span { display: flex; flex-direction: column; min-width: 0; }
+.wt-topic b { font: 800 14px/1.25 var(--f-body); }
+.wt-topic small { font: 700 12px var(--f-body); color: var(--ink2); }
+.ww-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.ww-pic { flex: none; width: 104px; height: 104px; display: grid; place-items: center; border-radius: 26px; background: var(--bg2); }
+.ww-kick { font: 800 12px var(--f-body); text-transform: uppercase; letter-spacing: .4px; color: var(--ink3); }
+.ww-vi { margin: 2px 0 4px; font: 800 24px/1.25 var(--f-head); color: var(--ink); }
+.ww-rom[hidden] { display: none; }
+.ww-rom { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--sun-l); color: var(--sun-t); font: 800 15px var(--f-body); }
+.ww-slots { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.ww-slot { width: 52px; height: 58px; display: grid; place-items: center; border-radius: 14px; border: 2px dashed var(--line2); background: var(--card2); font: 500 30px/1 var(--f-kana); color: var(--ink3); transition: transform .25s var(--spring), background .2s; }
+.ww-slot.cur { border-style: solid; border-color: var(--pri); background: var(--pri-l); color: var(--pri-t); transform: translateY(-3px); }
+.ww-slot.done { border-style: solid; color: var(--ink); animation: optIn .35s var(--spring) both; }
+.ww-slot.good { border-color: var(--mint); background: var(--mint-l); }
+.ww-slot.ok { border-color: var(--sun); background: var(--sun-l); }
+.ww-slot.bad { border-color: var(--red); background: var(--red-l); }
+.ww-slot.skip { border-color: var(--line2); background: var(--bg2); color: var(--ink2); }
+.ww-pad { max-width: 380px; margin: 0 auto; }
+.ww-done { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--bg2); }
+.ww-word { font: 500 34px/1.2 var(--f-jp); color: var(--ink); cursor: pointer; }
+.score-num.sm { font-size: 22px; }
+@media (max-width: 520px) { .ww-pic { width: 80px; height: 80px; } .ww-pic .ic { width: 70px; height: 70px; } .ww-vi { font-size: 20px; } .ww-slot { width: 44px; height: 50px; font-size: 26px; } }

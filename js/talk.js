@@ -194,6 +194,7 @@ window.SJ = window.SJ || {};
   function page(root, arg) {
     ready();
     if (arg === 'book') return book(root);
+    if (arg === 'levels') return levels(root);
     if (arg) return start(root, arg);
     const N = nodes(), cur = curNode();
     const lessonsDone = SJ.TALK_LESSONS.filter(l => rounds(l.id) >= ROUNDS).length, total = SJ.TALK_LESSONS.length;
@@ -227,6 +228,7 @@ window.SJ = window.SJ || {};
       <div class="talk-top">
         <a class="card ttop due ${due ? 'has' : ''}" href="#/talk/daily">${I('refresh', 40)}<div class="grow"><b>Ôn tập hôm nay</b><small>${due ? `<b class="tt-num">${due}</b> câu đến lúc ôn lại` : exLearned ? 'Chưa có câu đến hạn — luyện thêm câu còn yếu' : 'Học bài đầu tiên rồi quay lại ôn nha'}</small></div><span class="btn btn-sm ${due ? '' : 'btn-white'}">${due ? 'Ôn ngay' : 'Luyện'}</span></a>
         <a class="card ttop" href="#/talk/book">${I('book', 40)}<div class="grow"><b>Sổ tay mẫu câu</b><small>${exLearned ? `${exLearned} câu đã học · nghe lại bất cứ lúc nào` : 'Câu đã học sẽ được lưu ở đây'}</small></div>${I('arrow_r', 20)}</a>
+        <a class="card ttop glv-link" href="#/talk/levels">${I('gradcap', 40)}<div class="grow"><b>Ngữ pháp từ cơ bản đến nâng cao</b><small>${(SJ.TALK_LEVELS || []).length} bậc từ dễ đến khó — từ "A là B" đến ngữ pháp N4. Xem giải thích từng điểm ngữ pháp rồi luyện ngay</small></div><span class="btn btn-sm">Xem lộ trình</span></a>
       </div>
       <div class="talk-how card">${RN.map((s, i) => `<div class="th-step"><i class="th-num">${i + 1}</i>${I(['eye', 'pencil', 'brain'][i], 34)}<div><b>Lượt ${i + 1}: ${s}</b><small>${RD[i]}</small></div></div>`).join('')}
         <p class="th-note">${I('books', 20)}<span>Mỗi bài học 3 lượt. Sau mỗi 2 bài có bài <b>Ôn tập</b>, cuối chặng có bài <b>Kiểm tra</b> — bài nào cũng nhắc lại câu cũ để nhớ lâu.</span></p></div>
@@ -282,6 +284,52 @@ window.SJ = window.SJ || {};
       ${u.lessons.map(l => `<section class="tg-l"><h3>${ico(l.icon, 26)} ${esc(l.title)} <span class="jp">${esc(l.jp)}</span></h3>${patternHTML(l.pattern)}<ul class="tpoints">${l.points.map(p => `<li>${p}</li>`).join('')}</ul>
         <div class="tex-list">${l.ex.slice(0, 3).map(e => exRow(e)).join('')}</div></section>`).join('')}</div>`, { cls: 'modal-wide' });
     m.el.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) SJ.audio.speak(s.dataset.say); });
+  }
+
+  // ===================== LỘ TRÌNH NGỮ PHÁP THEO CẤP ĐỘ =====================
+  // Xếp mọi bài theo độ khó (SJ.TALK_LEVELS trong js/data-grammar.js). Bài nào cũng mở được ngay từ đây,
+  // không cần đi hết lộ trình theo chủ đề — để người đã biết chút ít nhảy thẳng tới điểm ngữ pháp cần học.
+  const LV_COLORS = ['#ff6b9a', '#ff8a3d', '#f2a516', '#29c993', '#1fb5a8', '#4aa8ff', '#6f7dff', '#9b7bff', '#d65ee8', '#f2546b'];
+  function levels(root) {
+    const LV = (SJ.TALK_LEVELS || []).map((b, bi) => {
+      const ls = b.lessons.map(id => SJ.TALK_MAP[id]).filter(Boolean);
+      return { b, bi, ls, done: ls.filter(l => rounds(l.id) >= ROUNDS).length, color: LV_COLORS[bi % LV_COLORS.length] };
+    }).filter(x => x.ls.length);
+    const total = LV.reduce((a, x) => a + x.ls.length, 0), doneAll = LV.reduce((a, x) => a + x.done, 0);
+    const cur = LV.find(x => x.done < x.ls.length) || LV[LV.length - 1];
+    const nextL = cur && (cur.ls.find(l => rounds(l.id) < ROUNDS) || cur.ls[0]);
+    const dots = l => { const r = rounds(l.id); return `<span class="gi-dots" title="Đã học ${r}/${ROUNDS} lượt">${RN.map((nm, i) => `<i class="${i < r ? 'on' : ''}"></i>`).join('')}</span>`; };
+    root.innerHTML = `<div class="page-mid talk-page glv-page">
+      <div class="page-head"><div class="ph-icon">${I('gradcap', 52)}</div><div><h1>Ngữ pháp từ cơ bản đến nâng cao</h1>
+        <p>${LV.length} bậc, ${total} điểm ngữ pháp xếp <b>từ dễ đến khó</b>: từ câu "A là B" tới ngữ pháp N4. Bấm vào một điểm ngữ pháp để đọc giải thích và ví dụ có giọng đọc, rồi bấm <b>Học</b> để luyện 3 lượt. Đã thuộc <b>${doneAll}/${total}</b>.</p></div></div>
+      <div class="glv-ladder card" role="list">${LV.map(x => `<button class="gl-step ${x === cur ? 'cur' : ''} ${x.done === x.ls.length ? 'full' : ''}" role="listitem" data-jump="${x.b.id}" style="--gc:${x.color};--p:${(x.done / x.ls.length).toFixed(3)}" aria-label="Bậc ${x.bi + 1}: ${esc(x.b.title)}"><span class="gl-ring"><b>${x.bi + 1}</b></span><small>${esc(x.b.title)}</small></button>`).join('<i class="gl-line"></i>')}</div>
+      ${cur && nextL ? `<div class="glv-next card" style="--gc:${cur.color}">${U().mascot(doneAll ? 'cheer' : 'happy', 64)}<div class="grow"><small>Nên học tiếp · Bậc ${cur.bi + 1}</small><b>${esc(nextL.title)} <span class="jp">${esc(nextL.jp)}</span></b><span>${esc(nextL.goal)}</span></div><a class="btn" href="#/talk/${nextL.id}/${Math.min(rounds(nextL.id) + 1, 4)}">${rounds(nextL.id) ? 'Học tiếp' : 'Bắt đầu'} ${I('arrow_r', 18)}</a></div>` : ''}
+      ${LV.map(x => `<section class="glv card ${x === cur ? 'cur' : ''}" id="glv-${x.b.id}" style="--gc:${x.color}">
+        <div class="glv-head"><span class="glv-num">${x.bi + 1}</span><div class="grow"><div class="glv-kick">Bậc ${x.bi + 1} · ${esc(x.b.jlpt)} · ${x.done}/${x.ls.length} bài đã thuộc</div><h2>${esc(x.b.title)} <span class="jp">${esc(x.b.jp)}</span></h2><p>${esc(x.b.desc)}</p></div><span class="glv-ico">${ico(x.b.icon, 46)}</span></div>
+        <div class="glv-bar">${U().bar(x.done / x.ls.length * 100)}</div>
+        <div class="glv-list">${x.ls.map(l => { const r = rounds(l.id); return `<div class="glv-item ${r >= ROUNDS ? 'full' : r ? 'started' : ''}">
+          <button class="gi-main" data-gl="${l.id}" aria-label="Xem ngữ pháp: ${esc(l.title)}"><span class="gi-ico">${ico(l.icon, 30)}</span><span class="gi-txt"><b>${esc(l.title)}</b><span class="jp gi-pat">${esc(l.jp)}</span></span>${dots(l)}</button>
+          <a class="btn btn-sm ${r >= ROUNDS ? 'btn-white' : ''}" href="#/talk/${l.id}/${Math.min(r + 1, 4)}">${r >= ROUNDS ? 'Ôn' : r ? 'Học tiếp' : 'Học'}</a></div>`; }).join('')}</div>
+      </section>`).join('')}
+      <div class="row center-row mt"><a class="btn btn-white" href="#/talk">${I('arrow_l', 18)} Lộ trình Nói theo chủ đề</a></div>
+    </div>`;
+    /** thẻ ngữ pháp: mẫu câu + giải thích + mẹo + câu ví dụ có giọng đọc */
+    function card(id) {
+      const l = SJ.TALK_MAP[id]; if (!l) return;
+      const x = LV.find(v => v.ls.includes(l)), r = rounds(l.id);
+      const m = U().modal(`<div class="tguide gcard" style="--uc:${x ? x.color : '#ff6b9a'}"><div class="tg-head">${ico(l.icon, 44)}<div><div class="tu-kicker">${x ? `Bậc ${x.bi + 1} · ${esc(x.b.jlpt)} · ${esc(x.b.title)}` : 'Ngữ pháp'}</div><h2>${esc(l.title)} <span class="jp">${esc(l.jp)}</span></h2></div></div>
+        <p class="gc-goal">${esc(l.goal)}</p>${patternHTML(l.pattern)}
+        <ul class="tpoints">${(l.points || []).map(p => `<li>${p}</li>`).join('')}</ul>
+        ${l.tip ? `<div class="gc-tip">${I('bulb', 24)}<div>${l.tip}</div></div>` : ''}
+        <div class="mini-label">Câu ví dụ — bấm để nghe</div><div class="tex-list">${l.ex.slice(0, 5).map(e => exRow(e)).join('')}</div>
+        <a class="btn btn-block mt" href="#/talk/${l.id}/${Math.min(r + 1, 4)}">${r >= ROUNDS ? 'Ôn lại bài này' : r ? `Học tiếp lượt ${r + 1}` : 'Luyện bài này (3 lượt)'} ${I('arrow_r', 18)}</a></div>`, { cls: 'modal-wide' });
+      m.el.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) SJ.audio.speak(s.dataset.say); });
+    }
+    root.addEventListener('click', e => {
+      const j = e.target.closest('[data-jump]'); if (j) { const s = root.querySelector('#glv-' + j.dataset.jump); s && s.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      const g = e.target.closest('[data-gl]'); if (g) { card(g.dataset.gl); SJ.audio.sfx('pop'); }
+    });
+    return {};
   }
 
   // ===================== SỔ TAY MẪU CÂU =====================

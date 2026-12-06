@@ -28,6 +28,8 @@ Web học **đọc & viết tiếng Nhật cho người mới bắt đầu từ 
 | **Giữ lửa mỗi ngày** | Chuỗi ngày học, mục tiêu XP, 3 nhiệm vụ mỗi ngày, 15 cấp độ, 26 huy hiệu, lịch học dạng bản đồ nhiệt. |
 | **Mochi đi dạo** | Mèo Mochi đi lững thững trên màn hình, ngồi, ngủ, nhảy, nói chuyện bằng tiếng Nhật; vui khi bạn trả lời đúng. **Nắm kéo, thả rơi, ném bay** được luôn! (Tắt được trong Hồ sơ) |
 | **14 giao diện** | Đổi màu trong Cài đặt: 10 giao diện sáng (hoa anh đào, quả đào, dâu tây, yuzu, trà xanh, biển xanh, bầu trời, hoa tử đằng, cà phê sữa, tuyết trắng) và 4 giao diện tối dịu mắt (đêm sao, mèo đen, biển sâu, rừng đêm), có ô xem trước màu thật. |
+| **Ngữ pháp từ cơ bản đến nâng cao** | Lộ trình 10 bậc (N5 → N4) xếp 96 điểm ngữ pháp từ dễ đến khó: từ "A là B" tới たら, ても, thể khả năng, thể ý chí, てしまう, cho & nhận. Mỗi điểm có thẻ giải thích, mẹo, câu ví dụ có giọng đọc và nút luyện 3 lượt. |
+| **Viết từ (chính tả)** | Trong Luyện viết: nhìn hình, nghe đọc rồi tự viết từng chữ của cả từ theo chủ đề từ vựng; Mochi chấm từng nét, viết đúng thì từ được hẹn ôn lại. Tab Kanji chia theo từng bài. |
 | **Tiệm của Mochi** | Kiếm **cá vàng** khi học để mua phụ kiện, đổi "vị" mochi (hoa anh đào, trà xanh, khoai môn…) và **bùa giữ chuỗi お守り**. |
 
 ![Bài học](assets/screens/lesson.png)

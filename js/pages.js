@@ -492,29 +492,98 @@ window.SJ = window.SJ || {};
     const LISTS = {
       hira: [['Cơ bản', mk(SJ.KANA.hira.basic)], ['Âm đục', mk(SJ.KANA.hira.daku)], ['Âm ghép', mk(SJ.KANA.hira.yoon)], ['Chữ nhỏ', mk(SJ.KANA.hira.small)]],
       kata: [['Cơ bản', mk(SJ.KANA.kata.basic)], ['Âm đục', mk(SJ.KANA.kata.daku)], ['Âm ghép', mk(SJ.KANA.kata.yoon)], ['Ngoại lai', mk(SJ.KANA.kata.ext)], ['Chữ nhỏ', mk(SJ.KANA.kata.small)]],
-      kanji: [['58 Kanji nhập môn', SJ.KANJI.map(o => ({ k: o.k, r: o.hv, sub: o.m, o }))]],
+      // Kanji chia theo từng bài Kanji (bài nào có chữ nào), chữ chưa xếp bài để cuối
+      kanji: (() => {
+        const kl = SJ.LESSONS.filter(l => l.type === 'kanji'), used = new Set();
+        const g = kl.map(l => [`${l.title} · ${l.sub}`, l.items.map(k => SJ.KANJI_MAP[k]).filter(Boolean).map(o => { used.add(o.k); return { k: o.k, r: o.hv, sub: o.m, o }; })]).filter(x => x[1].length);
+        const rest = SJ.KANJI.filter(o => !used.has(o.k)).map(o => ({ k: o.k, r: o.hv, sub: o.m, o }));
+        return rest.length ? g.concat([['Chữ khác', rest]]) : g;
+      })(),
     };
+    // Viết từ (chính tả): nhìn hình + nghĩa, nghe đọc, rồi tự viết từng chữ của cả từ — học từ vựng bằng tay
+    const ONE = c => !!SJ.KANA_MAP[c];
+    const WTOP = SJ.LESSONS.filter(l => l.type === 'vocab').map(l => ({ id: l.id, l, words: (SJ.VOCAB[l.topic] || []).filter(o => { const a = Array.from(o.jp); return a.length >= 2 && a.length <= 6 && a.every(ONE); }) })).filter(t => t.words.length >= 4);
+    let wt = (WTOP.find(t => (SJ.store.lessonState(t.id) || {}).done) || WTOP[0] || {}).id, wq = [], wi = 0, wordApi = null;
     if (SJ.pages.writeList && SJ.pages.writeList.length) { LISTS.mine = [['Chữ đã chọn', SJ.pages.writeList.map(k => SJ.KANA_MAP[k]).filter(Boolean).map(o => ({ k: o.k, r: o.r, sub: '', o }))]]; }
     const flat = t => LISTS[t].flatMap(g => g[1]);
-    let tab = LISTS.mine ? 'mine' : 'hira';
+    let tab = LISTS.mine ? 'mine' : arg === 'tu' && WTOP.length ? 'tu' : 'hira';
+    if (WTOP.length) LISTS.tu = [];
     // chữ đã chọn từ Bảng chữ → giữ tab "Đã chọn"
-    if (arg && !(LISTS.mine && flat('mine').some(x => x.k === arg))) { for (const t of Object.keys(LISTS)) if (flat(t).some(x => x.k === arg)) { tab = t; break; } }
-    let cur = (arg && flat(tab).find(x => x.k === arg)) || flat(tab)[0];
+    if (arg && arg !== 'tu' && !(LISTS.mine && flat('mine').some(x => x.k === arg))) { for (const t of Object.keys(LISTS)) if (flat(t).some(x => x.k === arg)) { tab = t; break; } }
+    let cur = (arg && flat(tab).find(x => x.k === arg)) || flat(tab === 'tu' ? 'hira' : tab)[0];
     let mode = SJ.store.get().settings.writeMode || 'guide', combo = 0, auto = true, wp = null, sv = null, timer = null;
     const S = SJ.store.get();
     const wkey = x => SJ.KANJI_MAP[x.k] && tab === 'kanji' ? 'j:' + x.k : x.k;
     const wclass = x => { const it = S.items[wkey(x)]; if (!it) return ''; const m = SJ.store.mastery(wkey(x)); return m === 2 ? 'w3' : 'w1'; };
 
-    root.innerHTML = `<div class="page"><div class="page-head"><div class="ph-icon">${I('pencil', 52)}</div><div><h1>Luyện viết</h1><p>Viết từng nét theo đúng thứ tự — Mochi chấm <b>từng nét</b>: đúng vị trí, đúng chiều, đúng thứ tự. Chọn mức <b>Tô theo → Gợi ý → Thuộc lòng</b> để lên trình dần nha.</p></div></div>
+    root.innerHTML = `<div class="page"><div class="page-head"><div class="ph-icon">${I('pencil', 52)}</div><div><h1>Luyện viết</h1><p>Viết từng nét theo đúng thứ tự — Mochi chấm <b>từng nét</b>: đúng vị trí, đúng chiều, đúng thứ tự. Chọn mức <b>Tô theo → Gợi ý → Thuộc lòng</b> để lên trình dần nha. Thuộc chữ rồi thì sang tab <b>Viết từ</b>: nghe từ và tự viết cả từ như viết chính tả.</p></div></div>
       <div class="write-layout"><div data-main></div><div class="card write-list" data-list></div></div></div>`;
     const main = root.querySelector('[data-main]'), listEl = root.querySelector('[data-list]');
 
     function drawList() {
-      listEl.innerHTML = `<div class="seg w100" style="display:flex">${Object.keys(LISTS).map(t => `<button class="${t === tab ? 'active' : ''}" data-tab="${t}" style="flex:1;justify-content:center">${{ hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji', mine: 'Đã chọn' }[t]}</button>`).join('')}</div>
+      const tabs = `<div class="seg w100 wl-tabs" style="display:flex">${Object.keys(LISTS).map(t => `<button class="${t === tab ? 'active' : ''}" data-tab="${t}" style="flex:1;justify-content:center">${{ hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji', tu: 'Viết từ', mine: 'Đã chọn' }[t]}</button>`).join('')}</div>`;
+      if (tab === 'tu') {
+        listEl.innerHTML = `${tabs}<div class="wl-head">Chọn chủ đề từ vựng</div><div class="wt-list">${WTOP.map(t => `<button class="wt-topic ${t.id === wt ? 'on' : ''}" data-wt="${t.id}">${I(t.l.icon || 'book', 30)}<span><b>${esc(t.l.title)}</b><small><span class="jp">${esc(t.l.sub || '')}</span> · ${t.words.length} từ</small></span></button>`).join('')}</div>
+          <p class="tiny muted bold mt">Chỉ lấy từ viết bằng Hiragana / Katakana. Viết đúng từ thì từ đó được ôn lại đúng lúc trong Ôn tập.</p>`;
+        return;
+      }
+      listEl.innerHTML = `${tabs}
         ${LISTS[tab].map(g => `<div class="wl-head">${g[0]}</div><div class="wl-grid">${g[1].map(x => `<button class="wl-c ${x.k === cur.k ? 'on' : ''} ${x.k.length > 1 ? 'small' : ''} ${wclass(x)}" data-k="${x.k}" data-nosfx="1">${x.k}</button>`).join('')}</div>`).join('')}
         <p class="tiny muted bold mt">Chấm vàng: đang luyện · chấm xanh: đã thuộc</p>`;
     }
+    // ---------- Viết từ (chính tả) ----------
+    function drawWord() {
+      clearTimeout(timer); wp && wp.destroy(); sv && sv.stop(); sv = null;
+      const T = WTOP.find(t => t.id === wt) || WTOP[0]; wt = T.id;
+      if (!wq.length || wq.topic !== wt) { wq = U().shuffle(T.words.slice()); wq.topic = wt; wi = 0; }
+      const w = wq[wi % wq.length], chars = Array.from(w.jp), read = SJ.ui.reading(w.jp), sc = [];
+      let ci = 0, over = false;
+      main.innerHTML = `<div class="card write-main wword pop-in">
+        <div class="ww-top"><span class="ww-pic">${I(w.e, 92)}</span><div class="grow"><div class="ww-kick">Viết từ · ${esc(T.l.title)} · từ ${wi % wq.length + 1}/${wq.length}</div><div class="ww-vi">${esc(w.vi)}</div>
+          <button class="link-btn ww-peek" data-a="rom">${I('eye', 16)} Gợi ý romaji</button><b class="ww-rom" hidden>${esc(w.r)}</b></div>${U().sayBtn(read)}</div>
+        <div class="row between wrap gap mb"><div class="seg" data-mode>${[['guide', 'Tô theo'], ['hint', 'Gợi ý'], ['free', 'Thuộc lòng']].map(x => `<button data-m="${x[0]}" class="${x[0] === mode ? 'active' : ''}">${x[1]}</button>`).join('')}</div>
+          <span class="combo-pill">${I('fire', 18)} Chuỗi từ đúng: <b data-combo>${combo}</b></span></div>
+        <div class="ww-slots" aria-label="Các chữ của từ">${chars.map((c, i) => `<span class="ww-slot ${i ? '' : 'cur'}" data-i="${i}">${i ? '' : '?'}</span>`).join('')}</div>
+        <div class="ww-pad" data-pad></div>
+        <div class="pad-tools"><button class="btn btn-sm btn-white" data-a="hint">${I('bulb', 18)} Gợi ý nét</button><button class="btn btn-sm btn-white" data-a="again">${I('refresh', 18)} Viết lại chữ này</button><button class="btn btn-sm btn-white" data-a="skip">${I('eye', 18)} Xem chữ này</button><button class="btn btn-sm btn-white" data-a="nextw">Từ khác ${I('arrow_r', 18)}</button></div>
+        <div data-res class="mt"></div></div>`;
+      const padEl = main.querySelector('[data-pad]'), res = main.querySelector('[data-res]'), slots = main.querySelectorAll('.ww-slot');
+      const mark = i => slots.forEach((s, k) => s.classList.toggle('cur', k === i && !over));
+      const fillSlot = (i, cls) => { slots[i].textContent = chars[i]; slots[i].classList.add('done', cls); };
+      function padFor(i) {
+        ci = i; mark(i); slots[i].textContent = '?';
+        wp && wp.destroy();
+        wp = SJ.writing.pad(padEl, chars[i], { mode, onDone: r => {
+          sc[i] = r.score; SJ.store.addWritten(r.perfect);
+          fillSlot(i, r.score >= 80 ? 'good' : r.score >= 50 ? 'ok' : 'bad');
+          SJ.audio.sfx(r.score >= 50 ? 'ok' : 'bad');
+          if (i < chars.length - 1) timer = setTimeout(() => padFor(i + 1), 600); else finish();
+        } });
+      }
+      function finish() {
+        over = true; mark(-1);
+        const avg = Math.round(sc.reduce((a, b) => a + (b || 0), 0) / chars.length), good = avg >= 70;
+        SJ.store.rec(w.key, good); if (avg >= 50) SJ.store.addXP(good ? 4 : 2);
+        combo = good ? combo + 1 : 0; main.querySelector('[data-combo]').textContent = combo;
+        if (combo && combo % 5 === 0) { SJ.audio.sfx('combo'); U().toast(`${I('fire', 26)} Viết đúng ${combo} từ liền! +5 XP`); SJ.store.addXP(5); }
+        const v = SJ.writing.verdict(avg);
+        res.innerHTML = `<div class="ww-done pop-in">${U().mascot(v.mood, 60)}<div class="grow"><div class="ww-word jp" data-say="${esc(read)}">${esc(w.jp)}</div><div class="bold muted">${esc(w.r)} · ${esc(w.vi)}</div><div class="score-num sm">${avg}<small>/100</small> ${U().stars(avg >= 85 ? 3 : avg >= 65 ? 2 : avg >= 40 ? 1 : 0, 3, 18)}</div><div class="bold">${v.text}</div></div></div>
+          <div class="row center-row gap-s mt-s"><button class="btn btn-sm btn-white" data-a="redo">${I('refresh', 16)} Viết lại từ này</button><button class="btn btn-sm" data-a="nextw">Từ tiếp theo ${I('arrow_r', 16)}</button></div>`;
+        SJ.audio.speak(read);
+        if (auto && good) timer = setTimeout(() => wordApi && wordApi.nextw(), 2200);
+      }
+      wordApi = {
+        skip() { if (over) return; clearTimeout(timer); sc[ci] = 0; fillSlot(ci, 'skip'); SJ.audio.speak(chars[ci]); if (ci < chars.length - 1) timer = setTimeout(() => padFor(ci + 1), 900); else finish(); },
+        nextw() { clearTimeout(timer); wi++; drawWord(); },
+        redo() { clearTimeout(timer); drawWord(); },
+        rom() { const b = main.querySelector('.ww-rom'); if (b) { b.hidden = false; main.querySelector('.ww-peek').remove(); } },
+      };
+      padFor(0);
+      SJ.audio.speak(read);
+    }
     function drawMain() {
+      if (tab === 'tu') return drawWord();
+      wordApi = null;
       clearTimeout(timer); wp && wp.destroy(); sv && sv.stop();
       const isK = tab === 'kanji';
       const c = !isK && SJ.confusables ? SJ.confusables(cur.k) : { list: [] };
@@ -555,15 +624,17 @@ window.SJ = window.SJ || {};
       drawList(); drawMain();
     }
     root.addEventListener('click', e => {
-      const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; cur = flat(tab)[0]; drawList(); drawMain(); return; }
+      const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; if (tab !== 'tu') cur = flat(tab)[0]; history.replaceState(null, '', tab === 'tu' ? '#/write/tu' : '#/write/' + encodeURIComponent(cur.k)); drawList(); drawMain(); return; }
+      const wtb = e.target.closest('[data-wt]'); if (wtb) { wt = wtb.dataset.wt; wq = []; drawList(); drawMain(); if (window.innerWidth < 1020) main.scrollIntoView({ behavior: 'smooth' }); return; }
       const c = e.target.closest('.wl-c'); if (c) { cur = flat(tab).find(x => x.k === c.dataset.k); history.replaceState(null, '', '#/write/' + encodeURIComponent(cur.k)); drawList(); drawMain(); if (window.innerWidth < 1020) main.scrollIntoView({ behavior: 'smooth' }); return; }
       const sm = e.target.closest('[data-m]'); if (sm) { mode = sm.dataset.m; SJ.store.setSetting('writeMode', mode); main.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('active', b === sm)); wp.setMode(mode); main.querySelector('[data-res]').innerHTML = ''; return; }
       const a = e.target.closest('[data-a]'); if (!a) return;
       const act = a.dataset.a;
-      if (act === 'demo') sv.play();
+      if (wordApi && wordApi[act]) { wordApi[act](); return; }
+      if (act === 'demo') sv && sv.play();
       if (act === 'slow') { sv.stop(); sv = SJ.writing.strokeView(main.querySelector('[data-sv]'), cur.k, { speed: 0.45 }); }
       if (act === 'hint') wp.hint();
-      if (act === 'again') { clearTimeout(timer); wp.restart(); main.querySelector('[data-res]').innerHTML = ''; }
+      if (act === 'again') { clearTimeout(timer); wp.restart(); if (!wordApi) main.querySelector('[data-res]').innerHTML = ''; }
       if (act === 'next') go(1);
       if (act === 'prev') go(-1);
     });

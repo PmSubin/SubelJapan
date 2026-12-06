@@ -55,7 +55,7 @@ Phần soát dữ liệu nằm ở `tools/bot/audit.js` và chạy bên trong tr
 | Từ vựng, Kanji, bài lý thuyết | `js/data-content.js` | `V.chủ_đề = [[từ, romaji, nghĩa, icon]]`; `KJ = [chữ, Hán Việt, nghĩa, On, Kun, mẹo, [[từ, đọc, romaji, nghĩa]]]`; `SJ.TEXT` |
 | Lộ trình bài học | `js/data-lessons.js` | `SJ.UNITS` (bài kana / vocab / kanji / text / test) |
 | Truyện, hội thoại, câu giao tiếp | `js/data-reading.js` | `SJ.STORIES` (cấp 1: chỉ Hiragana; cấp 2: thêm Katakana; cấp 3: Kanji có furigana `{漢字\|かな}`), `SJ.DIALOGUES`, `SJ.PHRASES` |
-| Nói & Ngữ pháp (12 chặng) | `js/data-talk.js` (khung + `SJ.TALK_UNITS`), `js/data-talk-a…e.js` (các bài) | Xem chú thích đầu `js/data-talk-e.js`. Mỗi bài cần ≥ 7 câu mẫu, ≥ 3 câu điền, ≥ 3 hội thoại. |
+| Nói & Ngữ pháp (13 chặng, chặng 13 «Nâng cao» = N4) | `js/data-talk.js` (khung + `SJ.TALK_UNITS`), `js/data-talk-a…f.js` (các bài; bài N4 mới để ở `js/data-talk-f.js`) | Xem chú thích đầu `js/data-talk-e.js`. Mỗi bài cần ≥ 7 câu mẫu, ≥ 3 câu điền, ≥ 3 hội thoại. |
 
 Thêm trò chơi mới: viết vào `js/games-more.js` theo mẫu 4 trò đang có, đăng ký bằng `SJ.games.add({ id, icon, name, desc, color }, root => ({ destroy }))` và dùng `SJ.games.kit` (setup, result, top, distinctBy, setKey). Giao diện để trong `css/games3.css`, chỉ dùng màu theo chủ đề (`var(--card)`, `var(--pri)`…) để giao diện tối cũng đẹp. Bot kiểm tra tự mở và bấm thử mọi trò có trong `SJ.games.list`.
 
@@ -106,3 +106,6 @@ Có thể thêm việc mới vào cuối danh sách nếu thấy app còn thiế
 - [ ] Thêm hội thoại tình huống: mua điện thoại / làm SIM, mở thẻ thư viện, hẹn khám răng (mỗi bài ≥ 10 câu), id tiếp theo d22
 - [ ] Kanji bài mới: 立 待 作 使 言 思 持 自 (động từ hay dùng, bài j17) — đã kiểm tra: 8 chữ này chưa có trong KJ
 - [x] Sửa câu điền chỗ trống trỏ lệch vị trí cụm (g56, g74, g85, g88 ×2: `tok` lệch 1 nên ô trống rơi vào trợ từ) và thêm kiểm tra trong `tools/bot/audit.js` (báo LỖI khi đáp án đúng là trợ từ mà đáp án sai đều là từ dài, hoặc ngược lại). Lưu ý khi viết `fill.tok`: đếm cụm từ 0 theo dấu `|` trong `j`
+- **Lộ trình ngữ pháp từ cơ bản đến nâng cao** (`#/talk/levels`, dữ liệu `js/data-grammar.js` → `SJ.TALK_LEVELS`): 10 bậc xếp mọi bài Nói theo độ khó. Thêm bài Nói mới thì **phải** thêm id vào đúng một bậc hợp độ khó (bot báo "Còn thiếu" nếu sót). Bài N4 mới: thêm vào chặng `tq13` (cuối `js/data-talk-f.js`) và bậc `b10`.
+- [ ] Ngữ pháp nâng cao (N4), mỗi lần 1 bài, id tiếp theo g97, đưa vào chặng tq13 và bậc b10 — lần lượt: 〜ば・〜なら (điều kiện), 〜て おきます (làm sẵn), 〜そうです (nghe nói), 〜ようです・〜みたいです (hình như), 〜のに (vậy mà), 〜し、〜し (liệt kê lý do), thể bị động 〜られます, thể sai khiến 〜させます, 〜て あげます・〜て くれます・〜て もらいます (làm giúp — đào sâu), 〜ために・〜ように (để mà), 〜はずです (chắc chắn là), 〜ところです (sắp / đang / vừa), 〜ことに します・〜ことに なります (quyết định), kính ngữ cơ bản いらっしゃいます・めしあがります・おります
+- [ ] Viết từ (chính tả, tab «Viết từ» ở #/write): mỗi chủ đề từ vựng nên có ≥ 8 từ viết được bằng kana (không dấu ー) để luyện viết đủ nhiều

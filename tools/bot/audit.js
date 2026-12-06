@@ -194,6 +194,22 @@ window.__audit = function () {
       if (d.q && (!d.qr || !d.qv)) E(t, 'câu hỏi thiếu romaji hoặc nghĩa');
     });
   });
+  // lộ trình ngữ pháp theo cấp độ (js/data-grammar.js): mỗi bài Nói nằm đúng một bậc
+  if (!Array.isArray(SJ.TALK_LEVELS)) E('Lộ trình ngữ pháp', 'chưa có SJ.TALK_LEVELS (js/data-grammar.js)');
+  else {
+    const inLv = {};
+    SJ.TALK_LEVELS.forEach(b => {
+      ['id', 'title', 'jlpt', 'desc'].forEach(k => { if (!b[k]) E('Bậc ngữ pháp ' + (b.id || '?'), 'thiếu ' + k); });
+      icon('Bậc ngữ pháp ' + b.id, b.icon, true);
+      (b.lessons || []).forEach(id => {
+        if (!SJ.TALK_L[id]) E('Bậc ngữ pháp ' + b.id, 'bài ' + id + ' không tồn tại');
+        if (inLv[id]) E('Bài Nói ' + id, `nằm ở 2 bậc ngữ pháp (${inLv[id]} và ${b.id})`);
+        inLv[id] = b.id;
+      });
+    });
+    SJ.TALK_LESSONS.forEach(l => { if (!inLv[l.id]) G('Bài Nói ' + l.id, `chưa xếp vào bậc nào của Lộ trình ngữ pháp — thêm "${l.id}" vào SJ.TALK_LEVELS trong js/data-grammar.js (bậc hợp độ khó)`); });
+    stats.grammarLevels = SJ.TALK_LEVELS.length;
+  }
   stats.talkUnits = SJ.TALK_UNITS.length; stats.talkLessons = SJ.TALK_LESSONS.length;
   stats.talkSentences = SJ.TALK_LESSONS.reduce((s, l) => s + l.ex.length, 0);
 
