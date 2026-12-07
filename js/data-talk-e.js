@@ -43,6 +43,7 @@
  *  - g90: Rồi… rồi… 〜て、〜て、〜ます (chặng 7 · Một ngày của tôi)
  *  - g97: Trước hạn… 〜までに (khác まで) (chặng 6 · Thời gian)
  *  - g98: Có…, có… 〜や 〜など・なにも・だれも (chặng 5 · Nơi chốn)
+ *  - g99: Ba cái 500 yên, mỗi thứ một cái 〜で・〜ずつ・〜だけ (chặng 4 · Số & mua sắm)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1664,6 +1665,44 @@ window.SJ = window.SJ || {};
         { q: 'れいぞうこに なにが ありますか。', qr: 'reizouko ni nani ga arimasu ka?', qv: 'Mẹ hỏi trong tủ lạnh có gì — có trứng, sữa, hoa quả…', a: 5, wrong: [['たまごを ぎゅうにゅうを くだものが あります。', 'tamago o gyuunyuu o kudamono ga arimasu.'], ['たまごや ぎゅうにゅうや くだものが います。', 'tamago ya gyuunyuu ya kudamono ga imasu.']] },
         { sit: 'Bạn mở cửa lớp học, thấy không có ai ở trong. Bạn nói:', a: 8, wrong: [['きょうしつに だれも います。', 'kyoushitsu ni daremo imasu.'], ['きょうしつに なにも いません。', 'kyoushitsu ni nanimo imasen.']] },
         { q: 'ベトナムには どんな たべものが ありますか。', qr: 'betonamu ni wa donna tabemono ga arimasu ka?', qv: 'Bạn người Nhật hỏi Việt Nam có món ăn gì — bạn kể phở, bánh mì và còn nhiều món khác.', a: 9, wrong: [['ベトナムには フォーと バインミーなどが います。', 'betonamu ni wa foo to bainmii nado ga imasu.'], ['ベトナムには フォーを バインミーを あります。', 'betonamu ni wa foo o bainmii o arimasu.']] },
+      ],
+    },
+    g99: {
+      title: 'Ba cái 500 yên, mỗi thứ một cái', jp: '〜で・〜ずつ・〜だけ', icon: 'cart',
+      goal: 'Hiểu và hỏi giá theo cả gói bằng 〜で, mua "mỗi thứ … cái" bằng 〜ずつ và nói "chỉ …" bằng 〜だけ',
+      pattern: { parts: [['Số lượng', 't'], ['で', 'p', 'de'], ['Giá', 'n'], ['です', 'e', 'desu']], mean: '(Gộp) … cái thì hết … yên' },
+      points: [
+        'Số lượng + <b class="jp">で</b> + giá = giá của <b>cả nhóm</b>: <span class="jp">みっつ<b>で</b> ごひゃくえんです</span> = 3 cái (gộp lại) 500 yên. Hỏi: <span class="jp">ふたつ<b>で</b> いくらですか</span> = 2 cái hết bao nhiêu? Chữ で này gom cả nhóm lại, giống <span class="jp">ぜんぶで</span> (tổng cộng) bạn đã học.',
+        'So sánh: <span class="jp">ひとつ ひゃくえん</span> (không có で) = giá <b>mỗi</b> cái; <span class="jp">みっつで さんびゃくえん</span> = giá <b>cả 3</b> cái. Nhớ đọc đúng biến âm: <span class="jp">さんびゃく</span> (300), <span class="jp">ろっぴゃく</span> (600), <span class="jp">はっぴゃく</span> (800).',
+        '<b class="jp">〜ずつ</b> (zutsu) = <b>mỗi</b> … (chia đều), đặt ngay sau số lượng: <span class="jp">ひとつずつ ください</span> = cho tôi mỗi loại một cái; <span class="jp">ひとり ふたつずつ</span> = mỗi người hai cái.',
+        '<b class="jp">〜だけ</b> (dake) = <b>chỉ</b> …: <span class="jp">ひとつだけ かいます</span> = tôi chỉ mua một cái. Khi nhân viên mời mua thêm, nói <b class="jp">これだけで いいです</b> = chỉ cái này thôi là được ạ.',
+      ],
+      tip: 'Ở siêu thị Nhật bạn sẽ hay thấy bảng <b class="jp">よりどり みっつで ごひゃくえん</b> = chọn tuỳ thích, 3 món 500 yên. Còn ở quầy cho nếm thử, nhân viên hay mời <span class="jp">おひとつ どうぞ</span> (mời lấy một cái) — chỉ lấy một cái thôi nhé!',
+      ex: [
+        { j: 'みっつ|で |ごひゃく|えん|です。', r: 'mittsu|de|gohyaku|en|desu', v: '3 cái (gộp lại) 500 yên.', k: '三つで五百円です。' },
+        { j: 'この |みかん|は |やっつ|で |はっぴゃく|えん|です。', r: 'kono|mikan|wa|yattsu|de|happyaku|en|desu', v: 'Quýt này 8 quả 800 yên.', k: 'このみかんは八つで八百円です。' },
+        { j: 'ひとつ|ずつ |ください。', r: 'hitotsu|zutsu|kudasai', v: 'Cho tôi mỗi loại một cái.', k: '一つずつください。' },
+        { j: 'おにぎり|と |サンドイッチ|を |ふたつ|ずつ |ください。', r: 'onigiri|to|sandoicchi|o|futatsu|zutsu|kudasai', v: 'Cho tôi cơm nắm và bánh mì kẹp, mỗi thứ 2 cái.', k: 'おにぎりとサンドイッチを二つずつください。' },
+        { j: 'ひとり |ふたつ|ずつ |どうぞ。', r: 'hitori|futatsu|zutsu|douzo', v: 'Mỗi người hai cái, mời lấy nhé.', k: '一人二つずつどうぞ。' },
+        { j: 'これ|だけ|で |いいです。', r: 'kore|dake|de|ii desu', v: 'Chỉ cái này thôi là được ạ.', k: 'これだけでいいです。' },
+        { j: 'ひとつ|だけ |かいます。', r: 'hitotsu|dake|kaimasu', v: 'Tôi chỉ mua một cái thôi.', k: '一つだけ買います。' },
+        { j: 'ふたつ|で |いくら|ですか。', r: 'futatsu|de|ikura|desu ka', v: 'Hai cái hết bao nhiêu tiền ạ?', k: '二つでいくらですか。' },
+        { j: 'ひとつ |ひゃくにじゅう|えん、|みっつ|で |さんびゃく|えん|です。', r: 'hitotsu|hyakunijuu|en,|mittsu|de|sanbyaku|en|desu', v: 'Một cái 120 yên, ba cái 300 yên.', k: '一つ百二十円、三つで三百円です。' },
+        { j: 'じゃあ、|みっつ |ください。', r: 'jaa,|mittsu|kudasai', v: 'Vậy cho tôi 3 cái.', k: 'じゃあ、三つください。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['に', 'を'], why: 'Gộp số lượng lại để nói giá cả nhóm → <b class="jp">で</b>: <span class="jp">みっつ<b>で</b> ごひゃくえん</span>.' },
+        { ex: 2, tok: 1, wrong: ['だけ', 'など'], why: '<b>Mỗi</b> loại một cái → <b class="jp">ずつ</b>. (<span class="jp">だけ</span> = chỉ)' },
+        { ex: 5, tok: 1, wrong: ['ずつ', 'など'], why: '<b>Chỉ</b> cái này thôi → <b class="jp">だけ</b>. (<span class="jp">ずつ</span> = mỗi)' },
+        { ex: 1, tok: 5, wrong: ['はちひゃく', 'はちびゃく'], why: '800 đọc biến âm thành <b class="jp">はっぴゃく</b>, giống <span class="jp">さんびゃく</span> (300), <span class="jp">ろっぴゃく</span> (600).' },
+        { ex: 7, tok: 2, wrong: ['いくつ', 'なん'], why: 'Hỏi giá tiền → <b class="jp">いくら</b>. (<span class="jp">いくつ</span> = mấy cái)' },
+      ],
+      talk: [
+        { sit: 'Ở tiệm bánh, bạn chỉ vào ba loại bánh trong tủ kính và muốn mua mỗi loại một cái:', a: 2, wrong: [['ひとつだけ ください。', 'hitotsu dake kudasai.'], ['ひとつで ください。', 'hitotsu de kudasai.']] },
+        { sit: 'Ở quầy cơm nắm, bạn muốn hỏi mua hai cái thì hết bao nhiêu tiền:', a: 7, wrong: [['ふたつで いくつですか。', 'futatsu de ikutsu desu ka?'], ['ふたつに いくらですか。', 'futatsu ni ikura desu ka?']] },
+        { q: 'ひとつ ひゃくにじゅうえん、みっつで さんびゃくえんですよ。', qr: 'hitotsu hyakunijuu en, mittsu de sanbyaku en desu yo.', qv: 'Cô bán hàng nói một cái 120 yên, ba cái 300 yên. Mua ba cái rẻ hơn, bạn quyết định lấy ba cái:', a: 9, wrong: [['じゃあ、さんつ ください。', 'jaa, santsu kudasai.'], ['じゃあ、みっつずつ ください。', 'jaa, mittsu zutsu kudasai.']] },
+        { q: 'ほかに なにか いかがですか。', qr: 'hoka ni nanika ikaga desu ka?', qv: 'Nhân viên mời bạn mua thêm món khác, nhưng bạn chỉ cần món này thôi:', a: 5, wrong: [['これだけを いいです。', 'kore dake o ii desu.'], ['これずつで いいです。', 'kore zutsu de ii desu.']] },
+        { q: 'おにぎりと サンドイッチ、いくつですか。', qr: 'onigiri to sandoicchi, ikutsu desu ka?', qv: 'Bạn đi mua đồ ăn cho cả nhóm. Nhân viên hỏi lấy mấy cái — bạn cần mỗi thứ hai cái:', a: 3, wrong: [['おにぎりと サンドイッチを ふたつだけ ください。', 'onigiri to sandoicchi o futatsu dake kudasai.'], ['おにぎりと サンドイッチを ふたりずつ ください。', 'onigiri to sandoicchi o futari zutsu kudasai.']] },
       ],
     },
   });
