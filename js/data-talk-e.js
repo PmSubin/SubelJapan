@@ -41,6 +41,7 @@
  *  - g88: Trông có vẻ… 〜そうです (chặng 9 · Miêu tả)
  *  - g89: Thử làm xem… 〜て みます (chặng 8 · Đã làm gì & rủ nhau)
  *  - g90: Rồi… rồi… 〜て、〜て、〜ます (chặng 7 · Một ngày của tôi)
+ *  - g97: Trước hạn… 〜までに (khác まで) (chặng 6 · Thời gian)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1587,6 +1588,43 @@ window.SJ = window.SJ || {};
         { q: 'きのう なにを しましたか。', qr: 'kinou nani o shimashita ka?', qv: 'Hôm qua bạn đã làm gì? — Bạn đi trung tâm thương mại rồi mua giày.', a: 4, wrong: [['きのう デパートへ いきて、くつを かいました。', 'kinou depaato e ikite, kutsu o kaimashita.'], ['きのう デパートへ いって、くつを かいます。', 'kinou depaato e itte, kutsu o kaimasu.']] },
         { sit: 'Kể về ngày chủ nhật của bạn: giặt đồ, dọn nhà rồi nghỉ ngơi. Bạn nói:', a: 9, wrong: [['にちようびは せんたくを します、そうじを します、やすみます。', 'nichiyoubi wa sentaku o shimasu, souji o shimasu, yasumimasu.'], ['にちようびは せんたくを して、そうじを して、やすんで。', 'nichiyoubi wa sentaku o shite, souji o shite, yasunde.']] },
         { sit: 'Bạn chỉ đường đến nhà mình cho bạn mới quen: xuống tàu ở nhà ga rồi đi xe buýt. Bạn nói:', a: 7, wrong: [['えきで でんしゃを おります、バスに のって。', 'eki de densha o orimasu, basu ni notte.'], ['えきで でんしゃを おりたい、バスに のります。', 'eki de densha o oritai, basu ni norimasu.']] },
+      ],
+    },
+    g97: {
+      title: 'Trước hạn…', jp: '〜までに', icon: 'alarm',
+      goal: 'Nói hạn chót bằng 〜までに (trước…) và phân biệt với 〜まで (cho đến…)',
+      pattern: { parts: [['Giờ / ngày', 't'], ['までに', 'p', 'made ni'], ['Việc làm xong một lần', 'v'], ['ます', 'e', 'masu']], mean: 'Làm … trước (hạn) …' },
+      points: [
+        '<b class="jp">までに</b> (made ni) = <b>trước</b> một mốc giờ / ngày, tức là hạn chót. Việc đó làm lúc nào cũng được, miễn là xong trước mốc: <span class="jp">じゅうじ<b>までに</b> かえります</span> = mình sẽ về nhà trước 10 giờ.',
+        '<b class="jp">まで</b> (made) = <b>cho đến</b> mốc đó, việc kéo dài <b>liên tục</b> tới lúc ấy: <span class="jp">じゅうじ<b>まで</b> べんきょうします</span> = mình học (suốt) đến 10 giờ.',
+        'Mẹo chọn: việc <b>kéo dài</b> (<span class="jp">まちます</span> đợi, <span class="jp">べんきょうします</span> học, <span class="jp">ねます</span> ngủ, <span class="jp">はたらきます</span> làm việc) → <b class="jp">まで</b>. Việc <b>làm một lần là xong</b> (<span class="jp">かえります</span> về, <span class="jp">だします</span> nộp, <span class="jp">きます</span> đến, <span class="jp">かえします</span> trả lại) → <b class="jp">までに</b>.',
+        'Hỏi hạn chót: <b class="jp">いつまでに</b> 〜ますか (trước ngày nào?), <b class="jp">なんじまでに</b> 〜ますか (trước mấy giờ?).',
+      ],
+      tip: 'Người Nhật rất coi trọng việc <b>đúng hạn</b>. Hạn chót gọi là <b class="jp">しめきり</b>, trên giấy tờ hay ghi kiểu <span class="jp">しめきり：12がつ20にち</span>. Nếu sợ không kịp, hãy báo trước thật lễ phép: <span class="jp">すみません、あしたまでに だします</span> (xin lỗi, em sẽ nộp trước ngày mai ạ).',
+      ex: [
+        { j: 'じゅうじ|までに |かえります。', r: 'juuji|made ni|kaerimasu', v: 'Mình sẽ về nhà trước 10 giờ.', k: '10時までに帰ります。' },
+        { j: 'じゅうじ|まで |べんきょうします。', r: 'juuji|made|benkyou shimasu', v: 'Mình học (suốt) đến 10 giờ.', k: '10時まで勉強します。' },
+        { j: 'きんようび|までに |しゅくだいを |だして |ください。', r: "kin'youbi|made ni|shukudai o|dashite|kudasai", v: 'Các em hãy nộp bài tập trước thứ Sáu nhé.', k: '金曜日までに宿題を出してください。' },
+        { j: 'しごとは |ろくじ|までに |おわります。', r: 'shigoto wa|rokuji|made ni|owarimasu', v: 'Công việc sẽ xong trước 6 giờ.', k: '仕事は6時までに終わります。' },
+        { j: 'この |ほんは |いつ|までに |かえしますか。', r: 'kono|hon wa|itsu|made ni|kaeshimasu ka', v: 'Cuốn sách này trả lại trước ngày nào ạ?', k: 'この本はいつまでに返しますか。' },
+        { j: 'らいしゅうの |げつようび|までに |レポートを |かきます。', r: 'raishuu no|getsuyoubi|made ni|repooto o|kakimasu', v: 'Mình sẽ viết xong báo cáo trước thứ Hai tuần sau.', k: '来週の月曜日までにレポートを書きます。' },
+        { j: 'えきで |ごじ|まで |まちます。', r: 'eki de|goji|made|machimasu', v: 'Mình đợi ở nhà ga đến 5 giờ.', k: '駅で5時まで待ちます。' },
+        { j: 'しちじ|までに |えきへ |きて |ください。', r: 'shichiji|made ni|eki e|kite|kudasai', v: 'Bạn hãy đến nhà ga trước 7 giờ nhé.', k: '7時までに駅へ来てください。' },
+        { j: 'まいばん |じゅうにじ|までに |ねます。', r: 'maiban|juuniji|made ni|nemasu', v: 'Tối nào mình cũng đi ngủ trước 12 giờ.', k: '毎晩12時までに寝ます。' },
+        { j: 'きのうは |ひる|まで |ねました。', r: 'kinou wa|hiru|made|nemashita', v: 'Hôm qua mình ngủ (một mạch) đến trưa.', k: '昨日は昼まで寝ました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['まで', 'から'], why: 'Về nhà là việc <b>làm một lần</b>, chỉ cần xong trước 10 giờ → <b class="jp">までに</b>.' },
+        { ex: 1, tok: 1, wrong: ['までに', 'に'], why: 'Học <b>liên tục</b> cho đến 10 giờ → <b class="jp">まで</b>.' },
+        { ex: 6, tok: 2, wrong: ['までに', 'に'], why: 'Đợi là việc <b>kéo dài</b> tới 5 giờ → <b class="jp">まで</b>.' },
+        { ex: 7, tok: 1, wrong: ['まで', 'から'], why: 'Đến ga là việc làm một lần, hạn chót là 7 giờ → <b class="jp">までに</b>.' },
+        { ex: 4, tok: 2, wrong: ['なに', 'どこ'], why: 'Hỏi hạn chót là ngày nào → <b class="jp">いつまでに</b> (trước khi nào?).' },
+      ],
+      talk: [
+        { sit: 'Bạn là thầy giáo, dặn cả lớp nộp bài tập trước thứ Sáu. Bạn nói:', a: 2, wrong: [['きんようびまで しゅくだいを だして ください。', "kin'youbi made shukudai o dashite kudasai."], ['きんようびから しゅくだいを だして ください。', "kin'youbi kara shukudai o dashite kudasai."]] },
+        { q: 'きょうは なんじまでに かえりますか。', qr: 'kyou wa nanji made ni kaerimasu ka?', qv: 'Cô chủ nhà hỏi hôm nay mấy giờ bạn về — bạn sẽ về trước 10 giờ.', a: 0, wrong: [['じゅうじまで かえります。', 'juuji made kaerimasu.'], ['じゅうじから かえります。', 'juuji kara kaerimasu.']] },
+        { sit: 'Bạn mượn sách ở thư viện, muốn hỏi phải trả lại trước ngày nào:', a: 4, wrong: [['この ほんは いつまで かえしますか。', 'kono hon wa itsu made kaeshimasu ka?'], ['この ほんは どこまでに かえしますか。', 'kono hon wa doko made ni kaeshimasu ka?']] },
+        { sit: 'Bạn nói với bạn bè là mình sẽ đứng đợi ở nhà ga đến 5 giờ:', a: 6, wrong: [['えきで ごじまでに まちます。', 'eki de goji made ni machimasu.'], ['えきに ごじまで まちます。', 'eki ni goji made machimasu.']] },
       ],
     },
   });
