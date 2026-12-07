@@ -42,6 +42,7 @@
  *  - g89: Thử làm xem… 〜て みます (chặng 8 · Đã làm gì & rủ nhau)
  *  - g90: Rồi… rồi… 〜て、〜て、〜ます (chặng 7 · Một ngày của tôi)
  *  - g97: Trước hạn… 〜までに (khác まで) (chặng 6 · Thời gian)
+ *  - g98: Có…, có… 〜や 〜など・なにも・だれも (chặng 5 · Nơi chốn)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1625,6 +1626,44 @@ window.SJ = window.SJ || {};
         { q: 'きょうは なんじまでに かえりますか。', qr: 'kyou wa nanji made ni kaerimasu ka?', qv: 'Cô chủ nhà hỏi hôm nay mấy giờ bạn về — bạn sẽ về trước 10 giờ.', a: 0, wrong: [['じゅうじまで かえります。', 'juuji made kaerimasu.'], ['じゅうじから かえります。', 'juuji kara kaerimasu.']] },
         { sit: 'Bạn mượn sách ở thư viện, muốn hỏi phải trả lại trước ngày nào:', a: 4, wrong: [['この ほんは いつまで かえしますか。', 'kono hon wa itsu made kaeshimasu ka?'], ['この ほんは どこまでに かえしますか。', 'kono hon wa doko made ni kaeshimasu ka?']] },
         { sit: 'Bạn nói với bạn bè là mình sẽ đứng đợi ở nhà ga đến 5 giờ:', a: 6, wrong: [['えきで ごじまでに まちます。', 'eki de goji made ni machimasu.'], ['えきに ごじまで まちます。', 'eki ni goji made machimasu.']] },
+      ],
+    },
+    g98: {
+      title: 'Có…, có… (và nhiều thứ nữa)', jp: '〜や 〜など', icon: 'fridge',
+      goal: 'Kể vài thứ có ở một nơi bằng 〜や 〜(など), phân biệt với 〜と, và nói "không có gì / không có ai" bằng なにも・だれも',
+      pattern: { parts: [['Nơi chốn', 'n'], ['に', 'p', 'ni'], ['A', 'n'], ['や', 'p', 'ya'], ['B (など)', 'n'], ['が', 'p', 'ga'], ['あります / います', 'e', 'arimasu / imasu']], mean: 'Ở … có A, B (và vài thứ khác nữa)' },
+      points: [
+        '<b class="jp">A と B</b> = A và B, kể <b>đủ hết</b>, không còn gì khác: <span class="jp">かばんに ほん<b>と</b> ノートが あります</span> = trong cặp có (đúng) sách và vở.',
+        '<b class="jp">A や B</b> = A, B…, chỉ kể <b>vài thứ tiêu biểu</b>, ngoài ra còn thứ khác nữa: <span class="jp">へやに ベッド<b>や</b> つくえが あります</span> = trong phòng có giường, bàn (và vài thứ khác).',
+        'Thêm <b class="jp">など</b> (nado) sau món cuối để nói rõ "vân vân": <span class="jp">スーパー<b>や</b> ぎんこう<b>など</b>が あります</span> = có siêu thị, ngân hàng, v.v. Kể được nhiều món: <span class="jp">A や B や C</span>.',
+        '<b class="jp">なにも</b> + <b class="jp">ありません</b> = không có <b>gì</b> cả; <b class="jp">だれも</b> + <b class="jp">いません</b> = không có <b>ai</b> cả. Hai chữ này luôn đi với câu phủ định. Đồ vật vẫn dùng <span class="jp">あります</span>, người và con vật dùng <span class="jp">います</span>.',
+      ],
+      tip: 'Khi kể về quê mình cho người Nhật, dùng <b class="jp">や</b> sẽ nghe tự nhiên hơn <span class="jp">と</span>, vì mình đâu có kể hết được! Ví dụ: <span class="jp">ベトナムには フォーや バインミーなどが あります</span> (Việt Nam có phở, bánh mì…). Người nghe sẽ hiểu là còn nhiều món ngon khác nữa.',
+      ex: [
+        { j: 'へや|に |ベッド|や |つくえ|が |あります。', r: 'heya|ni|beddo|ya|tsukue|ga|arimasu', v: 'Trong phòng có giường, bàn (và vài thứ khác).', k: '部屋にベッドや机があります。' },
+        { j: 'かばん|の |なか|に |ほん|と |ノート|が |あります。', r: 'kaban|no|naka|ni|hon|to|nooto|ga|arimasu', v: 'Trong cặp có (đúng) sách và vở.', k: 'かばんの中に本とノートがあります。' },
+        { j: 'えき|の |ちかく|に |スーパー|や |ぎんこう|など|が |あります。', r: 'eki|no|chikaku|ni|suupaa|ya|ginkou|nado|ga|arimasu', v: 'Gần nhà ga có siêu thị, ngân hàng, v.v.', k: '駅の近くにスーパーや銀行などがあります。' },
+        { j: 'こうえん|に |こども|や |いぬ|が |います。', r: 'kouen|ni|kodomo|ya|inu|ga|imasu', v: 'Ở công viên có trẻ con, có chó (và nhiều thứ khác).', k: '公園に子供や犬がいます。' },
+        { j: 'れいぞうこ|に |なに|が |ありますか。', r: 'reizouko|ni|nani|ga|arimasu ka', v: 'Trong tủ lạnh có gì vậy?', k: '冷蔵庫に何がありますか。' },
+        { j: 'たまご|や |ぎゅうにゅう|や |くだもの|が |あります。', r: 'tamago|ya|gyuunyuu|ya|kudamono|ga|arimasu', v: 'Có trứng, sữa, hoa quả…', k: '卵や牛乳や果物があります。' },
+        { j: 'きょうと|に |は |おてら|や |じんじゃ|が |たくさん |あります。', r: 'kyouto|ni|wa|otera|ya|jinja|ga|takusan|arimasu', v: 'Ở Kyoto có rất nhiều chùa, đền…', k: '京都にはお寺や神社がたくさんあります。' },
+        { j: 'つくえ|の |うえ|に |なにも |ありません。', r: 'tsukue|no|ue|ni|nanimo|arimasen', v: 'Trên bàn không có gì cả.', k: '机の上に何もありません。' },
+        { j: 'きょうしつ|に |だれも |いません。', r: 'kyoushitsu|ni|daremo|imasen', v: 'Trong lớp học không có ai cả.', k: '教室に誰もいません。' },
+        { j: 'ベトナム|に |は |フォー|や |バインミー|など|が |あります。', r: 'betonamu|ni|wa|foo|ya|bainmii|nado|ga|arimasu', v: 'Ở Việt Nam có phở, bánh mì, v.v.', k: 'ベトナムにはフォーやバインミーなどがあります。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['の', 'を'], why: 'Kể vài thứ tiêu biểu (còn thứ khác nữa) → nối bằng <b class="jp">や</b>.' },
+        { ex: 1, tok: 5, wrong: ['や', 'の'], why: 'Trong cặp chỉ có <b>đúng</b> sách và vở, kể đủ hết → <b class="jp">と</b>.' },
+        { ex: 2, tok: 7, wrong: ['から', 'まで'], why: '<b class="jp">など</b> đặt sau món cuối = "vân vân", còn nhiều nơi khác nữa.' },
+        { ex: 7, tok: 4, wrong: ['なにか', 'だれも'], why: 'Không có <b>gì</b> cả = <b class="jp">なにも</b> + <span class="jp">ありません</span>. (<span class="jp">だれも</span> dùng cho người)' },
+        { ex: 8, tok: 2, wrong: ['なにも', 'だれか'], why: 'Không có <b>ai</b> cả = <b class="jp">だれも</b> + <span class="jp">いません</span>.' },
+      ],
+      talk: [
+        { q: 'へやに なにが ありますか。', qr: 'heya ni nani ga arimasu ka?', qv: 'Bạn mới hỏi trong phòng bạn có gì — có giường, bàn và vài thứ khác.', a: 0, wrong: [['へやに ベッドを つくえが あります。', 'heya ni beddo o tsukue ga arimasu.'], ['へやに ベッドや つくえが います。', 'heya ni beddo ya tsukue ga imasu.']] },
+        { q: 'えきの ちかくに なにが ありますか。', qr: 'eki no chikaku ni nani ga arimasu ka?', qv: 'Người bạn sắp chuyển đến hỏi gần ga có gì — có siêu thị, ngân hàng, v.v.', a: 2, wrong: [['えきの ちかくに スーパーや ぎんこうなどが います。', 'eki no chikaku ni suupaa ya ginkou nado ga imasu.'], ['えきの ちかくに スーパーの ぎんこうなどが あります。', 'eki no chikaku ni suupaa no ginkou nado ga arimasu.']] },
+        { q: 'れいぞうこに なにが ありますか。', qr: 'reizouko ni nani ga arimasu ka?', qv: 'Mẹ hỏi trong tủ lạnh có gì — có trứng, sữa, hoa quả…', a: 5, wrong: [['たまごを ぎゅうにゅうを くだものが あります。', 'tamago o gyuunyuu o kudamono ga arimasu.'], ['たまごや ぎゅうにゅうや くだものが います。', 'tamago ya gyuunyuu ya kudamono ga imasu.']] },
+        { sit: 'Bạn mở cửa lớp học, thấy không có ai ở trong. Bạn nói:', a: 8, wrong: [['きょうしつに だれも います。', 'kyoushitsu ni daremo imasu.'], ['きょうしつに なにも いません。', 'kyoushitsu ni nanimo imasen.']] },
+        { q: 'ベトナムには どんな たべものが ありますか。', qr: 'betonamu ni wa donna tabemono ga arimasu ka?', qv: 'Bạn người Nhật hỏi Việt Nam có món ăn gì — bạn kể phở, bánh mì và còn nhiều món khác.', a: 9, wrong: [['ベトナムには フォーと バインミーなどが います。', 'betonamu ni wa foo to bainmii nado ga imasu.'], ['ベトナムには フォーを バインミーを あります。', 'betonamu ni wa foo o bainmii o arimasu.']] },
       ],
     },
   });
