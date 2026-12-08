@@ -44,6 +44,7 @@
  *  - g97: Trước hạn… 〜までに (khác まで) (chặng 6 · Thời gian)
  *  - g98: Có…, có… 〜や 〜など・なにも・だれも (chặng 5 · Nơi chốn)
  *  - g99: Ba cái 500 yên, mỗi thứ một cái 〜で・〜ずつ・〜だけ (chặng 4 · Số & mua sắm)
+ *  - g100: Nói lại giúp tôi もう いちど・ゆっくり おねがいします (chặng 1 · Chào hỏi)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1703,6 +1704,45 @@ window.SJ = window.SJ || {};
         { q: 'ひとつ ひゃくにじゅうえん、みっつで さんびゃくえんですよ。', qr: 'hitotsu hyakunijuu en, mittsu de sanbyaku en desu yo.', qv: 'Cô bán hàng nói một cái 120 yên, ba cái 300 yên. Mua ba cái rẻ hơn, bạn quyết định lấy ba cái:', a: 9, wrong: [['じゃあ、さんつ ください。', 'jaa, santsu kudasai.'], ['じゃあ、みっつずつ ください。', 'jaa, mittsu zutsu kudasai.']] },
         { q: 'ほかに なにか いかがですか。', qr: 'hoka ni nanika ikaga desu ka?', qv: 'Nhân viên mời bạn mua thêm món khác, nhưng bạn chỉ cần món này thôi:', a: 5, wrong: [['これだけを いいです。', 'kore dake o ii desu.'], ['これずつで いいです。', 'kore zutsu de ii desu.']] },
         { q: 'おにぎりと サンドイッチ、いくつですか。', qr: 'onigiri to sandoicchi, ikutsu desu ka?', qv: 'Bạn đi mua đồ ăn cho cả nhóm. Nhân viên hỏi lấy mấy cái — bạn cần mỗi thứ hai cái:', a: 3, wrong: [['おにぎりと サンドイッチを ふたつだけ ください。', 'onigiri to sandoicchi o futatsu dake kudasai.'], ['おにぎりと サンドイッチを ふたりずつ ください。', 'onigiri to sandoicchi o futari zutsu kudasai.']] },
+      ],
+    },
+    g100: {
+      title: 'Nói lại giúp tôi', jp: 'もう いちど おねがいします', icon: 'ear',
+      goal: 'Nhờ người Nhật nói lại, nói chậm, viết ra giúp; mở lời lịch sự bằng ちょっと いいですか và hỏi nghĩa của từ lạ',
+      pattern: { parts: [['もう いちど / ゆっくり', 'n'], ['おねがいします', 'e', 'onegai shimasu']], mean: 'Xin nói lại / nói chậm giúp tôi' },
+      points: [
+        'Nghe không kịp là chuyện rất bình thường, đừng im lặng nhé! Nói <b class="jp">もう いちど おねがいします</b> = xin nói lại một lần nữa ạ. Thêm <span class="jp">すみません、</span> ở đầu cho lịch sự.',
+        '<b class="jp">ゆっくり</b> (yukkuri) = chậm rãi: <span class="jp">ゆっくり おねがいします</span> = xin nói chậm giúp tôi. Thêm <b class="jp">もう すこし</b> (thêm chút nữa): <span class="jp">もう すこし ゆっくり</span> = chậm hơn chút nữa. Ồn quá, nghe không rõ: <b class="jp">よく きこえません</b>.',
+        'Muốn bắt chuyện với người đang bận: <b class="jp">あのう、ちょっと いいですか</b> = ừm, cho tôi hỏi chút được không ạ? Người kia đồng ý sẽ nói <span class="jp">はい、どうぞ</span>. Cần nghĩ thêm: <b class="jp">ちょっと まって ください</b> (xin chờ chút).',
+        'Gặp từ lạ: <b class="jp">〜は どういう いみですか</b> = … nghĩa là gì ạ? Nhờ viết ra: <span class="jp">ここに かいて ください</span>; nhờ dùng chữ dễ đọc: <b class="jp">ひらがなで おねがいします</b> (<span class="jp">で</span> = bằng).',
+      ],
+      tip: 'Người Nhật thường rất sẵn lòng nói lại, nên đừng ngại! Hãy thuộc lòng câu "thần chú" của người mới học: <b class="jp">すみません、もう いちど ゆっくり おねがいします</b>. Vừa nói vừa cúi đầu nhẹ thì càng lịch sự, dễ thương.',
+      ex: [
+        { j: 'すみません、|もう |いちど |おねがい|します。', r: 'sumimasen,|mou|ichido|onegai|shimasu', v: 'Xin lỗi, xin nói lại một lần nữa ạ.', k: 'すみません、もう一度お願いします。' },
+        { j: 'ゆっくり |おねがい|します。', r: 'yukkuri|onegai|shimasu', v: 'Xin nói chậm giúp tôi ạ.', k: 'ゆっくりお願いします。' },
+        { j: 'もう |すこし |ゆっくり |おねがい|します。', r: 'mou|sukoshi|yukkuri|onegai|shimasu', v: 'Xin nói chậm hơn một chút ạ.', k: 'もう少しゆっくりお願いします。' },
+        { j: 'あのう、|ちょっと |いいですか。', r: 'anou,|chotto|ii desu ka', v: 'Ừm… cho tôi hỏi một chút được không ạ?', k: 'あのう、ちょっといいですか。' },
+        { j: 'はい、|どうぞ。', r: 'hai,|douzo', v: 'Vâng, bạn cứ nói.', k: 'はい、どうぞ。' },
+        { j: 'かんたん|は |どういう |いみ|ですか。', r: 'kantan|wa|dou iu|imi|desu ka', v: '"かんたん" nghĩa là gì ạ?', k: '簡単はどういう意味ですか。' },
+        { j: 'すみません、|よく |きこえません。', r: 'sumimasen,|yoku|kikoemasen', v: 'Xin lỗi, tôi nghe không rõ.', k: 'すみません、よく聞こえません。' },
+        { j: 'ちょっと |まって |ください。', r: 'chotto|matte|kudasai', v: 'Xin chờ một chút ạ.', k: 'ちょっと待ってください。' },
+        { j: 'ここ|に |かいて |ください。', r: 'koko|ni|kaite|kudasai', v: 'Xin viết vào đây giúp tôi.', k: 'ここに書いてください。' },
+        { j: 'ひらがな|で |おねがい|します。', r: 'hiragana|de|onegai|shimasu', v: 'Viết bằng hiragana giúp tôi với ạ.', k: 'ひらがなでお願いします。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['まだ', 'すぐ'], why: 'Một lần nữa = <b class="jp">もう いちど</b>. (<span class="jp">まだ</span> = vẫn / chưa, <span class="jp">すぐ</span> = ngay)' },
+        { ex: 1, tok: 0, wrong: ['はやく', 'たくさん'], why: 'Nói chậm = <b class="jp">ゆっくり</b>. (<span class="jp">はやく</span> = nhanh lên)' },
+        { ex: 6, tok: 2, wrong: ['みえません。', 'わかります。'], why: 'Nghe không rõ = <b class="jp">きこえません</b>. (<span class="jp">みえません</span> = không nhìn thấy)' },
+        { ex: 5, tok: 3, wrong: ['なまえ', 'いろ'], why: 'Hỏi nghĩa của từ → <b class="jp">いみ</b> (nghĩa). <span class="jp">どういう いみですか</span> = nghĩa là gì?' },
+        { ex: 9, tok: 1, wrong: ['を', 'に'], why: 'Viết <b>bằng</b> chữ hiragana → <b class="jp">で</b> (bằng, dùng cái gì).' },
+      ],
+      talk: [
+        { sit: 'Trong lớp ồn quá, thầy giáo vừa nói gì đó mà bạn không nghe rõ. Bạn muốn thầy nói lại:', a: 0, wrong: [['すみません、もう いちど ください。', 'sumimasen, mou ichido kudasai.'], ['すみません、まだ いちど おねがいします。', 'sumimasen, mada ichido onegai shimasu.']] },
+        { q: 'あしたの しゅうごうは はちじはんに えきの きたぐちです。', qr: 'ashita no shuugou wa hachiji han ni eki no kitaguchi desu.', qv: 'Trưởng nhóm nói rất nhanh giờ và chỗ tập trung ngày mai ("8 rưỡi ở cửa Bắc nhà ga") — bạn nghe không kịp.', a: 2, wrong: [['もう すこし はやく おねがいします。', 'mou sukoshi hayaku onegai shimasu.'], ['もう すこし ゆっくり ください。', 'mou sukoshi yukkuri kudasai.']] },
+        { sit: 'Bạn muốn hỏi cô giáo một câu, nhưng cô đang bận xếp sách. Bạn mở lời lịch sự:', a: 3, wrong: [['あのう、ちょっと いいです。', 'anou, chotto ii desu.'], ['あのう、ちょっと いかがですか。', 'anou, chotto ikaga desu ka?']] },
+        { q: 'ちょっと いいですか。', qr: 'chotto ii desu ka?', qv: 'Bạn cùng lớp hỏi: "Cho mình hỏi chút được không?" — bạn vui vẻ đồng ý.', a: 4, wrong: [['はい、ちょっとです。', 'hai, chotto desu.'], ['いいえ、どうぞ。', 'iie, douzo.']] },
+        { sit: 'Bạn nghe người Nhật nói từ かんたん mà không biết nghĩa. Bạn hỏi:', a: 5, wrong: [['かんたんは どういう なまえですか。', 'kantan wa dou iu namae desu ka?'], ['かんたんを どういう いみですか。', 'kantan o dou iu imi desu ka?']] },
+        { sit: 'Nhân viên nhà ga viết tên ga bằng Kanji khó quá, bạn nhờ họ viết bằng hiragana:', a: 9, wrong: [['ひらがなに おねがいします。', 'hiragana ni onegai shimasu.'], ['ひらがなが おねがいします。', 'hiragana ga onegai shimasu.']] },
       ],
     },
   });
