@@ -45,6 +45,7 @@
  *  - g98: Có…, có… 〜や 〜など・なにも・だれも (chặng 5 · Nơi chốn)
  *  - g99: Ba cái 500 yên, mỗi thứ một cái 〜で・〜ずつ・〜だけ (chặng 4 · Số & mua sắm)
  *  - g100: Nói lại giúp tôi もう いちど・ゆっくり おねがいします (chặng 1 · Chào hỏi)
+ *  - g101: Hãy gọi tôi là… 〜と いいます・〜と よんで ください (chặng 2 · Giới thiệu bản thân)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1743,6 +1744,46 @@ window.SJ = window.SJ || {};
         { q: 'ちょっと いいですか。', qr: 'chotto ii desu ka?', qv: 'Bạn cùng lớp hỏi: "Cho mình hỏi chút được không?" — bạn vui vẻ đồng ý.', a: 4, wrong: [['はい、ちょっとです。', 'hai, chotto desu.'], ['いいえ、どうぞ。', 'iie, douzo.']] },
         { sit: 'Bạn nghe người Nhật nói từ かんたん mà không biết nghĩa. Bạn hỏi:', a: 5, wrong: [['かんたんは どういう なまえですか。', 'kantan wa dou iu namae desu ka?'], ['かんたんを どういう いみですか。', 'kantan o dou iu imi desu ka?']] },
         { sit: 'Nhân viên nhà ga viết tên ga bằng Kanji khó quá, bạn nhờ họ viết bằng hiragana:', a: 9, wrong: [['ひらがなに おねがいします。', 'hiragana ni onegai shimasu.'], ['ひらがなが おねがいします。', 'hiragana ga onegai shimasu.']] },
+      ],
+    },
+    g101: {
+      title: 'Hãy gọi tôi là…', jp: '〜と いいます・〜と よんで ください', icon: 'nametag',
+      goal: 'Nói tên đầy đủ lịch sự bằng 〜と いいます, hỏi tên người khác, nhờ người ta gọi mình bằng tên ngắn 〜と よんで ください và hỏi cách đọc chữ khó',
+      pattern: { parts: [['Tên', 'n'], ['と', 'p', 'to'], ['いいます / よんで ください', 'e', 'iimasu / yonde kudasai']], mean: 'Tôi tên là… / Hãy gọi tôi là…' },
+      points: [
+        '<b class="jp">〜と いいます</b> = (tôi) tên là… Nghe trang trọng hơn <span class="jp">〜です</span> một chút, rất hợp khi tự giới thiệu ở lớp học, buổi phỏng vấn: <span class="jp">わたしは グエン・ランと いいます</span>. Chữ <b class="jp">と</b> đứng sau cái tên, giống dấu ngoặc kép "…".',
+        'Hỏi tên người khác lịch sự: <b class="jp">おなまえは なんですか</b>, nói gọn hơn: <span class="jp">おなまえは？</span> (<span class="jp">お</span> thêm vào cho lịch sự). Nhớ dùng <span class="jp">なん</span>, không dùng <span class="jp">だれ</span> (ai) nhé.',
+        'Tên tiếng Việt viết bằng Katakana thường dài, người Nhật khó nhớ. Bạn chọn một tên ngắn và nói <b class="jp">〜と よんで ください</b> = hãy gọi tôi là…: <span class="jp">ランと よんで ください</span>. (<span class="jp">よびます</span> = gọi → thể て <span class="jp">よんで</span>.)',
+        'Muốn gọi người khác bằng tên riêng, hỏi xin phép trước: <b class="jp">〜と よんでも いいですか</b>. Người ta đồng ý có thể nói <span class="jp">はい、〜で いいですよ</span> (cứ gọi … là được). Họ = <b class="jp">みょうじ</b>, tên = <b class="jp">なまえ</b>.',
+        'Gặp chữ Kanji không biết đọc, chỉ vào và hỏi: <b class="jp">これは なんと よみますか</b> = cái này đọc là gì? (<span class="jp">よみます</span> = đọc).',
+      ],
+      tip: 'Ở Nhật, người ta thường gọi nhau bằng <b>họ</b> + さん (<span class="jp">たなかさん</span>), còn người Việt hay gọi bằng tên riêng. Vì vậy khi tự giới thiệu, hãy nói rõ <span class="jp">みょうじは グエンです</span> rồi thêm <b class="jp">ランと よんで ください</b> để mọi người biết gọi bạn thế nào cho đúng!',
+      ex: [
+        { j: 'わたし|は |グエン・ラン|と |いいます。', r: 'watashi|wa|Guen Ran|to|iimasu', v: 'Tôi tên là Nguyễn Lan.', k: '私はグエン・ランと言います。' },
+        { j: 'ラン|と |よんで |ください。', r: 'Ran|to|yonde|kudasai', v: 'Hãy gọi tôi là Lan nhé.', k: 'ランと呼んでください。' },
+        { j: 'おなまえ|は？', r: 'onamae|wa', v: 'Tên bạn là gì ạ?', k: 'お名前は？' },
+        { j: 'おなまえ|は |なん|ですか。', r: 'onamae|wa|nan|desu ka', v: 'Tên của bạn là gì ạ?', k: 'お名前は何ですか。' },
+        { j: 'たなか |ゆうき|と |いいます。', r: 'Tanaka|Yuuki|to|iimasu', v: 'Tôi tên là Tanaka Yuuki.', k: '田中ゆうきと言います。' },
+        { j: 'みょうじ|は |グエン|です。', r: 'myouji|wa|Guen|desu', v: 'Họ của tôi là Nguyễn.', k: '名字はグエンです。' },
+        { j: 'すてきな |なまえ|ですね。', r: 'sutekina|namae|desu ne', v: 'Tên đẹp quá nhỉ!', k: '素敵な名前ですね。' },
+        { j: 'これ|は |なん|と |よみますか。', r: 'kore|wa|nan|to|yomimasu ka', v: 'Cái này đọc là gì ạ?', k: 'これは何と読みますか。' },
+        { j: 'ゆうき|さん|と |よんでも |いいですか。', r: 'Yuuki|-san|to|yonde mo|ii desu ka', v: 'Mình gọi bạn là Yuuki được không?', k: 'ゆうきさんと呼んでもいいですか。' },
+        { j: 'はい、|ゆうき|で |いいですよ。', r: 'hai,|Yuuki|de|ii desu yo', v: 'Ừ, cứ gọi là Yuuki được rồi.', k: 'はい、ゆうきでいいですよ。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['を', 'が'], why: 'Tên + <b class="jp">と</b> + いいます. <span class="jp">と</span> đánh dấu cái tên, giống dấu ngoặc kép "…".' },
+        { ex: 1, tok: 2, wrong: ['いって', 'みて'], why: 'Gọi (tên) = <b class="jp">よびます</b> → <b class="jp">よんで</b> ください = hãy gọi. (<span class="jp">いって</span> = nói / đi, <span class="jp">みて</span> = nhìn)' },
+        { ex: 3, tok: 2, wrong: ['だれ', 'どこ'], why: 'Hỏi tên → <b class="jp">なん</b>ですか (là gì). <span class="jp">だれ</span> = ai, <span class="jp">どこ</span> = ở đâu.' },
+        { ex: 7, tok: 4, wrong: ['かきますか。', 'ききますか。'], why: 'Đọc = <b class="jp">よみます</b>: なんと よみますか = đọc là gì? (<span class="jp">かきます</span> = viết, <span class="jp">ききます</span> = nghe)' },
+        { ex: 5, tok: 0, wrong: ['くに', 'しごと'], why: 'Họ = <b class="jp">みょうじ</b>, tên riêng = なまえ. (<span class="jp">くに</span> = đất nước, <span class="jp">しごと</span> = công việc)' },
+      ],
+      talk: [
+        { sit: 'Buổi học đầu tiên ở lớp tiếng Nhật, bạn đứng lên tự giới thiệu tên đầy đủ thật lịch sự:', a: 0, wrong: [['わたしは グエン・ランを いいます。', 'watashi wa Guen Ran o iimasu.'], ['わたしは グエン・ランと よみます。', 'watashi wa Guen Ran to yomimasu.']] },
+        { q: 'えっと、なんと よびましょうか。', qr: 'etto, nan to yobimashou ka?', qv: 'Cô giáo hỏi: "Ừm, cô gọi em là gì nhé?" — bạn muốn được gọi là Lan:', a: 1, wrong: [['ランと よびます。', 'Ran to yobimasu.'], ['ランを よんで ください。', 'Ran o yonde kudasai.']] },
+        { sit: 'Ở câu lạc bộ, bạn gặp một bạn Nhật mới và muốn hỏi tên bạn ấy:', a: 3, wrong: [['おなまえは だれですか。', 'onamae wa dare desu ka?'], ['おなまえを なんですか。', 'onamae o nan desu ka?']] },
+        { q: 'たなか ゆうきと いいます。', qr: 'Tanaka Yuuki to iimasu.', qv: 'Bạn mới quen nói: "Mình tên là Tanaka Yuuki." Bạn muốn xin phép gọi bạn ấy bằng tên Yuuki:', a: 8, wrong: [['ゆうきさんを よびますか。', 'Yuuki-san o yobimasu ka?'], ['ゆうきさんと よんで いますか。', 'Yuuki-san to yonde imasu ka?']] },
+        { sit: 'Ở nhà ga, bạn thấy chữ Kanji 新宿 trên biển chỉ đường mà không biết đọc. Bạn chỉ vào và hỏi người bên cạnh:', a: 7, wrong: [['これは なんと かきますか。', 'kore wa nan to kakimasu ka?'], ['これは なにを よみますか。', 'kore wa nani o yomimasu ka?']] },
+        { q: 'わたしの なまえは さくらです。', qr: 'watashi no namae wa sakura desu.', qv: 'Bạn mới quen nói tên mình là Sakura (hoa anh đào). Bạn khen tên đẹp:', a: 6, wrong: [['すてきな なまえですか。', 'sutekina namae desu ka?'], ['すてきの なまえですね。', 'suteki no namae desu ne.']] },
       ],
     },
   });

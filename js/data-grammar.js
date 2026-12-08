@@ -7,8 +7,8 @@ window.SJ = window.SJ || {};
 (function (SJ) {
   SJ.TALK_LEVELS = [
     { id: 'b1', jlpt: 'N5', icon: 'wave_hand', title: 'Câu đầu tiên', jp: 'はじめの いっぽ',
-      desc: 'Chào hỏi, "A là B", hỏi "phải không?", nói "không phải", giới thiệu bản thân và gia đình.',
-      lessons: ['g1', 'g17', 'g18', 'g19', 'g50', 'g2', 'g3', 'g4', 'g20', 'g21', 'g71', 'g84', 'g72', 'g83', 'g100'] },
+      desc: 'Chào hỏi, "A là B", hỏi "phải không?", nói "không phải", giới thiệu bản thân và gia đình, tên là… 〜と いいます.',
+      lessons: ['g1', 'g17', 'g18', 'g19', 'g50', 'g2', 'g3', 'g4', 'g20', 'g21', 'g71', 'g84', 'g72', 'g83', 'g100', 'g101'] },
     { id: 'b2', jlpt: 'N5', icon: 'gift', title: 'Đồ vật & chỉ trỏ', jp: 'これ・それ・あれ',
       desc: 'Cái này / cái đó, của ai, cái nào, màu gì, tiếng Nhật gọi là gì.',
       lessons: ['g5', 'g22', 'g6', 'g81', 'g70', 'g23', 'g51'] },
