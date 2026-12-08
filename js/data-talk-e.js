@@ -46,6 +46,7 @@
  *  - g99: Ba cái 500 yên, mỗi thứ một cái 〜で・〜ずつ・〜だけ (chặng 4 · Số & mua sắm)
  *  - g100: Nói lại giúp tôi もう いちど・ゆっくり おねがいします (chặng 1 · Chào hỏi)
  *  - g101: Hãy gọi tôi là… 〜と いいます・〜と よんで ください (chặng 2 · Giới thiệu bản thân)
+ *  - g102: Làm bằng cái gì? 〜で (dụng cụ)・なにで (chặng 3 · Đồ vật)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  */
@@ -1784,6 +1785,45 @@ window.SJ = window.SJ || {};
         { q: 'たなか ゆうきと いいます。', qr: 'Tanaka Yuuki to iimasu.', qv: 'Bạn mới quen nói: "Mình tên là Tanaka Yuuki." Bạn muốn xin phép gọi bạn ấy bằng tên Yuuki:', a: 8, wrong: [['ゆうきさんを よびますか。', 'Yuuki-san o yobimasu ka?'], ['ゆうきさんと よんで いますか。', 'Yuuki-san to yonde imasu ka?']] },
         { sit: 'Ở nhà ga, bạn thấy chữ Kanji 新宿 trên biển chỉ đường mà không biết đọc. Bạn chỉ vào và hỏi người bên cạnh:', a: 7, wrong: [['これは なんと かきますか。', 'kore wa nan to kakimasu ka?'], ['これは なにを よみますか。', 'kore wa nani o yomimasu ka?']] },
         { q: 'わたしの なまえは さくらです。', qr: 'watashi no namae wa sakura desu.', qv: 'Bạn mới quen nói tên mình là Sakura (hoa anh đào). Bạn khen tên đẹp:', a: 6, wrong: [['すてきな なまえですか。', 'sutekina namae desu ka?'], ['すてきの なまえですね。', 'suteki no namae desu ne.']] },
+      ],
+    },
+    g102: {
+      title: 'Làm bằng cái gì?', jp: 'なにで たべますか', icon: 'scissors',
+      goal: 'Nói làm việc gì đó bằng đồ dùng gì với 〜で, hỏi lại bằng なにで…? và hỏi "dùng cái này có được không?"',
+      pattern: { parts: [['Đồ dùng', 'n'], ['で', 'p', 'de'], ['Đồ vật', 'n'], ['を', 'p', 'o'], ['Động từ', 'v']], mean: 'Làm (cái gì đó) bằng (đồ dùng)' },
+      points: [
+        '<b class="jp">で</b> đứng sau một đồ dùng = <b>bằng</b> cái đó: <span class="jp">はしで たべます</span> (ăn bằng đũa), <span class="jp">ペンで かきます</span> (viết bằng bút), <span class="jp">はさみで きります</span> (cắt bằng kéo). Đây chính là <span class="jp">で</span> trong <span class="jp">バスで いきます</span> và <span class="jp">にほんごで</span> mà bạn đã học!',
+        'Hỏi "bằng cái gì?": <b class="jp">なにで 〜ますか</b>. Nhớ nói <span class="jp">なにで</span> (nani de) cho rõ, vì <span class="jp">なんで</span> rất dễ bị hiểu thành "tại sao".',
+        'Thứ bị tác động (cái được cắt, được viết…) đi với <b class="jp">を</b>: <span class="jp">はさみ<b>で</b> かみ<b>を</b> きります</span> = cắt giấy bằng kéo. Đừng nhầm hai trợ từ này: đồ dùng → <b class="jp">で</b>, đồ bị làm → <b class="jp">を</b>.',
+        'Bằng tay = <b class="jp">てで</b>: <span class="jp">おにぎりは てで たべます</span>. Chụp ảnh bằng điện thoại = <span class="jp">スマホで しゃしんを とります</span>.',
+        'Muốn hỏi "dùng cái này có được không?" thì nói <b class="jp">〜で いいですか</b>: <span class="jp">えんぴつで いいですか</span> (bút chì có được không?). Câu trả lời hay gặp: <span class="jp">はい、いいですよ</span> hoặc <span class="jp">ボールペンで おねがいします</span> (xin dùng bút bi ạ).',
+      ],
+      tip: 'Ở Nhật, giấy tờ quan trọng (đơn ở しやくしょ, ngân hàng, hồ sơ xin việc) phải viết bằng <span class="jp">ボールペン</span>, không dùng bút chì. Còn khi ăn: cơm cà ri ăn bằng <span class="jp">スプーン</span>, mì ramen ăn bằng <span class="jp">はし</span>, còn súp miso thì người Nhật cầm bát lên húp, không cần thìa!',
+      ex: [
+        { j: 'はし|で |たべます。', r: 'hashi|de|tabemasu', v: 'Tôi ăn bằng đũa.', k: '箸で食べます。' },
+        { j: 'なに|で |たべますか。', r: 'nani|de|tabemasu ka', v: 'Món này ăn bằng gì vậy?', k: '何で食べますか。' },
+        { j: 'カレー|は |スプーン|で |たべます。', r: 'karee|wa|supuun|de|tabemasu', v: 'Cà ri thì ăn bằng thìa.', k: 'カレーはスプーンで食べます。' },
+        { j: 'はさみ|で |かみ|を |きります。', r: 'hasami|de|kami|o|kirimasu', v: 'Tôi cắt giấy bằng kéo.', k: 'はさみで紙を切ります。' },
+        { j: 'なに|で |きりますか。', r: 'nani|de|kirimasu ka', v: 'Cắt bằng gì ạ?', k: '何で切りますか。' },
+        { j: 'しょるい|は |ボールペン|で |かきます。', r: 'shorui|wa|boorupen|de|kakimasu', v: 'Giấy tờ thì viết bằng bút bi.', k: '書類はボールペンで書きます。' },
+        { j: 'えんぴつ|で |いい|ですか。', r: 'enpitsu|de|ii|desu ka', v: 'Viết bằng bút chì có được không ạ?', k: '鉛筆でいいですか。' },
+        { j: 'おにぎり|は |て|で |たべます。', r: 'onigiri|wa|te|de|tabemasu', v: 'Cơm nắm thì ăn bằng tay.', k: 'おにぎりは手で食べます。' },
+        { j: 'スマホ|で |しゃしん|を |とります。', r: 'sumaho|de|shashin|o|torimasu', v: 'Tôi chụp ảnh bằng điện thoại.', k: 'スマホで写真を撮ります。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['を', 'に'], why: 'Ăn <b>bằng</b> đũa → đồ dùng + <b class="jp">で</b>. (<span class="jp">を</span> dành cho món được ăn, <span class="jp">に</span> chỉ nơi đến)' },
+        { ex: 1, tok: 0, wrong: ['だれ', 'どこ'], why: 'Hỏi "bằng <b>cái gì</b>" → <b class="jp">なに</b>で. (<span class="jp">だれ</span> = ai, <span class="jp">どこ</span> = ở đâu)' },
+        { ex: 3, tok: 3, wrong: ['で', 'に'], why: 'Giấy là thứ <b>bị cắt</b> → <b class="jp">を</b>. Kéo là đồ dùng nên mới đi với で.' },
+        { ex: 5, tok: 2, wrong: ['はし', 'スプーン'], why: 'Viết thì dùng bút: <b class="jp">ボールペン</b> (bút bi). (<span class="jp">はし</span> = đũa, <span class="jp">スプーン</span> = thìa)' },
+        { ex: 7, tok: 3, wrong: ['を', 'の'], why: 'Ăn <b>bằng</b> tay → <b class="jp">てで</b>. Tay cũng là "đồ dùng" nên đi với で.' },
+      ],
+      talk: [
+        { q: 'ラーメンは なにで たべますか。', qr: 'raamen wa nani de tabemasu ka?', qv: 'Bạn Nhật hỏi bạn ăn mì ramen bằng gì — bạn ăn bằng đũa:', a: 0, wrong: [['はしを たべます。', 'hashi o tabemasu.'], ['はしに たべます。', 'hashi ni tabemasu.']] },
+        { sit: 'Ở nhà hàng Nhật, món ăn được mang ra mà trên bàn không có đũa hay thìa. Bạn muốn hỏi bạn đi cùng món này ăn bằng gì:', a: 1, wrong: [['なにを たべますか。', 'nani o tabemasu ka?'], ['どこで たべますか。', 'doko de tabemasu ka?']] },
+        { q: 'ベトナムでは カレーを なにで たべますか。', qr: 'Betonamu de wa karee o nani de tabemasu ka?', qv: 'Bạn Nhật hỏi ở Việt Nam cà ri ăn bằng gì — bạn trả lời "cà ri thì ăn bằng thìa":', a: 2, wrong: [['カレーは スプーンを たべます。', 'karee wa supuun o tabemasu.'], ['カレーは スプーンに たべます。', 'karee wa supuun ni tabemasu.']] },
+        { sit: 'Ở しやくしょ, nhân viên đưa bạn tờ đơn để điền. Trong cặp bạn chỉ có bút chì, bạn hỏi viết bằng bút chì có được không:', a: 6, wrong: [['えんぴつを いいですか。', 'enpitsu o ii desu ka?'], ['えんぴつは いいですか。', 'enpitsu wa ii desu ka?']] },
+        { q: 'なにで きりますか。', qr: 'nani de kirimasu ka?', qv: 'Trong giờ thủ công, cô giáo hỏi các bạn cắt giấy bằng gì — bạn trả lời "Cắt giấy bằng kéo":', a: 3, wrong: [['はさみを かみで きります。', 'hasami o kami de kirimasu.'], ['はさみの かみを きります。', 'hasami no kami o kirimasu.']] },
+        { sit: 'Đi chơi công viên, bạn kể với bạn mới quen là mình hay chụp ảnh bằng điện thoại:', a: 8, wrong: [['スマホを しゃしんで とります。', 'sumaho o shashin de torimasu.'], ['スマホに しゃしんを とります。', 'sumaho ni shashin o torimasu.']] },
       ],
     },
   });
