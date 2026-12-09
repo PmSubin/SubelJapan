@@ -709,6 +709,27 @@ window.SJ = window.SJ || {};
         ['A', 'ありがとうございました。また おこしください。', 'arigatou gozaimashita. mata okoshi kudasai.', 'Cảm ơn quý khách. Hẹn gặp lại quý khách ạ.'],
       ],
       note: 'ポイントカード = thẻ tích điểm (thẻ thành viên), cửa hàng nào ở Nhật cũng hay hỏi câu đầu tiên: ポイントカードは おもちですか (quý khách có thẻ không?). おもちですか là cách nói kính trọng của もって いますか. おつくりしましょうか = để tôi làm giúp nhé (〜ましょうか = đề nghị giúp). おかねは かかりません = không tốn tiền. たまります = (điểm) tích lại; ポイントが つきます = được cộng điểm. 〜として つかえます = dùng được như …. Đọc số: よんひゃく (400), はちじゅう (80); 2.480 yên chia 100 thì được 24 điểm. にばい = gấp đôi. レジぶくろ = túi ở quầy thu ngân, ở Nhật túi này phải trả tiền nên nhiều người mang エコバッグ (túi vải). また おこしください = mời quý khách lại ghé.' },
+    { id: 'd22', title: 'Làm thẻ thư viện', jp: 'としょかんで カードを つくる', icon: 'library', level: 2,
+      people: { A: ['Chị thủ thư', 'sis'], B: ['Bạn', 'student'] },
+      lines: [
+        ['B', 'すみません、ほんを かりたいです。カードを つくりたいんですが。', 'sumimasen, hon o karitai desu. kaado o tsukuritai n desu ga.', 'Xin lỗi, mình muốn mượn sách. Mình muốn làm thẻ thư viện ạ.'],
+        ['A', 'はい。この まちに すんで いますか。', 'hai. kono machi ni sunde imasu ka.', 'Vâng. Bạn có sống ở thành phố này không?'],
+        ['B', 'はい、すんで います。', 'hai, sunde imasu.', 'Dạ, mình sống ở đây ạ.'],
+        ['A', 'では、じゅうしょが わかる ものを みせて ください。', 'dewa, juusho ga wakaru mono o misete kudasai.', 'Vậy bạn cho tôi xem giấy tờ nào có ghi địa chỉ nhé.'],
+        ['B', 'ざいりゅうカードで いいですか。', 'zairyuu kaado de ii desu ka.', 'Thẻ cư trú có được không ạ?'],
+        ['A', 'はい、だいじょうぶです。この かみに なまえと でんわばんごうを かいて ください。', 'hai, daijoubu desu. kono kami ni namae to denwa bangou o kaite kudasai.', 'Vâng, được ạ. Bạn viết tên và số điện thoại vào tờ giấy này nhé.'],
+        ['B', 'かきました。ほんは なんさつ かりられますか。', 'kakimashita. hon wa nansatsu kariraremasu ka.', 'Mình viết xong rồi. Mình mượn được mấy quyển sách ạ?'],
+        ['A', '{十冊|じゅっさつ}まで かりられます。', 'jussatsu made kariraremasu.', 'Bạn mượn được tối đa 10 quyển.'],
+        ['B', 'なんにち かりられますか。', 'nan nichi kariraremasu ka.', 'Mượn được bao nhiêu ngày ạ?'],
+        ['A', '{二週間|にしゅうかん}です。かえす ひは この かみに かいて あります。', 'nishuukan desu. kaesu hi wa kono kami ni kaite arimasu.', 'Hai tuần. Ngày trả sách có ghi trên tờ giấy này nhé.'],
+        ['B', 'としょかんが やすみの ひは どう しますか。', 'toshokan ga yasumi no hi wa dou shimasu ka.', 'Hôm thư viện nghỉ thì mình trả sách thế nào ạ?'],
+        ['A', 'いりぐちの よこに へんきゃくポストが あります。そこに いれて ください。', 'iriguchi no yoko ni henkyaku posuto ga arimasu. soko ni irete kudasai.', 'Bên cạnh lối vào có hộp trả sách. Bạn bỏ sách vào đó nhé.'],
+        ['B', 'わかりました。ざっしも かりられますか。', 'wakarimashita. zasshi mo kariraremasu ka.', 'Mình hiểu rồi. Tạp chí cũng mượn được chứ ạ?'],
+        ['A', 'あたらしい ざっしは かりられません。ここで よんで くださいね。', 'atarashii zasshi wa kariraremasen. koko de yonde kudasai ne.', 'Tạp chí số mới nhất thì không mượn được. Bạn đọc tại đây nhé.'],
+        ['A', 'はい、カードが できました。どうぞ。', 'hai, kaado ga dekimashita. douzo.', 'Xong rồi, thẻ của bạn đây ạ.'],
+        ['B', 'ありがとうございます。さっそく ほんを さがします。', 'arigatou gozaimasu. sassoku hon o sagashimasu.', 'Cảm ơn chị. Mình đi tìm sách ngay đây ạ.'],
+      ],
+      note: 'としょかん = thư viện. Thư viện công ở Nhật làm thẻ miễn phí cho người sống (hoặc đi học, đi làm) trong thành phố, chỉ cần giấy tờ có ghi địa chỉ như ざいりゅうカード (thẻ cư trú). 〜たいんですが = mình muốn… (cách mở lời nhẹ nhàng, chờ người kia giúp). かります = mượn, かえします = trả; かりられます = mượn được (thể khả năng). Đếm sách dùng 〜さつ: じゅっさつ (10 quyển), nhớ biến âm じゅっ. にしゅうかん = hai tuần. 〜まで = tối đa đến…. かいて あります = có ghi sẵn. へんきゃくポスト = hộp trả sách đặt ngoài cửa, dùng khi thư viện đóng cửa. ざっし = tạp chí. さっそく = ngay lập tức. ほんを かりたいです: を đọc là "o".' },
   ];
 
   // ===== CÂU GIAO TIẾP: [tiếng Nhật, romaji, nghĩa] =====
