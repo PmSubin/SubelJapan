@@ -441,5 +441,9 @@ window.SJ = window.SJ || {};
       + K.O(26, 25, 2.8, K.C.yel) + K.O(33, 25, 2.8, K.C.yel) + K.O(40, 25, 2.8, K.C.wht)
       + K.O(26, 32.5, 2.8, K.C.wht) + K.O(33, 32.5, 2.8, K.C.wht) + K.O(40, 32.5, 2.8, K.C.wht) + '</g>'
       + spark(42, 7, 2.6) + spark(6, 42, 2, '#ffc4d4'),
+    // はいしゃ / は — răng: chiếc răng hàm trắng tròn trịa có mặt cười, má hồng, lấp lánh sạch bóng
+    tooth: K => K.P('M15 8 Q7 8 7.5 18 Q8 25 12 30 L14.5 40.5 Q16 44.5 18.5 41 L21 33.5 Q24 30.5 27 33.5 L29.5 41 Q32 44.5 33.5 40.5 L36 30 Q40 25 40.5 18 Q41 8 33 8 Q28.5 8 24 11 Q19.5 8 15 8 Z', K.C.wht)
+      + face(24, 20.5, .85)
+      + spark(41, 6, 2.8) + spark(6, 36, 2.2, '#ffc4d4') + spark(43, 30, 1.8),
   });
 })(window.SJ);

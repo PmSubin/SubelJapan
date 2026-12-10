@@ -753,6 +753,28 @@ window.SJ = window.SJ || {};
         ['B', 'わかりました。ありがとうございます。', 'wakarimashita. arigatou gozaimasu.', 'Mình hiểu rồi. Cảm ơn chị ạ.'],
       ],
       note: 'けいたい = điện thoại di động (nói tắt của けいたいでんわ), スマホ = điện thoại thông minh. けいたいショップ = cửa hàng nhà mạng. シムカード = thẻ SIM. Làm SIM ở Nhật thường cần ざいりゅうカード (thẻ cư trú) và thẻ ngân hàng hoặc thẻ tín dụng để trả cước hằng tháng. 〜た ばかりです = vừa mới…. プラン = gói cước; 〜に します = chọn…. ひとつき = một tháng. ギガ = GB (dung lượng mạng). かけられます / つかえます = gọi được / dùng được (thể khả năng). Đọc số: みっつ (3 cái), さんじゅうびょう (30 giây), さんじゅっぷん (30 phút, nhớ biến âm ぷん). かかります = tốn (tiền, thời gian). シムカードを つくりたい: を đọc là "o".' },
+    { id: 'd24', title: 'Gọi điện hẹn khám răng', jp: 'はいしゃの よやくを する', icon: 'tooth', level: 2,
+      people: { A: ['Lễ tân nha khoa', 'sis'], B: ['Bạn', 'student'] },
+      lines: [
+        ['A', 'はい、さくら しかです。', 'hai, sakura shika desu.', 'Alô, nha khoa Sakura xin nghe ạ.'],
+        ['B', 'もしもし、よやくを したいんですが。', 'moshimoshi, yoyaku o shitai n desu ga.', 'A lô, mình muốn đặt lịch khám ạ.'],
+        ['A', 'はい。はじめてですか。', 'hai. hajimete desu ka.', 'Vâng. Bạn đến khám lần đầu phải không ạ?'],
+        ['B', 'はい、はじめてです。', 'hai, hajimete desu.', 'Dạ, lần đầu ạ.'],
+        ['A', 'どう しましたか。', 'dou shimashita ka.', 'Bạn bị làm sao vậy ạ?'],
+        ['B', 'きのうから {歯|は}が いたいんです。', 'kinou kara ha ga itai n desu.', 'Mình bị đau răng từ hôm qua ạ.'],
+        ['A', 'そうですか。あしたの {午後|ごご} {三時|さんじ}は どうですか。', 'sou desu ka. ashita no gogo sanji wa dou desu ka.', 'Vậy à. 3 giờ chiều mai có được không ạ?'],
+        ['B', 'すみません、あしたの ごごは アルバイトが あります。あさは だめですか。', 'sumimasen, ashita no gogo wa arubaito ga arimasu. asa wa dame desu ka.', 'Xin lỗi, chiều mai mình phải đi làm thêm. Buổi sáng có được không ạ?'],
+        ['A', 'では、あしたの {午前|ごぜん} {十時|じゅうじ}は いかがですか。', 'dewa, ashita no gozen juuji wa ikaga desu ka.', 'Vậy 10 giờ sáng mai thì thế nào ạ?'],
+        ['B', 'はい、だいじょうぶです。', 'hai, daijoubu desu.', 'Dạ, được ạ.'],
+        ['A', 'おなまえと でんわばんごうを おねがいします。', 'onamae to denwa bangou o onegaishimasu.', 'Cho tôi xin tên và số điện thoại của bạn nhé.'],
+        ['B', 'グエンです。でんわばんごうは ぜろきゅうぜろ、いちにさんよん、ごろくななはちです。', 'guen desu. denwa bangou wa zero kyuu zero, ichi ni san yon, go roku nana hachi desu.', 'Mình là Nguyễn. Số điện thoại là 090-1234-5678 ạ.'],
+        ['A', 'グエンさんですね。ほけんしょうを わすれないで ください。', 'guen san desu ne. hokenshou o wasurenaide kudasai.', 'Bạn Nguyễn nhé. Nhớ đừng quên mang thẻ bảo hiểm nhé.'],
+        ['B', 'はい。じかんは どのぐらい かかりますか。', 'hai. jikan wa dono gurai kakarimasu ka.', 'Dạ. Khám mất khoảng bao lâu ạ?'],
+        ['A', '{三十分|さんじゅっぷん}ぐらいです。{十分|じゅっぷん} まえに きて ください。', 'sanjuppun gurai desu. juppun mae ni kite kudasai.', 'Khoảng 30 phút. Bạn đến sớm trước 10 phút nhé.'],
+        ['B', 'わかりました。では、あした よろしく おねがいします。', 'wakarimashita. dewa, ashita yoroshiku onegaishimasu.', 'Mình hiểu rồi. Vậy mai nhờ chị giúp đỡ ạ.'],
+        ['A', 'おだいじに。しつれいします。', 'odaiji ni. shitsurei shimasu.', 'Chúc bạn mau khỏi. Chào bạn nhé.'],
+      ],
+      note: 'はいしゃ = nha sĩ / phòng khám răng, しか = nha khoa (hay có trong tên phòng khám: さくら しか). Ở Nhật, khám răng hầu như phải よやく (đặt lịch hẹn) trước, thường gọi điện. {歯|は} = răng; は が いたい = đau răng (chữ は này là "răng" nên đọc "ha", khác trợ từ は đọc "wa"). Mở lời gọi điện: もしもし. 〜たいんですが = mình muốn… (mở lời nhẹ nhàng). どう しましたか = bạn bị sao vậy (câu bác sĩ, lễ tân hay hỏi). いかがですか = どうですか nói lịch sự hơn. ごご = buổi chiều, ごぜん = buổi sáng. Số điện thoại đọc từng số, số 0 đọc ぜろ (hoặc れい), số 4 đọc よん, số 7 đọc なな. ほけんしょう = thẻ bảo hiểm y tế, nhớ mang theo khi đi khám. 〜ないで ください = xin đừng…. さんじゅっぷん (30 phút), じゅっぷん まえに (trước 10 phút): nhớ biến âm ぷん. おだいじに = chúc mau khỏi bệnh. よやくを したい: を đọc là "o".' },
   ];
 
   // ===== CÂU GIAO TIẾP: [tiếng Nhật, romaji, nghĩa] =====
