@@ -255,6 +255,15 @@ window.SJ = window.SJ || {};
     ['楽','LẠC, NHẠC','vui; âm nhạc','ガク・ラク','たの(しい)','Cái trống (白) có dây hai bên đặt trên giá gỗ (木) — gõ trống vui ghê',[['楽しい','たのしい','tanoshii','vui'],['楽器','がっき','gakki','nhạc cụ']]],
     ['歌','CA','bài hát','カ','うた・うた(う)','Hai chữ 可 chồng lên nhau bên người há miệng to (欠) — hát vang',[['歌','うた','uta','bài hát'],['歌手','かしゅ','kashu','ca sĩ']]],
     ['体','THỂ','cơ thể','タイ・テイ','からだ','Người (亻) là gốc rễ (本) — chính là cơ thể của mình',[['体','からだ','karada','cơ thể'],['体育','たいいく','taiiku','môn thể dục']]],
+    // bài j17 — động từ hay dùng
+    ['立','LẬP','đứng','リツ','た(つ)','Một người dang hai tay, hai chân đứng vững trên mặt đất (nét ngang dưới cùng)',[['立つ','たつ','tatsu','đứng'],['起立','きりつ','kiritsu','đứng dậy (hô ở lớp học)']]],
+    ['待','ĐÃI','chờ đợi','タイ','ま(つ)','Người bước đi (彳) tới ngôi chùa (寺) rồi đứng chờ bạn ở cổng',[['待つ','まつ','matsu','chờ, đợi'],['待合室','まちあいしつ','machiaishitsu','phòng chờ']]],
+    ['作','TÁC','làm, tạo ra','サク・サ','つく(る)','Người (亻) cầm cưa (乍) cặm cụi làm đồ chơi',[['作る','つくる','tsukuru','làm, nấu, chế tạo'],['作文','さくぶん','sakubun','bài tập làm văn']]],
+    ['使','SỬ','sử dụng','シ','つか(う)','Người (亻) làm quan (吏) sai bảo, dùng người khác giúp việc',[['使う','つかう','tsukau','dùng, sử dụng'],['大使館','たいしかん','taishikan','đại sứ quán']]],
+    ['言','NGÔN','nói, lời nói','ゲン・ゴン','い(う)・こと','Những lời nói (mấy nét ngang) bay ra khỏi cái miệng (口)',[['言う','いう','iu','nói'],['言葉','ことば','kotoba','từ ngữ, lời nói']]],
+    ['思','TƯ','nghĩ','シ','おも(う)','Cánh đồng (田) nằm trên trái tim (心) — lòng luôn nghĩ về ruộng nhà',[['思う','おもう','omou','nghĩ'],['思い出','おもいで','omoide','kỷ niệm']]],
+    ['持','TRÌ','cầm, mang','ジ','も(つ)','Tay (扌) cầm đồ cúng mang tới ngôi chùa (寺)',[['持つ','もつ','motsu','cầm, mang, có'],['お金持ち','おかねもち','okanemochi','người giàu']]],
+    ['自','TỰ','tự mình','ジ・シ','みずか(ら)','Hình cái mũi — người Nhật chỉ vào mũi mình khi nói "tôi đây"',[['自分','じぶん','jibun','bản thân, chính mình'],['自由','じゆう','jiyuu','tự do']]],
   ];
   SJ.KANJI = KJ.map(a => ({ key:'j:' + a[0], k: a[0], hv: a[1], m: a[2], on: a[3], kun: a[4], tip: a[5], ex: a[6].map(e => ({ jp: e[0], kana: e[1], r: e[2], vi: e[3] })) }));
   SJ.KANJI_MAP = {};
