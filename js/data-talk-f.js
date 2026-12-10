@@ -5,6 +5,7 @@
  *  - g94: Mình định… thể ý chí 〜ようと おもいます
  *  - g95: Lỡ… mất rồi 〜て しまいました
  *  - g96: Cho & nhận あげます・くれます・もらいます
+ *  - g103: Nếu… thì… (điều kiện) 〜ば・〜なら
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -230,10 +231,48 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn kể chuyện đã tặng hoa cho bạn thân hôm qua:', a: 0, wrong: [['ともだちに はなを くれました。', 'tomodachi ni hana o kuremashita.'], ['ともだちに はなを もらいました。', 'tomodachi ni hana o moraimashita.']] },
       ],
     },
+    g103: {
+      title: 'Nếu… thì… (điều kiện)', jp: '〜ば・〜なら', icon: 'key',
+      goal: 'Nói điều kiện "nếu… thì…" bằng 〜ば (nếu rẻ thì mua, luyện mỗi ngày thì sẽ giỏi) và 〜なら (nếu là sushi thì quán kia ngon)',
+      pattern: { parts: [['Động từ đổi đuôi え / tính từ い bỏ い + けれ', 'v'], ['ば、', 'p', 'ba'], ['Kết quả', 'n']], mean: 'Nếu … thì …' },
+      points: [
+        'Động từ: đổi âm cuối thể từ điển sang <b>hàng え</b> rồi thêm <b class="jp">ば</b>. <span class="jp">いく → いけ<b>ば</b></span>, <span class="jp">のむ → のめ<b>ば</b></span>, <span class="jp">ある → あれ<b>ば</b></span>, <span class="jp">たべる → たべれ<b>ば</b></span>. Bất quy tắc: <span class="jp">する → す<b>れば</b></span>, <span class="jp">くる → く<b>れば</b></span>.',
+        'Tính từ い: bỏ い thêm <b class="jp">ければ</b> (<span class="jp">やすい → やす<b>ければ</b></span>). Đặc biệt: <span class="jp">いい → <b>よければ</b></span>. Phủ định: <span class="jp">いそがない → いそが<b>なければ</b></span> (nếu không nhanh lên).',
+        'Danh từ và tính từ な: thêm <b class="jp">なら</b>. <span class="jp">ひま<b>なら</b></span> (nếu rảnh), <span class="jp">あめ<b>なら</b></span> (nếu mưa).',
+        '<b class="jp">なら</b> còn dùng để <b>nhận lời người kia rồi khuyên</b>: bạn nói muốn ăn sushi → <span class="jp">すしなら、あの みせが おいしいですよ</span> (nếu là sushi thì quán kia ngon đó). <span class="jp">にほんへ いくなら、はるが いいですよ</span> (nếu đi Nhật thì mùa xuân là đẹp đó).',
+      ],
+      tip: 'Có câu tục ngữ <span class="jp">ちりも つもれば やまと なる</span> (塵も積もれば山となる) — bụi tích lại cũng thành núi, giống "tích tiểu thành đại". Học mỗi ngày một chút là sẽ giỏi thôi!',
+      ex: [
+        { j: 'やすければ、|かいます。', r: 'yasukereba,|kaimasu', v: 'Nếu rẻ thì mình mua.', k: '安ければ、買います。' },
+        { j: 'まいにち |れんしゅうすれば、|じょうずに |なります。', r: 'mainichi|renshuu sureba,|jouzu ni|narimasu', v: 'Nếu luyện tập mỗi ngày thì sẽ giỏi lên.', k: '毎日練習すれば、上手になります。' },
+        { j: 'この |ボタンを |おせば、|ドアが |あきます。', r: 'kono|botan o|oseba,|doa ga|akimasu', v: 'Bấm cái nút này thì cửa sẽ mở.', k: 'このボタンを押せば、ドアが開きます。' },
+        { j: 'じかんが |あれば、|てつだいます。', r: 'jikan ga|areba,|tetsudaimasu', v: 'Nếu có thời gian thì mình sẽ giúp.', k: '時間があれば、手伝います。' },
+        { j: 'てんきが |よければ、|やまに |のぼりましょう。', r: 'tenki ga|yokereba,|yama ni|noborimashou', v: 'Nếu trời đẹp thì mình cùng leo núi nhé.', k: '天気が良ければ、山に登りましょう。' },
+        { j: 'いそがなければ、|まに あいません。', r: 'isoganakereba,|ma ni aimasen', v: 'Không nhanh lên thì sẽ không kịp đâu.', k: '急がなければ、間に合いません。' },
+        { j: 'ひまなら、|いっしょに |かいものに |いきませんか。', r: 'hima nara,|issho ni|kaimono ni|ikimasen ka', v: 'Nếu rảnh thì cùng đi mua sắm không?', k: '暇なら、一緒に買い物に行きませんか。' },
+        { j: 'あめなら、|しあいは |ありません。', r: 'ame nara,|shiai wa|arimasen', v: 'Nếu trời mưa thì không có trận đấu.', k: '雨なら、試合はありません。' },
+        { j: 'すしなら、|あの |みせが |おいしいですよ。', r: 'sushi nara,|ano|mise ga|oishii desu yo', v: 'Nếu là sushi thì quán kia ngon lắm đó.', k: '寿司なら、あの店がおいしいですよ。' },
+        { j: 'にほんへ |いくなら、|はるが |いいですよ。', r: 'nihon e|iku nara,|haru ga|ii desu yo', v: 'Nếu bạn đi Nhật thì mùa xuân là đẹp nhất đó.', k: '日本へ行くなら、春がいいですよ。' },
+      ],
+      fill: [
+        { ex: 0, tok: 0, wrong: ['やすいば、', 'やすかれば、'], why: 'Tính từ い: bỏ い rồi thêm <b class="jp">ければ</b>: <span class="jp">やすい → やすければ</span>.' },
+        { ex: 2, tok: 2, wrong: ['おすば、', 'おしば、'], why: '<span class="jp">おす</span> (bấm): đổi す sang hàng え là せ, thêm ば → <b class="jp">おせば</b>.' },
+        { ex: 3, tok: 1, wrong: ['あるば、', 'ありば、'], why: '<span class="jp">ある</span>: る → れ, thêm ば → <b class="jp">あれば</b>.' },
+        { ex: 4, tok: 1, wrong: ['いければ、', 'いいば、'], why: '<span class="jp">いい</span> là tính từ đặc biệt, gốc là よい → <b class="jp">よければ</b>.' },
+        { ex: 6, tok: 0, wrong: ['ひまければ、', 'ひまだば、'], why: 'Tính từ な và danh từ thêm <b class="jp">なら</b>: <span class="jp">ひまなら</span>.' },
+        { ex: 1, tok: 1, wrong: ['れんしゅうするば、', 'れんしゅうしれば、'], why: '<span class="jp">する</span> là động từ bất quy tắc → <b class="jp">すれば</b>.' },
+      ],
+      talk: [
+        { q: 'その かばん、かいますか。', qr: 'sono kaban, kaimasu ka?', qv: 'Bạn mua cái túi đó không? — Bạn trả lời: nếu rẻ thì mua.', a: 0, wrong: [['やすいば、かいます。', 'yasuiba, kaimasu.'], ['やすければ、かいました。', 'yasukereba, kaimashita.']] },
+        { sit: 'Bạn rủ bạn Nhật: nếu rảnh thì cùng đi mua sắm không?', a: 6, wrong: [['ひまければ、いっしょに かいものに いきませんか。', 'himakereba, issho ni kaimono ni ikimasen ka?'], ['ひまなら、いっしょに かいものに いきましたか。', 'hima nara, issho ni kaimono ni ikimashita ka?']] },
+        { sit: 'Bạn Nhật nói muốn ăn sushi. Bạn giới thiệu: nếu là sushi thì quán kia ngon lắm.', a: 8, wrong: [['すしければ、あの みせが おいしいですよ。', 'sushikereba, ano mise ga oishii desu yo.'], ['すしなら、あの みせが おいしくないですよ。', 'sushi nara, ano mise ga oishikunai desu yo.']] },
+        { sit: 'Bạn động viên bạn học: luyện tập mỗi ngày thì sẽ giỏi lên.', a: 1, wrong: [['まいにち れんしゅうするば、じょうずに なります。', 'mainichi renshuu suruba, jouzu ni narimasu.'], ['まいにち れんしゅうすれば、じょうずに なりました。', 'mainichi renshuu sureba, jouzu ni narimashita.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103'],
   });
 })(window.SJ);
