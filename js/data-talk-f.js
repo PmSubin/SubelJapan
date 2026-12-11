@@ -7,6 +7,7 @@
  *  - g96: Cho & nhận あげます・くれます・もらいます
  *  - g103: Nếu… thì… (điều kiện) 〜ば・〜なら
  *  - g104: Làm sẵn trước 〜て おきます
+ *  - g105: Nghe nói là… 〜そうです (truyền đạt lại)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -307,10 +308,47 @@ window.SJ = window.SJ || {};
         { sit: 'Khách sắp đến nhà. Bạn rủ em: mình dọn phòng sẵn đi.', a: 9, wrong: [['おきゃくさんが くるから、へやを そうじする おきましょう。', 'okyakusan ga kuru kara, heya o souji suru okimashou.'], ['おきゃくさんが きたから、へやを そうじして おきましょう。', 'okyakusan ga kita kara, heya o souji shite okimashou.']] },
       ],
     },
+    g105: {
+      title: 'Nghe nói là…', jp: '〜そうです（でんぶん）', icon: 'ear',
+      goal: 'Kể lại điều mình nghe được từ người khác, tin tức hay dự báo thời tiết bằng 〜そうです và 〜に よると',
+      pattern: { parts: [['Nguồn tin', 'n'], ['に よると、', 'p', 'ni yoru to'], ['Câu ở thể thông thường', 'v'], ['そうです', 'e', 'sou desu']], mean: 'Theo …, nghe nói là …' },
+      points: [
+        '<b class="jp">〜そうです</b> ở bài này = <b>nghe nói là…</b>: mình kể lại thông tin nghe từ người khác, không phải tự mình thấy. Đi sau <b>thể thông thường</b> (thể từ điển, ない, た): <span class="jp">ふる<b>そうです</b></span> (nghe nói sẽ mưa), <span class="jp">こない<b>そうです</b></span> (nghe nói không đến), <span class="jp">ふった<b>そうです</b></span> (nghe nói đã mưa).',
+        'Tính từ い: giữ nguyên <b>い</b> rồi thêm そうです: <span class="jp">おいしい<b>そうです</b></span>, <span class="jp">あつい<b>そうです</b></span>. Danh từ và tính từ な: thêm <b class="jp">だ</b>: <span class="jp">いしゃ<b>だ</b>そうです</span>, <span class="jp">しずか<b>だ</b>そうです</span>.',
+        'Muốn nói tin từ đâu ra thì dùng <b class="jp">〜に よると</b> (theo…): <span class="jp">てんきよほうに よると</span> (theo dự báo thời tiết), <span class="jp">ニュースに よると</span> (theo tin tức), <span class="jp">ははに よると</span> (theo lời mẹ).',
+        'Cẩn thận kẻo nhầm với bài «Trông có vẻ…»: <span class="jp">おいし<b>そう</b>です</span> (bỏ い) = <b>trông</b> ngon (mình nhìn thấy), còn <span class="jp">おいしい<b>そう</b>です</span> (giữ い) = <b>nghe nói</b> ngon. Tương tự: <span class="jp">ふりそうです</span> = trông như sắp mưa, <span class="jp">ふるそうです</span> = nghe nói sẽ mưa.',
+      ],
+      tip: 'Nói chuyện với bạn bè, người Nhật hay dùng <span class="jp">〜って</span> thay cho そうです: <span class="jp">あした あめだって</span> (nghe bảo mai mưa đó). Nghe thấy "って" ở cuối câu thì thường là đang kể lại lời người khác nha!',
+      ex: [
+        { j: 'てんきよほうに よると、|あしたは |あめが |ふるそうです。', r: 'tenki yohou ni yoru to,|ashita wa|ame ga|furu sou desu', v: 'Theo dự báo thời tiết, nghe nói mai trời mưa.', k: '天気予報によると、明日は雨が降るそうです。' },
+        { j: 'あの |みせの |ラーメンは |おいしいそうです。', r: 'ano|mise no|raamen wa|oishii sou desu', v: 'Nghe nói mì ramen quán kia ngon lắm.', k: 'あの店のラーメンはおいしいそうです。' },
+        { j: 'たなかさんは |らいげつ |けっこんするそうです。', r: 'Tanaka-san wa|raigetsu|kekkon suru sou desu', v: 'Nghe nói tháng sau anh Tanaka cưới vợ.', k: '田中さんは来月結婚するそうです。' },
+        { j: 'やまださんの |おねえさんは |いしゃだそうです。', r: 'Yamada-san no|oneesan wa|isha da sou desu', v: 'Nghe nói chị gái bạn Yamada là bác sĩ.', k: '山田さんのお姉さんは医者だそうです。' },
+        { j: 'この |まちは |よる |とても |しずかだそうです。', r: 'kono|machi wa|yoru|totemo|shizuka da sou desu', v: 'Nghe nói thị trấn này ban đêm rất yên tĩnh.', k: 'この町は夜とても静かだそうです。' },
+        { j: 'ニュースに よると、|きのう |ほっかいどうで |ゆきが |ふったそうです。', r: 'nyuusu ni yoru to,|kinou|hokkaidou de|yuki ga|futta sou desu', v: 'Theo tin tức, nghe nói hôm qua ở Hokkaido có tuyết rơi.', k: 'ニュースによると、昨日北海道で雪が降ったそうです。' },
+        { j: 'せんせいは |きょう |こないそうです。', r: 'sensei wa|kyou|konai sou desu', v: 'Nghe nói hôm nay thầy không đến.', k: '先生は今日来ないそうです。' },
+        { j: 'きょうとは |あきが |いちばん |きれいだそうです。', r: 'kyouto wa|aki ga|ichiban|kirei da sou desu', v: 'Nghe nói Kyoto đẹp nhất vào mùa thu.', k: '京都は秋が一番きれいだそうです。' },
+        { j: 'ははに よると、|ベトナムは |いま |とても |あついそうです。', r: 'haha ni yoru to,|betonamu wa|ima|totemo|atsui sou desu', v: 'Theo lời mẹ, nghe nói bây giờ ở Việt Nam nóng lắm.', k: '母によると、ベトナムは今とても暑いそうです。' },
+        { j: 'この |ケーキは |おいしそうですね。', r: 'kono|keeki wa|oishisou desu ne', v: 'Cái bánh này trông ngon quá nhỉ. (mình nhìn thấy — so sánh với "nghe nói")', k: 'このケーキはおいしそうですね。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['ふりそうです。', 'ふるだそうです。'], why: 'Nghe dự báo rồi kể lại → thể từ điển + そうです: <b class="jp">ふるそうです</b>. (<span class="jp">ふりそうです</span> là "trông như sắp mưa" — tự mình nhìn trời.)' },
+        { ex: 1, tok: 3, wrong: ['おいしそうです。', 'おいしいだそうです。'], why: 'Nghe nói thì <b>giữ い</b>: <b class="jp">おいしいそうです</b>. Tính từ い không thêm だ.' },
+        { ex: 3, tok: 2, wrong: ['いしゃそうです。', 'いしゃなそうです。'], why: 'Danh từ phải thêm <b class="jp">だ</b>: <b class="jp">いしゃだそうです</b>.' },
+        { ex: 4, tok: 4, wrong: ['しずかそうです。', 'しずかなそうです。'], why: 'Tính từ な khi "nghe nói" thì thêm <b class="jp">だ</b>: <b class="jp">しずかだそうです</b>. (<span class="jp">しずかそうです</span> là "trông có vẻ yên tĩnh".)' },
+        { ex: 6, tok: 2, wrong: ['きないそうです。', 'こないだそうです。'], why: '<span class="jp">くる</span> → thể ない là <b class="jp">こない</b>, rồi thêm そうです: <span class="jp">こないそうです</span>.' },
+      ],
+      talk: [
+        { q: 'あしたの てんきは どうですか。', qr: 'ashita no tenki wa dou desu ka?', qv: 'Thời tiết ngày mai thế nào? — Bạn trả lời theo dự báo: nghe nói mai mưa.', a: 0, wrong: [['てんきよほうに よると、あしたは あめが ふるだそうです。', 'tenki yohou ni yoru to, ashita wa ame ga furu da sou desu.'], ['てんきよほうに よると、あしたは あめが ふりました。', 'tenki yohou ni yoru to, ashita wa ame ga furimashita.']] },
+        { sit: 'Bạn kể lại cho bạn cùng lớp: nghe nói tháng sau anh Tanaka cưới vợ.', a: 2, wrong: [['たなかさんは らいげつ けっこんするだそうです。', 'Tanaka-san wa raigetsu kekkon suru da sou desu.'], ['たなかさんは らいげつ けっこんしそうです。', 'Tanaka-san wa raigetsu kekkon shisou desu.']] },
+        { sit: 'Bạn chưa ăn thử, nhưng bạn bè bảo mì ramen quán kia ngon. Bạn kể lại:', a: 1, wrong: [['あの みせの ラーメンは おいしそうです。', 'ano mise no raamen wa oishisou desu.'], ['あの みせの ラーメンは おいしいだそうです。', 'ano mise no raamen wa oishii da sou desu.']] },
+        { sit: 'Văn phòng vừa báo tin. Bạn nói với cả lớp: nghe nói hôm nay thầy không đến.', a: 6, wrong: [['せんせいは きょう きないそうです。', 'sensei wa kyou kinai sou desu.'], ['せんせいは きょう こないだそうです。', 'sensei wa kyou konai da sou desu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105'],
   });
 })(window.SJ);
