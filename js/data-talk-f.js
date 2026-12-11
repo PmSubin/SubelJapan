@@ -8,6 +8,7 @@
  *  - g103: Nếu… thì… (điều kiện) 〜ば・〜なら
  *  - g104: Làm sẵn trước 〜て おきます
  *  - g105: Nghe nói là… 〜そうです (truyền đạt lại)
+ *  - g106: Hình như… 〜ようです・〜みたいです
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -345,10 +346,47 @@ window.SJ = window.SJ || {};
         { sit: 'Văn phòng vừa báo tin. Bạn nói với cả lớp: nghe nói hôm nay thầy không đến.', a: 6, wrong: [['せんせいは きょう きないそうです。', 'sensei wa kyou kinai sou desu.'], ['せんせいは きょう こないだそうです。', 'sensei wa kyou konai da sou desu.']] },
       ],
     },
+    g106: {
+      title: 'Hình như…', jp: '〜ようです・〜みたいです', icon: 'magnifier',
+      goal: 'Đoán nhẹ nhàng dựa vào điều mình thấy, nghe, cảm nhận bằng 〜ようです và 〜みたいです: hình như trời đang mưa, hình như quán nghỉ',
+      pattern: { parts: [['Câu ở thể thông thường', 'v'], ['ようです / みたいです', 'e', 'you desu / mitai desu']], mean: 'Hình như … / có vẻ như …' },
+      points: [
+        '<b class="jp">〜ようです</b> và <b class="jp">〜みたいです</b> = <b>hình như…, có vẻ như…</b>: mình tự đoán dựa vào dấu hiệu mình thấy, nghe hay cảm nhận, nhưng không chắc 100%. Khác bài «Nghe nói là…» (<span class="jp">〜そうです</span>): ở đó mình chỉ kể lại lời người khác.',
+        'Cách nối với <b class="jp">ようです</b>: động từ và tính từ い ở thể thông thường + ようです (<span class="jp">ふって いる <b>ようです</b></span>, <span class="jp">ねむい <b>ようです</b></span>). Tính từ な giữ <b class="jp">な</b> (<span class="jp">しんせつ<b>な</b> ようです</span>), danh từ thêm <b class="jp">の</b> (<span class="jp">やすみ<b>の</b> ようです</span>).',
+        '<b class="jp">みたいです</b> nghĩa y hệt nhưng tự nhiên hơn khi nói chuyện, và nối dễ hơn: tính từ な và danh từ gắn thẳng, <b>không</b> cần な hay の (<span class="jp">きらい<b>みたいです</b></span>, <span class="jp">きょうだい<b>みたいです</b></span>). Nói với bạn bè thì bỏ です: <span class="jp">おとしたみたい</span>.',
+        'Còn dùng để so sánh <b>"cứ như là…"</b>, hay đi với <b class="jp">まるで</b>: <span class="jp">まるで ゆめの ようです</span> = <span class="jp">ゆめみたいです</span> = cứ như mơ vậy.',
+      ],
+      tip: 'Khi không chắc, người Nhật thích nói mềm bằng <span class="jp">〜みたい</span> thay vì khẳng định chắc nịch. Lỡ đi nhầm đường thì cười nói <span class="jp">あ、まちがえたみたい…</span> (á, hình như mình nhầm rồi…) nghe rất dễ thương và tự nhiên đó!',
+      ex: [
+        { j: 'そとは |あめが |ふって いる ようです。', r: 'soto wa|ame ga|futte iru you desu', v: 'Hình như ngoài trời đang mưa.', k: '外は雨が降っているようです。' },
+        { j: 'たなかさんは |かぜを |ひいた ようです。', r: 'Tanaka-san wa|kaze o|hiita you desu', v: 'Hình như anh Tanaka bị cảm rồi.', k: '田中さんは風邪を引いたようです。' },
+        { j: 'この |みせは |きょう |やすみの ようです。', r: 'kono|mise wa|kyou|yasumi no you desu', v: 'Hình như hôm nay quán này nghỉ.', k: 'この店は今日休みのようです。' },
+        { j: 'こどもたちは |ねむい ようです。', r: 'kodomotachi wa|nemui you desu', v: 'Hình như bọn trẻ buồn ngủ rồi.', k: '子供たちは眠いようです。' },
+        { j: 'あたらしい |せんせいは |とても |しんせつな ようです。', r: 'atarashii|sensei wa|totemo|shinsetsu na you desu', v: 'Hình như thầy giáo mới rất tốt bụng.', k: '新しい先生はとても親切なようです。' },
+        { j: 'かぎが |ない。|どこかで |おとしたみたい。', r: 'kagi ga|nai.|dokoka de|otoshita mitai', v: 'Không thấy chìa khoá đâu. Hình như mình đánh rơi ở đâu rồi.', k: '鍵がない。どこかで落としたみたい。' },
+        { j: 'あの |ふたりは |きょうだいみたいです。', r: 'ano|futari wa|kyoudai mitai desu', v: 'Hai người kia hình như là anh em.', k: 'あの二人は兄弟みたいです。' },
+        { j: 'この |ドラマは |にんきが |あるみたいです。', r: 'kono|dorama wa|ninki ga|aru mitai desu', v: 'Hình như bộ phim truyền hình này được nhiều người thích lắm.', k: 'このドラマは人気があるみたいです。' },
+        { j: 'やまださんは |さかなが |きらいみたいです。', r: 'Yamada-san wa|sakana ga|kirai mitai desu', v: 'Hình như bạn Yamada không thích cá.', k: '山田さんは魚が嫌いみたいです。' },
+        { j: 'まるで |ゆめの ようです。', r: 'marude|yume no you desu', v: 'Cứ như là mơ vậy.', k: 'まるで夢のようです。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['ふって いるの ようです。', 'ふって いるな ようです。'], why: 'Động từ ở thể thông thường gắn thẳng <b class="jp">ようです</b>: <span class="jp">ふって いる ようです</span>. Không thêm の hay な.' },
+        { ex: 2, tok: 3, wrong: ['やすみ ようです。', 'やすみな ようです。'], why: 'Danh từ + <b class="jp">の</b> + ようです: <b class="jp">やすみの ようです</b>.' },
+        { ex: 4, tok: 3, wrong: ['しんせつ ようです。', 'しんせつの ようです。'], why: 'Tính từ な giữ <b class="jp">な</b>: <b class="jp">しんせつな ようです</b>.' },
+        { ex: 6, tok: 2, wrong: ['きょうだいの みたいです。', 'きょうだいな みたいです。'], why: 'Với <b class="jp">みたいです</b>, danh từ gắn thẳng, không cần の: <b class="jp">きょうだいみたいです</b>.' },
+        { ex: 8, tok: 2, wrong: ['きらいな みたいです。', 'きらいの みたいです。'], why: 'Tính từ な + みたいです cũng gắn thẳng, bỏ な: <b class="jp">きらいみたいです</b>. (Nếu dùng ようです thì mới giữ な: <span class="jp">きらいな ようです</span>.)' },
+      ],
+      talk: [
+        { sit: 'Bạn nghe tiếng lộp độp ngoài cửa sổ nhưng chưa nhìn ra. Bạn nói: hình như ngoài trời đang mưa.', a: 0, wrong: [['そとは あめが ふって いるの ようです。', 'soto wa ame ga futte iru no you desu.'], ['そとは あめが ふって いました。', 'soto wa ame ga futte imashita.']] },
+        { q: 'たなかさんは きょう どう しましたか。', qr: 'Tanaka-san wa kyou dou shimashita ka?', qv: 'Hôm nay anh Tanaka bị sao vậy? — Bạn thấy anh ấy ho suốt, bạn đoán: hình như bị cảm rồi.', a: 1, wrong: [['たなかさんは かぜを ひいたな ようです。', 'Tanaka-san wa kaze o hiita na you desu.'], ['たなかさんは かぜを ひきましょう。', 'Tanaka-san wa kaze o hikimashou.']] },
+        { sit: 'Đến trước quán thấy cửa đóng, đèn tắt. Bạn nói với bạn đi cùng: hình như hôm nay quán nghỉ.', a: 2, wrong: [['この みせは きょう やすみ ようです。', 'kono mise wa kyou yasumi you desu.'], ['この みせは きょう やすみな ようです。', 'kono mise wa kyou yasumi na you desu.']] },
+        { sit: 'Bạn thấy Yamada lần nào cũng để thừa món cá. Bạn nói nhỏ với bạn khác: hình như Yamada không thích cá.', a: 8, wrong: [['やまださんは さかなが きらいな みたいです。', 'Yamada-san wa sakana ga kirai na mitai desu.'], ['やまださんは さかなが きらいの みたいです。', 'Yamada-san wa sakana ga kirai no mitai desu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106'],
   });
 })(window.SJ);

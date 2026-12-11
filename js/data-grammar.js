@@ -34,7 +34,7 @@ window.SJ = window.SJ || {};
       desc: 'Nói ý kiến, khi… thì…, dự định, phỏng đoán, trông có vẻ — nối nhiều ý thành câu dài.',
       lessons: ['g60', 'g78', 'g85', 'g87', 'g88'] },
     { id: 'b10', jlpt: 'N4', icon: 'gradcap', title: 'Nâng cao', jp: 'もっと じょうずに',
-      desc: 'Nếu… thì, dù… vẫn, thể khả năng, thể ý chí, lỡ… mất rồi, cho & nhận, điều kiện ば・なら, làm sẵn ておく.',
-      lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105'] },
+      desc: 'Nếu… thì, dù… vẫn, thể khả năng, thể ý chí, lỡ… mất rồi, cho & nhận, điều kiện ば・なら, làm sẵn ておく, nghe nói そうです, hình như ようです・みたいです.',
+      lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106'] },
   ];
 })(window.SJ);
