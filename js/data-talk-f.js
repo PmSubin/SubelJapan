@@ -6,6 +6,7 @@
  *  - g95: Lỡ… mất rồi 〜て しまいました
  *  - g96: Cho & nhận あげます・くれます・もらいます
  *  - g103: Nếu… thì… (điều kiện) 〜ば・〜なら
+ *  - g104: Làm sẵn trước 〜て おきます
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -269,10 +270,47 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn động viên bạn học: luyện tập mỗi ngày thì sẽ giỏi lên.', a: 1, wrong: [['まいにち れんしゅうするば、じょうずに なります。', 'mainichi renshuu suruba, jouzu ni narimasu.'], ['まいにち れんしゅうすれば、じょうずに なりました。', 'mainichi renshuu sureba, jouzu ni narimashita.']] },
       ],
     },
+    g104: {
+      title: 'Làm sẵn trước', jp: '〜て おきます', icon: 'suitcase',
+      goal: 'Nói "làm sẵn trước để chuẩn bị" (đặt khách sạn trước, mua sẵn bia) và "cứ để nguyên như vậy" (cứ để cửa sổ mở) bằng 〜て おきます',
+      pattern: { parts: [['Động từ thể て', 'v'], ['おきます', 'p', 'okimasu'], ['Làm sẵn / để nguyên', 'n']], mean: 'Làm … sẵn (trước)' },
+      points: [
+        'Cách tạo: <b>thể て + おきます</b>. <span class="jp">かって → かって <b>おきます</b></span>, <span class="jp">よんで → よんで <b>おきます</b></span>, <span class="jp">よやくして → よやくして <b>おきます</b></span>.',
+        'Nghĩa 1 — <b>làm sẵn để chuẩn bị</b> cho việc sắp tới: <span class="jp">りょこうの まえに、ホテルを よやくして おきます</span> = trước chuyến đi, mình đặt khách sạn sẵn.',
+        'Nghĩa 2 — <b>cứ để nguyên trạng thái đó</b>: <span class="jp">まどを あけて おいて ください</span> = cứ để cửa sổ mở nhé. <span class="jp">その ままに して おいて ください</span> = cứ để nguyên như thế nhé.',
+        '<b class="jp">おきます</b> chia như động từ bình thường: <span class="jp">おきました</span> (đã làm sẵn), <span class="jp">おきましょう</span> (cùng làm sẵn nhé), <span class="jp">おいて ください</span> (hãy làm sẵn / cứ để vậy) — chú ý <span class="jp">おく → <b>おいて</b></span>.',
+      ],
+      tip: 'Nói chuyện thân mật, người Nhật hay rút gọn <span class="jp">〜て おく</span> thành <span class="jp">〜とく</span>: <span class="jp">かって おく → かっとく</span> (để mình mua sẵn cho). Nghe thấy "とく" thì nhớ là "làm sẵn" nha!',
+      ex: [
+        { j: 'りょこうの まえに、|ホテルを |よやくして おきます。', r: 'ryokou no mae ni,|hoteru o|yoyaku shite okimasu', v: 'Trước chuyến đi, mình đặt khách sạn sẵn.', k: '旅行の前に、ホテルを予約しておきます。' },
+        { j: 'パーティーの まえに、|ビールを |かって おきます。', r: 'paatii no mae ni,|biiru o|katte okimasu', v: 'Trước buổi tiệc, mình mua sẵn bia.', k: 'パーティーの前に、ビールを買っておきます。' },
+        { j: 'じゅぎょうの まえに、|きょうかしょを |よんで おきます。', r: 'jugyou no mae ni,|kyoukasho o|yonde okimasu', v: 'Trước giờ học, mình đọc trước sách giáo khoa.', k: '授業の前に、教科書を読んでおきます。' },
+        { j: 'あした |テストが |あるから、|たんごを |おぼえて おきます。', r: 'ashita|tesuto ga|aru kara,|tango o|oboete okimasu', v: 'Mai có bài kiểm tra nên mình học thuộc từ trước.', k: '明日テストがあるから、単語を覚えておきます。' },
+        { j: 'あついから、|まどを |あけて おいて ください。', r: 'atsui kara,|mado o|akete oite kudasai', v: 'Nóng quá, cứ để cửa sổ mở nhé.', k: '暑いから、窓を開けておいてください。' },
+        { j: 'はさみを |つかったら、|ひきだしに |もどして おいて ください。', r: 'hasami o|tsukattara,|hikidashi ni|modoshite oite kudasai', v: 'Dùng kéo xong thì cất lại vào ngăn kéo nhé.', k: 'はさみを使ったら、引き出しに戻しておいてください。' },
+        { j: 'しりょうは |わたしが |コピーして おきます。', r: 'shiryou wa|watashi ga|kopii shite okimasu', v: 'Tài liệu thì để mình photo sẵn cho.', k: '資料は私がコピーしておきます。' },
+        { j: 'しゅっぱつの まえに、|ちずを |しらべて おきました。', r: 'shuppatsu no mae ni,|chizu o|shirabete okimashita', v: 'Trước khi xuất phát, mình đã xem bản đồ sẵn rồi.', k: '出発の前に、地図を調べておきました。' },
+        { j: 'その ままに |して おいて ください。', r: 'sono mama ni|shite oite kudasai', v: 'Cứ để nguyên như thế nhé.', k: 'そのままにしておいてください。' },
+        { j: 'おきゃくさんが |くるから、|へやを |そうじして おきましょう。', r: 'okyakusan ga|kuru kara,|heya o|souji shite okimashou', v: 'Khách sắp đến, mình dọn phòng sẵn đi.', k: 'お客さんが来るから、部屋を掃除しておきましょう。' },
+      ],
+      fill: [
+        { ex: 1, tok: 2, wrong: ['かいて おきます。', 'かう おきます。'], why: '<span class="jp">かいます</span> (mua) có thể て là <span class="jp">かって</span> → <b class="jp">かって おきます</b>. (かいて là "viết".)' },
+        { ex: 2, tok: 2, wrong: ['よみて おきます。', 'よむ おきます。'], why: '<span class="jp">よみます</span> → thể て <span class="jp">よんで</span> → <b class="jp">よんで おきます</b>. おきます luôn đi sau thể て.' },
+        { ex: 4, tok: 2, wrong: ['あけて おきて ください。', 'あけて おって ください。'], why: '<span class="jp">おく</span> có thể て là <b class="jp">おいて</b> (く → いて), nên nói <span class="jp">あけて おいて ください</span>.' },
+        { ex: 3, tok: 4, wrong: ['おぼえで おきます。', 'おぼえって おきます。'], why: '<span class="jp">おぼえます</span> là động từ nhóm 2: bỏ ます thêm て → <b class="jp">おぼえて おきます</b>.' },
+        { ex: 9, tok: 3, wrong: ['そうじする おきましょう。', 'そうじしって おきましょう。'], why: '<span class="jp">そうじします</span> → thể て <span class="jp">そうじして</span> → <b class="jp">そうじして おきましょう</b>.' },
+      ],
+      talk: [
+        { q: 'あした テストですね。きょうは なにを しますか。', qr: 'ashita tesuto desu ne. kyou wa nani o shimasu ka?', qv: 'Mai thi rồi nhỉ. Hôm nay bạn làm gì? — Bạn trả lời: học thuộc từ trước.', a: 3, wrong: [['あした テストが あるから、たんごを おぼえる おきます。', 'ashita tesuto ga aru kara, tango o oboeru okimasu.'], ['あした テストが あるから、たんごを おぼえて おきて ください。', 'ashita tesuto ga aru kara, tango o oboete okite kudasai.']] },
+        { sit: 'Phòng nóng quá. Bạn dặn người ra sau: cứ để cửa sổ mở nhé.', a: 4, wrong: [['あついから、まどを あけて おきて ください。', 'atsui kara, mado o akete okite kudasai.'], ['あついから、まどを しめて おいて ください。', 'atsui kara, mado o shimete oite kudasai.']] },
+        { sit: 'Sắp có tiệc. Bạn nói: trước buổi tiệc mình sẽ mua sẵn bia.', a: 1, wrong: [['パーティーの まえに、ビールを かいて おきます。', 'paatii no mae ni, biiru o kaite okimasu.'], ['パーティーの あとで、ビールを かって おきます。', 'paatii no ato de, biiru o katte okimasu.']] },
+        { sit: 'Khách sắp đến nhà. Bạn rủ em: mình dọn phòng sẵn đi.', a: 9, wrong: [['おきゃくさんが くるから、へやを そうじする おきましょう。', 'okyakusan ga kuru kara, heya o souji suru okimashou.'], ['おきゃくさんが きたから、へやを そうじして おきましょう。', 'okyakusan ga kita kara, heya o souji shite okimashou.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104'],
   });
 })(window.SJ);
