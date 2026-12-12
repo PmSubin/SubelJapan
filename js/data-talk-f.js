@@ -11,6 +11,7 @@
  *  - g106: Hình như… 〜ようです・〜みたいです
  *  - g107: Vậy mà… 〜のに
  *  - g108: Vừa… lại còn… 〜し、〜し
+ *  - g109: Bị… / được… 〜られます (thể bị động)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -459,10 +460,47 @@ window.SJ = window.SJ || {};
         { sit: 'Đã gần nửa đêm, bạn rủ bạn thân cùng về:', a: 8, wrong: [['もう おそいだし、そろそろ かえろう。', 'mou osoi da shi, sorosoro kaerou.'], ['もう おそいのに、そろそろ かえろう。', 'mou osoi noni, sorosoro kaerou.']] },
       ],
     },
+    g109: {
+      title: 'Bị… / được…', jp: '〜られます', icon: 'teacher',
+      goal: 'Kể chuyện mình bị ai đó làm gì (hoặc được làm gì) bằng thể bị động: được thầy khen, bị mẹ mắng, bị giẫm vào chân, bị mắc mưa',
+      pattern: { parts: [['Mình / người chịu', 'n'], ['は', 'p', 'wa'], ['Người làm', 'n'], ['に', 'p', 'ni'], ['Động từ thể bị động', 'v']], mean: '… bị / được (ai đó) …' },
+      points: [
+        'Thể bị động kể việc <b>từ phía người chịu</b>: <span class="jp">せんせいが わたしを ほめました</span> (thầy khen mình) → <span class="jp">わたしは せんせい<b>に</b> ほめ<b>られました</b></span> (mình được thầy khen). Người làm việc đó đi với trợ từ <b class="jp">に</b>.',
+        '<b>Nhóm 1</b>: đổi âm "i" trước ます sang hàng "a" rồi thêm <b class="jp">れます</b>: <span class="jp">よ<b>み</b>ます → よ<b>ま</b>れます</span>, <span class="jp">よ<b>び</b>ます → よ<b>ば</b>れます</span>, <span class="jp">しか<b>り</b>ます → しか<b>ら</b>れます</span>, <span class="jp">ふ<b>み</b>ます → ふ<b>ま</b>れます</span>. Đuôi い thì đổi thành <b class="jp">わ</b>: <span class="jp">いいます → い<b>わ</b>れます</span>, <span class="jp">わらいます → わら<b>わ</b>れます</span>.',
+        '<b>Nhóm 2</b>: bỏ ます thêm <b class="jp">られます</b>: <span class="jp">ほめます → ほめ<b>られます</b></span>, <span class="jp">たべます → たべ<b>られます</b></span> (trùng hình dạng với thể khả năng, nhìn trợ từ <span class="jp">に</span> và ngữ cảnh để phân biệt). <b>Nhóm 3</b>: <span class="jp">します → <b>されます</b></span>, <span class="jp">きます → <b>こられます</b></span>.',
+        '<b>Bị động vào đồ của mình</b>: đồ vật giữ trợ từ <b class="jp">を</b>, người chịu là mình: <span class="jp">わたしは あし<b>を</b> ふまれました</span> (mình bị giẫm vào chân), không nói <span class="jp">わたしの あしは ふまれました</span>. Còn <span class="jp">あめに ふられました</span> = bị mắc mưa, ý là "khổ ghê". Câu chung chung: <span class="jp">この ほんは せかいじゅうで よまれて います</span> = sách này được đọc khắp thế giới.',
+      ],
+      tip: 'Tiếng Việt chia ra "được" (việc tốt) và "bị" (việc xấu), còn tiếng Nhật chỉ có một thể bị động cho cả hai: <span class="jp">ほめられました</span> là <b>được</b> khen, <span class="jp">しかられました</span> là <b>bị</b> mắng. Đoán theo nghĩa của động từ là ra ngay!',
+      ex: [
+        { j: 'わたしは |せんせいに |ほめられました。', r: 'watashi wa|sensei ni|homeraremashita', v: 'Mình được thầy khen.', k: '私は先生に褒められました。' },
+        { j: 'おとうとは |ははに |しかられました。', r: 'otouto wa|haha ni|shikararemashita', v: 'Em trai mình bị mẹ mắng.', k: '弟は母に叱られました。' },
+        { j: 'でんしゃで |あしを |ふまれました。', r: 'densha de|ashi o|fumaremashita', v: 'Mình bị giẫm vào chân trên tàu điện.', k: '電車で足を踏まれました。' },
+        { j: 'どろぼうに |さいふを |とられました。', r: 'dorobou ni|saifu o|toraremashita', v: 'Mình bị trộm lấy mất ví.', k: '泥棒に財布を取られました。' },
+        { j: 'かえりに |あめに |ふられました。', r: 'kaeri ni|ame ni|furaremashita', v: 'Trên đường về mình bị mắc mưa.', k: '帰りに雨に降られました。' },
+        { j: 'ともだちに |パーティーに |よばれました。', r: 'tomodachi ni|paatii ni|yobaremashita', v: 'Mình được bạn mời đi dự tiệc.', k: '友達にパーティーに呼ばれました。' },
+        { j: 'いもうとに |ケーキを |たべられました。', r: 'imouto ni|keeki o|taberaremashita', v: 'Bánh kem của mình bị em gái ăn mất rồi.', k: '妹にケーキを食べられました。' },
+        { j: 'この |ほんは |せかいじゅうで |よまれて います。', r: 'kono|hon wa|sekaijuu de|yomarete imasu', v: 'Cuốn sách này được đọc khắp thế giới.', k: 'この本は世界中で読まれています。' },
+        { j: 'おとうとに |パソコンを |こわされました。', r: 'otouto ni|pasokon o|kowasaremashita', v: 'Mình bị em trai làm hỏng máy tính.', k: '弟にパソコンを壊されました。' },
+        { j: 'みんなに |わらわれました。', r: 'minna ni|warawaremashita', v: 'Mình bị mọi người cười cho.', k: 'みんなに笑われました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['ほめました。', 'ほめさせました。'], why: 'Nhóm 2: bỏ ます thêm られます: <span class="jp">ほめます → <b>ほめられます</b></span>. <span class="jp">ほめました</span> là mình đi khen người khác.' },
+        { ex: 2, tok: 2, wrong: ['ふみられました。', 'ふまりました。'], why: 'Nhóm 1: đổi "mi" sang "ma" rồi thêm れます: <span class="jp">ふみます → <b>ふまれます</b></span>.' },
+        { ex: 3, tok: 0, wrong: ['どろぼうが ', 'どろぼうを '], why: 'Trong câu bị động, người gây ra việc đi với <b class="jp">に</b>: <span class="jp">どろぼう<b>に</b></span> = bởi tên trộm.' },
+        { ex: 5, tok: 2, wrong: ['よびられました。', 'よばせました。'], why: 'Nhóm 1: <span class="jp">よ<b>び</b>ます → よ<b>ば</b>れます</span> (bi → ba). <span class="jp">よばせました</span> là thể sai khiến, nghĩa khác hẳn.' },
+        { ex: 9, tok: 1, wrong: ['わらいられました。', 'わらられました。'], why: 'Đuôi い đổi thành <b class="jp">わ</b> chứ không phải あ: <span class="jp">わらいます → <b>わらわれます</b></span>.' },
+      ],
+      talk: [
+        { sit: 'Bài kiểm tra được điểm cao, bạn khoe với mẹ: hôm nay con được thầy khen!', a: 0, wrong: [['わたしは せんせいを ほめられました。', 'watashi wa sensei o homeraremashita.'], ['わたしは せんせいに ほめました。', 'watashi wa sensei ni homemashita.']] },
+        { q: 'どう したんですか。', qr: 'dou shita n desu ka?', qv: 'Có chuyện gì vậy? — Bạn kể: mình bị trộm lấy mất ví.', a: 3, wrong: [['どろぼうが さいふを とられました。', 'dorobou ga saifu o toraremashita.'], ['どろぼうに さいふを とりました。', 'dorobou ni saifu o torimashita.']] },
+        { sit: 'Bạn về nhà ướt sũng. Bạn giải thích với bạn cùng phòng: trên đường về bị mắc mưa.', a: 4, wrong: [['かえりに あめが ふられました。', 'kaeri ni ame ga furaremashita.'], ['かえりに あめに ふりました。', 'kaeri ni ame ni furimashita.']] },
+        { sit: 'Bánh kem để trong tủ lạnh đã biến mất. Bạn mếu máo kể với bạn thân:', a: 6, wrong: [['いもうとに ケーキを たべました。', 'imouto ni keeki o tabemashita.'], ['いもうとを ケーキに たべられました。', 'imouto o keeki ni taberaremashita.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109'],
   });
 })(window.SJ);
