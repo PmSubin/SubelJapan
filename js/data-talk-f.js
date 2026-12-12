@@ -9,6 +9,7 @@
  *  - g104: Làm sẵn trước 〜て おきます
  *  - g105: Nghe nói là… 〜そうです (truyền đạt lại)
  *  - g106: Hình như… 〜ようです・〜みたいです
+ *  - g107: Vậy mà… 〜のに
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -383,10 +384,47 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn thấy Yamada lần nào cũng để thừa món cá. Bạn nói nhỏ với bạn khác: hình như Yamada không thích cá.', a: 8, wrong: [['やまださんは さかなが きらいな みたいです。', 'Yamada-san wa sakana ga kirai na mitai desu.'], ['やまださんは さかなが きらいの みたいです。', 'Yamada-san wa sakana ga kirai no mitai desu.']] },
       ],
     },
+    g107: {
+      title: 'Vậy mà…', jp: '〜のに', icon: 'umbrella',
+      goal: 'Nói chuyện xảy ra trái với mong đợi, kèm cảm giác tiếc, bực hay ngạc nhiên bằng 〜のに: đã học chăm vậy mà vẫn trượt',
+      pattern: { parts: [['Câu ở thể thông thường', 'v'], ['のに、', 'p', 'noni'], ['Kết quả trái mong đợi', 'v']], mean: '… vậy mà / thế mà …' },
+      points: [
+        '<b class="jp">〜のに</b> = <b>vậy mà…, thế mà…</b>: vế sau xảy ra <b>trái</b> với điều mình chờ đợi từ vế trước, và người nói thấy tiếc, bực hoặc bất ngờ. <span class="jp">べんきょうした<b>のに</b>、テストに おちました</span> = đã học rồi vậy mà vẫn trượt.',
+        'Cách nối: động từ và tính từ い ở thể thông thường gắn thẳng のに (<span class="jp">きた<b>のに</b></span>, <span class="jp">たかい<b>のに</b></span>). Tính từ な và danh từ ở hiện tại thêm <b class="jp">な</b> (<span class="jp">しずか<b>な</b>のに</span>, <span class="jp">にちようび<b>な</b>のに</span>), ở quá khứ thì dùng <b class="jp">だった</b> (<span class="jp">ひま<b>だった</b>のに</span>).',
+        'So với <span class="jp">〜ても</span> (bài «Dù… vẫn…»): <span class="jp">ても</span> hay dùng cho giả định "dù có… thì cũng…", còn <span class="jp">のに</span> nói về chuyện <b>đã thật sự xảy ra</b> và có cảm xúc. Vì vậy vế sau của のに <b>không</b> dùng để rủ rê, nhờ vả hay nói ý định (không nói <span class="jp">あめなのに、いきましょう</span>).',
+        'Đừng nhầm với <span class="jp">〜から</span> / <span class="jp">〜ので</span> (vì… nên…): <span class="jp">やくそくした<b>ので</b></span> = vì đã hứa nên…, còn <span class="jp">やくそくした<b>のに</b></span> = đã hứa vậy mà…',
+      ],
+      tip: 'Người Nhật hay nói <span class="jp">せっかく 〜のに</span> (đã cất công… vậy mà) và nhiều khi bỏ lửng vế sau để than nhẹ: <span class="jp">せっかく つくったのに…</span> (mình đã cất công nấu mà…). Nghe "のに…" kéo dài ở cuối câu là biết người ta đang tiếc đó!',
+      ex: [
+        { j: 'いっしょうけんめい |べんきょうしたのに、|テストに |おちました。', r: 'isshoukenmei|benkyou shita noni,|tesuto ni|ochimashita', v: 'Đã học rất chăm vậy mà vẫn trượt bài kiểm tra.', k: '一生懸命勉強したのに、テストに落ちました。' },
+        { j: 'かさを |もって きたのに、|あめが |ふりませんでした。', r: 'kasa o|motte kita noni,|ame ga|furimasen deshita', v: 'Mang ô theo rồi vậy mà trời lại không mưa.', k: '傘を持ってきたのに、雨が降りませんでした。' },
+        { j: 'この |くつは |たかいのに、|すぐ |こわれました。', r: 'kono|kutsu wa|takai noni,|sugu|kowaremashita', v: 'Đôi giày này đắt vậy mà hỏng ngay.', k: 'この靴は高いのに、すぐ壊れました。' },
+        { j: 'にちようびなのに、|かいしゃへ |いきます。', r: 'nichiyoubi na noni,|kaisha e|ikimasu', v: 'Chủ nhật vậy mà mình vẫn đi làm.', k: '日曜日なのに、会社へ行きます。' },
+        { j: 'へやは |しずかなのに、|ぜんぜん |ねられません。', r: 'heya wa|shizuka na noni,|zenzen|neraremasen', v: 'Phòng yên tĩnh vậy mà mình chẳng ngủ được chút nào.', k: '部屋は静かなのに、全然寝られません。' },
+        { j: 'やくそくしたのに、|かれは |きませんでした。', r: 'yakusoku shita noni,|kare wa|kimasen deshita', v: 'Đã hứa rồi vậy mà anh ấy không đến.', k: '約束したのに、彼は来ませんでした。' },
+        { j: 'くすりを |のんだのに、|まだ |ねつが |さがりません。', r: 'kusuri o|nonda noni,|mada|netsu ga|sagarimasen', v: 'Uống thuốc rồi vậy mà vẫn chưa hạ sốt.', k: '薬を飲んだのに、まだ熱が下がりません。' },
+        { j: 'もう |じゅうにじなのに、|おとうとは |まだ |おきて います。', r: 'mou|juuniji na noni,|otouto wa|mada|okite imasu', v: 'Đã 12 giờ đêm rồi vậy mà em trai vẫn còn thức.', k: 'もう十二時なのに、弟はまだ起きています。' },
+        { j: 'きのうは |ひまだったのに、|なにも |しませんでした。', r: 'kinou wa|hima datta noni,|nani mo|shimasen deshita', v: 'Hôm qua rảnh vậy mà chẳng làm gì cả.', k: '昨日は暇だったのに、何もしませんでした。' },
+        { j: 'せっかく |ケーキを |つくったのに、|だれも |たべませんでした。', r: 'sekkaku|keeki o|tsukutta noni,|dare mo|tabemasen deshita', v: 'Mình đã cất công làm bánh vậy mà chẳng ai ăn.', k: 'せっかくケーキを作ったのに、誰も食べませんでした。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['べんきょうしたなのに、', 'べんきょうしてのに、'], why: 'Động từ thể た gắn thẳng <b class="jp">のに</b>: <b class="jp">べんきょうしたのに</b>. Không thêm な, không dùng thể て.' },
+        { ex: 2, tok: 2, wrong: ['たかいなのに、', 'たかくのに、'], why: 'Tính từ い giữ nguyên rồi gắn のに: <b class="jp">たかいのに</b>. Chỉ tính từ な và danh từ mới thêm な.' },
+        { ex: 3, tok: 0, wrong: ['にちようびのに、', 'にちようびだのに、'], why: 'Danh từ ở hiện tại phải thêm <b class="jp">な</b>: <b class="jp">にちようびなのに</b>.' },
+        { ex: 4, tok: 1, wrong: ['しずかのに、', 'しずかだのに、'], why: 'Tính từ な giữ <b class="jp">な</b>: <b class="jp">しずかなのに</b>.' },
+        { ex: 8, tok: 1, wrong: ['ひまかったのに、', 'ひまだったなのに、'], why: 'Quá khứ của tính từ な là <b class="jp">だった</b>: <span class="jp">ひま → ひまだった</span> → <b class="jp">ひまだったのに</b>. Không thêm な nữa.' },
+      ],
+      talk: [
+        { q: 'テストは どうでしたか。', qr: 'tesuto wa dou deshita ka?', qv: 'Bài kiểm tra thế nào? — Bạn trả lời: đã học rất chăm vậy mà vẫn trượt.', a: 0, wrong: [['いっしょうけんめい べんきょうしたから、テストに おちました。', 'isshoukenmei benkyou shita kara, tesuto ni ochimashita.'], ['いっしょうけんめい べんきょうしたなのに、テストに おちました。', 'isshoukenmei benkyou shita na noni, tesuto ni ochimashita.']] },
+        { sit: 'Sáng nay bạn mang ô theo, nhưng cả ngày trời nắng. Bạn than:', a: 1, wrong: [['かさを もって きたから、あめが ふりませんでした。', 'kasa o motte kita kara, ame ga furimasen deshita.'], ['かさを もって こないのに、あめが ふりませんでした。', 'kasa o motte konai noni, ame ga furimasen deshita.']] },
+        { sit: 'Hôm nay là chủ nhật nhưng bạn vẫn phải lên công ty. Bạn than với bạn thân:', a: 3, wrong: [['にちようびのに、かいしゃへ いきます。', 'nichiyoubi noni, kaisha e ikimasu.'], ['にちようびだから、かいしゃへ いきます。', 'nichiyoubi da kara, kaisha e ikimasu.']] },
+        { sit: 'Bạn của bạn đã hứa đi xem phim cùng, nhưng rồi không đến. Bạn kể lại:', a: 5, wrong: [['やくそくしたので、かれは きませんでした。', 'yakusoku shita node, kare wa kimasen deshita.'], ['やくそくしたのに、かれは きました。', 'yakusoku shita noni, kare wa kimashita.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107'],
   });
 })(window.SJ);
