@@ -10,6 +10,7 @@
  *  - g105: Nghe nói là… 〜そうです (truyền đạt lại)
  *  - g106: Hình như… 〜ようです・〜みたいです
  *  - g107: Vậy mà… 〜のに
+ *  - g108: Vừa… lại còn… 〜し、〜し
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -421,10 +422,47 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn của bạn đã hứa đi xem phim cùng, nhưng rồi không đến. Bạn kể lại:', a: 5, wrong: [['やくそくしたので、かれは きませんでした。', 'yakusoku shita node, kare wa kimasen deshita.'], ['やくそくしたのに、かれは きました。', 'yakusoku shita noni, kare wa kimashita.']] },
       ],
     },
+    g108: {
+      title: 'Vừa… lại còn…', jp: '〜し、〜し', icon: 'note',
+      goal: 'Kể ra một vài lý do hay đặc điểm cộng dồn lại bằng 〜し: quán này vừa rẻ lại vừa ngon nên mình hay đến',
+      pattern: { parts: [['Lý do 1 (thể thông thường)', 'v'], ['し、', 'p', 'shi'], ['Lý do 2', 'v'], ['し、', 'p', 'shi'], ['Kết luận', 'v']], mean: 'Vừa … lại còn … (nên …)' },
+      points: [
+        '<b class="jp">〜し</b> dùng để <b>kể ra nhiều lý do hoặc đặc điểm</b>, kiểu "vừa… lại còn…, …nữa". <span class="jp">やすい<b>し</b>、おいしい<b>し</b>、よく きます</span> = vừa rẻ lại vừa ngon, nên mình hay đến.',
+        'Cách nối: động từ và tính từ い ở thể thông thường gắn thẳng し (<span class="jp">ある<b>し</b></span>, <span class="jp">いった<b>し</b></span>, <span class="jp">やすい<b>し</b></span>). Tính từ な và danh từ thêm <b class="jp">だ</b> (<span class="jp">しずか<b>だ</b>し</span>, <span class="jp">あめ<b>だ</b>し</span>). Quá khứ thì dùng <b class="jp">だった</b> / <b class="jp">かった</b>.',
+        'Hay đi cùng <b class="jp">も</b> để nhấn mạnh "cái này cũng…, cái kia cũng…": <span class="jp">おかね<b>も</b> ないし、じかん<b>も</b> ないし</span>. Các lý do phải <b>cùng chiều</b>: cùng tốt hoặc cùng xấu.',
+        'Chỉ nói <b>một</b> lý do với <span class="jp">〜し</span> cũng được: nghe mềm hơn <span class="jp">から</span>, như ngầm bảo "còn lý do khác nữa". <span class="jp">もう おそい<b>し</b>、かえろう</span> = cũng muộn rồi, về thôi. Khác <span class="jp">〜くて・〜で</span> (bài «Người thế nào?») chỉ nối tính từ, <span class="jp">し</span> nhấn mạnh việc cộng dồn lý do.',
+      ],
+      tip: 'Khi muốn từ chối khéo, người Nhật hay đưa lý do bằng <span class="jp">〜し</span> rồi bỏ lửng: <span class="jp">きょうは ちょっと… あしたも はやいし…</span> (hôm nay thì hơi… mai mình còn phải dậy sớm nữa…). Nghe nhẹ nhàng mà người kia vẫn hiểu ngay!',
+      ex: [
+        { j: 'この |みせは |やすいし、|おいしいし、|よく |きます。', r: 'kono|mise wa|yasui shi,|oishii shi,|yoku|kimasu', v: 'Quán này vừa rẻ lại vừa ngon, nên mình hay đến.', k: 'この店は安いし、おいしいし、よく来ます。' },
+        { j: 'この |アパートは |ひろいし、|えきにも |ちかいです。', r: 'kono|apaato wa|hiroi shi,|eki ni mo|chikai desu', v: 'Căn hộ này vừa rộng, lại còn gần ga nữa.', k: 'このアパートは広いし、駅にも近いです。' },
+        { j: 'やまださんは |しんせつだし、|おもしろいし、|みんなに |にんきが あります。', r: 'Yamada-san wa|shinsetsu da shi,|omoshiroi shi,|minna ni|ninki ga arimasu', v: 'Bạn Yamada vừa tốt bụng lại vui tính, nên được mọi người quý lắm.', k: '山田さんは親切だし、面白いし、みんなに人気があります。' },
+        { j: 'きょうは |あめだし、|さむいし、|どこへも |いきません。', r: 'kyou wa|ame da shi,|samui shi,|doko e mo|ikimasen', v: 'Hôm nay trời mưa, lại còn lạnh, nên mình chẳng đi đâu cả.', k: '今日は雨だし、寒いし、どこへも行きません。' },
+        { j: 'あしたは |テストが あるし、|きょうは |はやく |ねます。', r: 'ashita wa|tesuto ga aru shi,|kyou wa|hayaku|nemasu', v: 'Mai còn có bài kiểm tra nữa, nên hôm nay mình đi ngủ sớm.', k: '明日はテストがあるし、今日は早く寝ます。' },
+        { j: 'おかねも |ないし、|じかんも |ないし、|りょこうは |むりです。', r: 'okane mo|nai shi,|jikan mo|nai shi,|ryokou wa|muri desu', v: 'Tiền cũng không có, thời gian cũng không, nên đi du lịch là không được rồi.', k: 'お金もないし、時間もないし、旅行は無理です。' },
+        { j: 'この |へやは |くらいし、|せまいし、|すきじゃ ありません。', r: 'kono|heya wa|kurai shi,|semai shi,|suki ja arimasen', v: 'Căn phòng này vừa tối lại vừa chật, mình không thích.', k: 'この部屋は暗いし、狭いし、好きじゃありません。' },
+        { j: 'きのうは |パーティーにも いったし、|えいがも みたし、|たのしかったです。', r: 'kinou wa|paatii ni mo itta shi,|eiga mo mita shi,|tanoshikatta desu', v: 'Hôm qua vừa đi dự tiệc lại còn xem phim, vui lắm.', k: '昨日はパーティーにも行ったし、映画も見たし、楽しかったです。' },
+        { j: 'もう |おそいし、|そろそろ |かえろう。', r: 'mou|osoi shi,|sorosoro|kaerou', v: 'Cũng muộn rồi, mình về thôi. (nói với bạn bè)', k: 'もう遅いし、そろそろ帰ろう。' },
+        { j: 'この |レストランは |しずかだし、|サービスも |いいです。', r: 'kono|resutoran wa|shizuka da shi,|saabisu mo|ii desu', v: 'Nhà hàng này vừa yên tĩnh, phục vụ lại tốt.', k: 'このレストランは静かだし、サービスもいいです。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['やすいだし、', 'やすくし、'], why: 'Tính từ い giữ nguyên rồi gắn し: <b class="jp">やすいし</b>. Không thêm だ.' },
+        { ex: 2, tok: 1, wrong: ['しんせつし、', 'しんせつなし、'], why: 'Tính từ な phải thêm <b class="jp">だ</b>: <b class="jp">しんせつだし</b>.' },
+        { ex: 3, tok: 1, wrong: ['あめし、', 'あめのし、'], why: 'Danh từ cũng thêm <b class="jp">だ</b>: <b class="jp">あめだし</b>.' },
+        { ex: 4, tok: 1, wrong: ['テストが あってし、', 'テストが あるだし、'], why: 'Động từ ở thể từ điển gắn thẳng し: <b class="jp">あるし</b>. Không dùng thể て, không thêm だ.' },
+        { ex: 7, tok: 2, wrong: ['えいがも みてし、', 'えいがも みただし、'], why: 'Chuyện đã qua thì dùng thể た rồi gắn し: <b class="jp">みたし</b>.' },
+      ],
+      talk: [
+        { q: 'どうして この みせに よく きますか。', qr: 'doushite kono mise ni yoku kimasu ka?', qv: 'Sao bạn hay đến quán này thế? — Bạn trả lời: vừa rẻ lại vừa ngon.', a: 0, wrong: [['この みせは やすいだし、おいしいだし、よく きます。', 'kono mise wa yasui da shi, oishii da shi, yoku kimasu.'], ['この みせは やすいし、まずいし、よく きます。', 'kono mise wa yasui shi, mazui shi, yoku kimasu.']] },
+        { sit: 'Bạn bè rủ đi du lịch, nhưng bạn vừa hết tiền vừa không có thời gian. Bạn từ chối:', a: 5, wrong: [['おかねも ないだし、じかんも ないだし、りょこうは むりです。', 'okane mo nai da shi, jikan mo nai da shi, ryokou wa muri desu.'], ['おかねも あるし、じかんも あるし、りょこうは むりです。', 'okane mo aru shi, jikan mo aru shi, ryokou wa muri desu.']] },
+        { sit: 'Bạn khen Yamada với bạn mới quen: cậu ấy vừa tốt bụng lại vui tính, ai cũng quý.', a: 2, wrong: [['やまださんは しんせつし、おもしろいし、みんなに にんきが あります。', 'Yamada-san wa shinsetsu shi, omoshiroi shi, minna ni ninki ga arimasu.'], ['やまださんは しんせつなし、おもしろいし、みんなに にんきが あります。', 'Yamada-san wa shinsetsu na shi, omoshiroi shi, minna ni ninki ga arimasu.']] },
+        { sit: 'Đã gần nửa đêm, bạn rủ bạn thân cùng về:', a: 8, wrong: [['もう おそいだし、そろそろ かえろう。', 'mou osoi da shi, sorosoro kaerou.'], ['もう おそいのに、そろそろ かえろう。', 'mou osoi noni, sorosoro kaerou.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108'],
   });
 })(window.SJ);
