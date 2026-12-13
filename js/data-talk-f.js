@@ -12,6 +12,7 @@
  *  - g107: Vậy mà… 〜のに
  *  - g108: Vừa… lại còn… 〜し、〜し
  *  - g109: Bị… / được… 〜られます (thể bị động)
+ *  - g110: Bắt… / cho… 〜させます (thể sai khiến)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -497,10 +498,47 @@ window.SJ = window.SJ || {};
         { sit: 'Bánh kem để trong tủ lạnh đã biến mất. Bạn mếu máo kể với bạn thân:', a: 6, wrong: [['いもうとに ケーキを たべました。', 'imouto ni keeki o tabemashita.'], ['いもうとを ケーキに たべられました。', 'imouto o keeki ni taberaremashita.']] },
       ],
     },
+    g110: {
+      title: 'Bắt… / cho…', jp: '〜させます', icon: 'family',
+      goal: 'Nói chuyện bắt ai đó làm gì hoặc cho phép ai đó làm gì bằng thể sai khiến: mẹ bắt mình ăn rau, cho con chơi ở công viên, xin "cho tôi nghỉ một chút"',
+      pattern: { parts: [['Người bắt / cho phép', 'n'], ['は', 'p', 'wa'], ['Người làm', 'n'], ['に / を', 'p', 'ni / o'], ['Động từ thể sai khiến', 'v']], mean: '… bắt / cho (ai đó) làm …' },
+      points: [
+        'Thể sai khiến kể việc <b>một người khiến người khác làm gì</b>: có thể là <b>bắt</b> (mẹ bắt mình ăn rau) hoặc <b>cho phép</b> (cho con chơi). <span class="jp">ははは わたし<b>に</b> やさいを たべ<b>させます</b></span> = mẹ bắt mình ăn rau.',
+        '<b>Nhóm 1</b>: đổi âm "i" trước ます sang hàng "a" rồi thêm <b class="jp">せます</b>: <span class="jp">か<b>き</b>ます → か<b>か</b>せます</span>, <span class="jp">あそ<b>び</b>ます → あそ<b>ば</b>せます</span>, <span class="jp">ま<b>ち</b>ます → ま<b>た</b>せます</span>. Đuôi い đổi thành <b class="jp">わ</b>: <span class="jp">ならいます → なら<b>わ</b>せます</span>, <span class="jp">わらいます → わら<b>わ</b>せます</span>.',
+        '<b>Nhóm 2</b>: bỏ ます thêm <b class="jp">させます</b>: <span class="jp">たべます → たべ<b>させます</b></span>. <b>Nhóm 3</b>: <span class="jp">します → <b>させます</b></span>, <span class="jp">きます → <b>こさせます</b></span>. Đừng nhầm với thể bị động (bài «Bị… / được…»): <span class="jp">たべ<b>られ</b>ます</span> là bị ăn mất, <span class="jp">たべ<b>させ</b>ます</span> là bắt ăn.',
+        'Người bị bắt làm: nếu câu đã có đồ vật đi với <span class="jp">を</span> thì người đó đi với <b class="jp">に</b> (<span class="jp">いもうと<b>に</b> へやを そうじさせました</span>). Nếu động từ không có đồ vật (あそぶ, まつ, わらう…) thì người đó đi với <b class="jp">を</b> (<span class="jp">こども<b>を</b> あそばせます</span>). Xin phép lịch sự: <b class="jp">〜させて ください</b> = cho tôi được…',
+      ],
+      tip: 'Câu quen thuộc nhất có thể sai khiến là <span class="jp">おまたせしました</span> (xin lỗi đã để bạn phải đợi), từ <span class="jp">またせます</span> = bắt ai đó đợi. Còn khi muốn xin nghỉ hay xung phong làm việc, nói <span class="jp">〜させて ください</span> là vừa khiêm tốn vừa lịch sự!',
+      ex: [
+        { j: 'ははは |わたしに |やさいを |たべさせます。', r: 'haha wa|watashi ni|yasai o|tabesasemasu', v: 'Mẹ bắt mình ăn rau.', k: '母は私に野菜を食べさせます。' },
+        { j: 'せんせいは |がくせいに |さくぶんを |かかせました。', r: 'sensei wa|gakusei ni|sakubun o|kakasemashita', v: 'Cô giáo bắt học sinh viết bài văn.', k: '先生は学生に作文を書かせました。' },
+        { j: 'ははは |いもうとに |へやを |そうじさせました。', r: 'haha wa|imouto ni|heya o|souji sasemashita', v: 'Mẹ bắt em gái dọn phòng.', k: '母は妹に部屋を掃除させました。' },
+        { j: 'こどもを |こうえんで |あそばせます。', r: 'kodomo o|kouen de|asobasemasu', v: 'Mình cho con chơi ở công viên.', k: '子供を公園で遊ばせます。' },
+        { j: 'むすめに |ピアノを |ならわせて います。', r: 'musume ni|piano o|narawasete imasu', v: 'Mình cho con gái đi học piano.', k: '娘にピアノを習わせています。' },
+        { j: 'すみません、|ちょっと |やすませて ください。', r: 'sumimasen,|chotto|yasumasete kudasai', v: 'Xin lỗi, cho tôi nghỉ một chút ạ.', k: 'すみません、ちょっと休ませてください。' },
+        { j: 'その |しごと、|わたしに |やらせて ください。', r: 'sono|shigoto,|watashi ni|yarasete kudasai', v: 'Việc đó, xin hãy để tôi làm.', k: 'その仕事、私にやらせてください。' },
+        { j: 'おそく なって、|ともだちを |またせました。', r: 'osoku natte,|tomodachi o|matasemashita', v: 'Mình đến muộn, để bạn phải đợi.', k: '遅くなって、友達を待たせました。' },
+        { j: 'おとうとは |じょうだんを いって、|みんなを |わらわせました。', r: 'otouto wa|joudan o itte,|minna o|warawasemashita', v: 'Em trai nói đùa, làm mọi người bật cười.', k: '弟は冗談を言って、みんなを笑わせました。' },
+        { j: 'ぶちょうは |わたしを |おおさかへ |しゅっちょうさせました。', r: 'buchou wa|watashi o|Oosaka e|shucchou sasemashita', v: 'Trưởng phòng cử mình đi công tác Osaka.', k: '部長は私を大阪へ出張させました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['たべらせます。', 'たべられます。'], why: 'Nhóm 2: bỏ ます thêm させます: <span class="jp">たべます → <b>たべさせます</b></span>. <span class="jp">たべられます</span> là thể bị động / khả năng, nghĩa khác hẳn.' },
+        { ex: 1, tok: 3, wrong: ['かきさせました。', 'かかれました。'], why: 'Nhóm 1: đổi "ki" sang "ka" rồi thêm せます: <span class="jp">かきます → <b>かかせます</b></span>.' },
+        { ex: 3, tok: 2, wrong: ['あそびさせます。', 'あそばれます。'], why: 'Nhóm 1: <span class="jp">あそ<b>び</b>ます → あそ<b>ば</b>せます</span> (bi → ba). <span class="jp">あそばれます</span> là thể bị động.' },
+        { ex: 5, tok: 2, wrong: ['やすんで ください。', 'やすみさせて ください。'], why: 'Xin phép cho mình nghỉ thì dùng <b class="jp">やすませて ください</b>. <span class="jp">やすんで ください</span> là bảo người khác nghỉ đi.' },
+        { ex: 7, tok: 1, wrong: ['ともだちが ', 'ともだちで '], why: '<span class="jp">まつ</span> không có đồ vật đi kèm, nên người bị bắt đợi đi với <b class="jp">を</b>: <span class="jp">ともだち<b>を</b> またせました</span>.' },
+      ],
+      talk: [
+        { sit: 'Bạn bè thắc mắc sao bạn ăn nhiều rau thế. Bạn kể: mẹ bắt mình ăn rau.', a: 0, wrong: [['ははは わたしに やさいを たべられます。', 'haha wa watashi ni yasai o taberaremasu.'], ['ははは わたしを やさいに たべさせます。', 'haha wa watashi o yasai ni tabesasemasu.']] },
+        { sit: 'Đang làm việc thì bạn thấy hơi chóng mặt. Bạn xin cấp trên:', a: 5, wrong: [['すみません、ちょっと やすんで ください。', 'sumimasen, chotto yasunde kudasai.'], ['すみません、ちょっと やすまれて ください。', 'sumimasen, chotto yasumarete kudasai.']] },
+        { sit: 'Trưởng phòng đang tìm người phụ trách một việc mới. Bạn xung phong:', a: 6, wrong: [['その しごと、わたしに やられて ください。', 'sono shigoto, watashi ni yararete kudasai.'], ['その しごと、わたしが やらせます。', 'sono shigoto, watashi ga yarasemasu.']] },
+        { q: 'きのうの パーティーは どうでしたか。', qr: 'kinou no paatii wa dou deshita ka?', qv: 'Bữa tiệc hôm qua thế nào? — Bạn kể: em trai nói đùa làm mọi người bật cười.', a: 8, wrong: [['おとうとは じょうだんを いって、みんなに わらわれました。', 'otouto wa joudan o itte, minna ni warawaremashita.'], ['おとうとは じょうだんを いって、みんなを わらいました。', 'otouto wa joudan o itte, minna o waraimashita.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110'],
   });
 })(window.SJ);
