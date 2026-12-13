@@ -14,6 +14,7 @@
  *  - g109: Bị… / được… 〜られます (thể bị động)
  *  - g110: Bắt… / cho… 〜させます (thể sai khiến)
  *  - g111: Nhờ giúp & cảm ơn 〜て くれませんか・〜て もらえませんか (đào sâu làm giúp)
+ *  - g112: Để mà… 〜ために・〜ように (mục đích, なんの ために)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -574,10 +575,48 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn thân vừa giúp bạn chuyển nhà cả buổi. Bạn cảm ơn:', a: 7, wrong: [['てつだって あげて、ありがとう。', 'tetsudatte agete, arigatou.'], ['てつだって もらって、ありがとう。', 'tetsudatte moratte, arigatou.']] },
       ],
     },
+    g112: {
+      title: 'Để mà… 〜ために・〜ように', jp: '〜ために・〜ように', icon: 'target',
+      goal: 'Nói mục đích: "để…", "vì…" bằng 〜ために (việc mình chủ động làm) và 〜ように (để có thể…, để không…), hỏi なんの ために',
+      pattern: { parts: [['Mục đích (động từ thể từ điển / thể ない / thể khả năng)', 'v'], ['ために / ように', 'p', 'tame ni / you ni'], ['Việc mình làm', 'v']], mean: 'Làm … để …' },
+      points: [
+        '<b class="jp">Động từ thể từ điển + ために</b> = "để…", khi mục đích là một <b>việc mình chủ động làm</b>: <span class="jp">いえを かう <b>ために</b>、おかねを ためて います</span> = mình để dành tiền để mua nhà. Hai vế thường cùng một người làm.',
+        '<b class="jp">Danh từ + の ために</b> = "vì…, cho…": <span class="jp">かぞく<b>の ために</b> がんばります</span> = cố gắng vì gia đình, <span class="jp">けんこう<b>の ために</b></span> = vì sức khỏe. Hỏi mục đích: <b class="jp">なんの ために</b>〜ますか = làm … để làm gì?',
+        '<b class="jp">〜ように</b> = "để (cho)…", dùng khi phía trước là <b>điều mình mong xảy ra</b> chứ không tự quyết được: thể khả năng (<span class="jp">はなせる・みえる</span>) và thể ない (<span class="jp">わすれない・おくれない</span>). Ví dụ <span class="jp">わすれない <b>ように</b>、メモを します</span> = ghi chú để không quên.',
+        'Mẹo chọn: trước chỗ trống là việc "mình quyết làm" (<span class="jp">かう・はたらく・べんきょうする</span>) → <b class="jp">ために</b>. Là "có thể…" hoặc "không…" (<span class="jp">はなせる・ひかない</span>) → <b class="jp">ように</b>. Đừng nhầm với <span class="jp">〜に いきます</span> (đi để làm gì) ở bài trước: cái đó chỉ đi với いきます・きます.',
+      ],
+      tip: 'Hỏi bạn bè <span class="jp">なんの ために にほんごを べんきょうして いますか</span> là một câu làm quen rất hay. Trả lời đơn giản: <span class="jp">にほんの アニメが わかる ように</span> (để hiểu anime Nhật) hoặc <span class="jp">にほんで はたらく ために</span> (để làm việc ở Nhật).',
+      ex: [
+        { j: 'しょうらい、|にほんで |はたらく |ために、|にほんごを |べんきょうして |います。', r: 'shourai,|nihon de|hataraku|tame ni,|nihongo o|benkyou shite|imasu', v: 'Mình đang học tiếng Nhật để sau này làm việc ở Nhật.', k: '将来、日本で働くために、日本語を勉強しています。' },
+        { j: 'かぞくの |ために、|まいにち |がんばって |います。', r: 'kazoku no|tame ni,|mainichi|ganbatte|imasu', v: 'Mình cố gắng mỗi ngày vì gia đình.', k: '家族のために、毎日頑張っています。' },
+        { j: 'いえを |かう |ために、|おかねを |ためて |います。', r: 'ie o|kau|tame ni,|okane o|tamete|imasu', v: 'Mình đang để dành tiền để mua nhà.', k: '家を買うために、お金を貯めています。' },
+        { j: 'わすれない |ように、|メモを |します。', r: 'wasurenai|you ni,|memo o|shimasu', v: 'Mình ghi chú lại để không quên.', k: '忘れないように、メモをします。' },
+        { j: 'うしろの |ひとも |みえる |ように、|おおきく |かきます。', r: 'ushiro no|hito mo|mieru|you ni,|ookiku|kakimasu', v: 'Mình viết to để người ngồi phía sau cũng nhìn thấy.', k: '後ろの人も見えるように、大きく書きます。' },
+        { j: 'かぜを |ひかない |ように、|コートを |きて |いきます。', r: 'kaze o|hikanai|you ni,|kooto o|kite|ikimasu', v: 'Mình mặc áo khoác đi để không bị cảm.', k: '風邪をひかないように、コートを着て行きます。' },
+        { j: 'にほんごが |はなせる |ように、|まいにち |れんしゅうして |います。', r: 'nihongo ga|hanaseru|you ni,|mainichi|renshuu shite|imasu', v: 'Mình luyện tập mỗi ngày để có thể nói được tiếng Nhật.', k: '日本語が話せるように、毎日練習しています。' },
+        { j: 'じゅぎょうに |おくれない |ように、|はやく |おきます。', r: 'jugyou ni|okurenai|you ni,|hayaku|okimasu', v: 'Mình dậy sớm để không bị trễ giờ học.', k: '授業に遅れないように、早く起きます。' },
+        { j: 'なんの |ために |にほんごを |べんきょうして |いますか。', r: 'nan no|tame ni|nihongo o|benkyou shite|imasu ka', v: 'Bạn học tiếng Nhật để làm gì?', k: '何のために日本語を勉強していますか。' },
+        { j: 'けんこうの |ために、|まいあさ |はしって |います。', r: 'kenkou no|tame ni,|maiasa|hashitte|imasu', v: 'Mình chạy bộ mỗi sáng vì sức khỏe.', k: '健康のために、毎朝走っています。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['ように、', 'から、'], why: '<span class="jp">はたらく</span> là việc mình chủ động làm → <b class="jp">ために</b>.' },
+        { ex: 1, tok: 0, wrong: ['かぞくが ', 'かぞくを '], why: 'Danh từ đi với <b class="jp">の ために</b>: <span class="jp">かぞく<b>の</b> ために</span> = vì gia đình.' },
+        { ex: 3, tok: 1, wrong: ['ために、', 'から、'], why: 'Trước là thể ない (<span class="jp">わすれない</span>, điều mình mong không xảy ra) → <b class="jp">ように</b>.' },
+        { ex: 6, tok: 1, wrong: ['はなす ', 'はなします '], why: 'Để <b>có thể</b> nói được → thể khả năng <b class="jp">はなせる</b> + ように.' },
+        { ex: 4, tok: 3, wrong: ['ために、', 'のに、'], why: '<span class="jp">みえる</span> (nhìn thấy được) không phải việc tự quyết → <b class="jp">ように</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn bè hỏi vì sao dạo này bạn tiết kiệm thế. Bạn nói là để mua nhà:', a: 2, wrong: [['いえを かう ように、おかねを ためて います。', 'ie o kau you ni, okane o tamete imasu.'], ['いえの かう ために、おかねを ためて います。', 'ie no kau tame ni, okane o tamete imasu.']] },
+        { q: 'なんの ために にほんごを べんきょうして いますか。', qr: 'nan no tame ni nihongo o benkyou shite imasu ka?', qv: 'Bạn học tiếng Nhật để làm gì? — Bạn trả lời: để sau này làm việc ở Nhật.', a: 0, wrong: [['しょうらい、にほんで はたらく ように、にほんごを べんきょうして います。', 'shourai, nihon de hataraku you ni, nihongo o benkyou shite imasu.'], ['しょうらい、にほんで はたらいて、にほんごを べんきょうして います。', 'shourai, nihon de hataraite, nihongo o benkyou shite imasu.']] },
+        { sit: 'Sắp đi siêu thị, bạn sợ quên đồ cần mua nên viết ra giấy:', a: 3, wrong: [['わすれる ように、メモを します。', 'wasureru you ni, memo o shimasu.'], ['わすれない のに、メモを します。', 'wasurenai noni, memo o shimasu.']] },
+        { sit: 'Trời lạnh quá. Bạn nói với bạn cùng phòng là mình mặc áo khoác để khỏi bị cảm:', a: 5, wrong: [['かぜを ひく ように、コートを きて いきます。', 'kaze o hiku you ni, kooto o kite ikimasu.'], ['かぜを ひかない ために、コートを ぬいで いきます。', 'kaze o hikanai tame ni, kooto o nuide ikimasu.']] },
+        { sit: 'Cô giáo hỏi sao bạn viết chữ to thế trên bảng. Bạn giải thích:', a: 4, wrong: [['うしろの ひとも みえない ように、おおきく かきます。', 'ushiro no hito mo mienai you ni, ookiku kakimasu.'], ['うしろの ひとも みえる のに、おおきく かきます。', 'ushiro no hito mo mieru noni, ookiku kakimasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112'],
   });
 })(window.SJ);
