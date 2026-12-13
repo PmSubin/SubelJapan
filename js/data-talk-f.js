@@ -13,6 +13,7 @@
  *  - g108: Vừa… lại còn… 〜し、〜し
  *  - g109: Bị… / được… 〜られます (thể bị động)
  *  - g110: Bắt… / cho… 〜させます (thể sai khiến)
+ *  - g111: Nhờ giúp & cảm ơn 〜て くれませんか・〜て もらえませんか (đào sâu làm giúp)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -535,10 +536,48 @@ window.SJ = window.SJ || {};
         { q: 'きのうの パーティーは どうでしたか。', qr: 'kinou no paatii wa dou deshita ka?', qv: 'Bữa tiệc hôm qua thế nào? — Bạn kể: em trai nói đùa làm mọi người bật cười.', a: 8, wrong: [['おとうとは じょうだんを いって、みんなに わらわれました。', 'otouto wa joudan o itte, minna ni warawaremashita.'], ['おとうとは じょうだんを いって、みんなを わらいました。', 'otouto wa joudan o itte, minna o waraimashita.']] },
       ],
     },
+    g111: {
+      title: 'Nhờ giúp & cảm ơn', jp: '〜て くれませんか・〜て もらえませんか', icon: 'friends',
+      goal: 'Đào sâu 〜て あげます・〜て くれます・〜て もらいます: kể ai làm giúp ai, nhờ vả lịch sự theo từng mức (くれませんか → もらえませんか → いただけませんか) và cảm ơn khi được giúp',
+      pattern: { parts: [['Việc cần nhờ (động từ thể て)', 'v'], ['くれませんか / もらえませんか', 'p', 'kuremasen ka / moraemasen ka']], mean: '… giúp mình được không?' },
+      points: [
+        'Nhắc lại hướng của việc giúp: <b class="jp">〜て あげます</b> = mình làm giúp người khác (<span class="jp">おとうとに えほんを よんで <b>あげました</b></span>). <b class="jp">〜て くれます</b> = người khác làm giúp mình, người làm đi với <b class="jp">が</b> (<span class="jp">ははが おべんとうを つくって <b>くれました</b></span>). <b class="jp">〜て もらいます</b> = mình được ai làm giúp, người làm đi với <b class="jp">に</b> (<span class="jp">やまださん<b>に</b> しゃしんを とって <b>もらいました</b></span>).',
+        '<b>Nhờ vả</b> có 3 mức lịch sự: <span class="jp">てつだって <b>くれませんか</b></span> (với bạn bè, người quen) → <span class="jp">とって <b>もらえませんか</b></span> (lịch sự hơn, dùng với người lạ, nhân viên) → <span class="jp">おしえて <b>いただけませんか</b></span> (rất lịch sự, với thầy cô, cấp trên, người lớn tuổi). Chú ý dùng <b class="jp">もらえませんか</b> (thể khả năng), không nói <span class="jp">もらいませんか</span>.',
+        '<b>Cảm ơn</b> khi được giúp: <span class="jp">〜て <b>くれて</b> ありがとう</span> (với bạn bè) và <span class="jp">〜て <b>いただいて</b> ありがとうございます</span> (lịch sự). Ví dụ <span class="jp">てつだって くれて、ありがとう</span> = cảm ơn cậu đã giúp mình.',
+        'Cẩn thận: nói thẳng <span class="jp">〜て あげます</span> với thầy cô hay cấp trên nghe như "ban ơn", hơi bất lịch sự. Muốn đề nghị giúp thì dùng <b class="jp">〜ましょうか</b>: <span class="jp">にもつを <b>もちましょうか</b></span> = để em xách đồ giúp nhé?',
+      ],
+      tip: 'Người Nhật hay thêm <span class="jp">くれました・もらいました</span> khi kể chuyện được giúp. <span class="jp">ははが つくりました</span> chỉ là "mẹ đã làm", còn <span class="jp">ははが つくって くれました</span> có thêm chút biết ơn: "mẹ đã làm cho mình đó". Nói vậy nghe ấm áp hơn hẳn!',
+      ex: [
+        { j: 'ともだちが |えきまで |むかえに きて |くれました。', r: 'tomodachi ga|eki made|mukae ni kite|kuremashita', v: 'Bạn mình đã ra tận ga đón mình.', k: '友達が駅まで迎えに来てくれました。' },
+        { j: 'ははが |おべんとうを |つくって |くれました。', r: 'haha ga|obentou o|tsukutte|kuremashita', v: 'Mẹ đã làm cơm hộp cho mình.', k: '母がお弁当を作ってくれました。' },
+        { j: 'わたしは |やまださんに |しゃしんを |とって |もらいました。', r: 'watashi wa|Yamada-san ni|shashin o|totte|moraimashita', v: 'Mình được anh Yamada chụp ảnh cho.', k: '私は山田さんに写真を撮ってもらいました。' },
+        { j: 'おとうとに |えほんを |よんで |あげました。', r: 'otouto ni|ehon o|yonde|agemashita', v: 'Mình đã đọc truyện tranh cho em trai nghe.', k: '弟に絵本を読んであげました。' },
+        { j: 'ちょっと |てつだって |くれませんか。', r: 'chotto|tetsudatte|kuremasen ka', v: 'Giúp mình một chút được không?', k: 'ちょっと手伝ってくれませんか。' },
+        { j: 'すみません、|しおを |とって |もらえませんか。', r: 'sumimasen,|shio o|totte|moraemasen ka', v: 'Xin lỗi, lấy giúp tôi lọ muối được không ạ?', k: 'すみません、塩を取ってもらえませんか。' },
+        { j: 'すみません、|みちを |おしえて |いただけませんか。', r: 'sumimasen,|michi o|oshiete|itadakemasen ka', v: 'Xin lỗi, chỉ đường giúp tôi được không ạ?', k: 'すみません、道を教えていただけませんか。' },
+        { j: 'てつだって |くれて、|ありがとう。', r: 'tetsudatte|kurete,|arigatou', v: 'Cảm ơn cậu đã giúp mình nha.', k: '手伝ってくれて、ありがとう。' },
+        { j: 'きて |いただいて、|ありがとうございます。', r: 'kite|itadaite,|arigatou gozaimasu', v: 'Cảm ơn anh chị đã đến ạ.', k: '来ていただいて、ありがとうございます。' },
+        { j: 'せんせい、|にもつを |もちましょうか。', r: 'sensei,|nimotsu o|mochimashou ka', v: 'Thầy ơi, để em xách đồ giúp thầy nhé?', k: '先生、荷物を持ちましょうか。' },
+      ],
+      fill: [
+        { ex: 1, tok: 3, wrong: ['もらいました。', 'あげました。'], why: 'Mẹ (<span class="jp">はは<b>が</b></span>) làm giúp mình → <b class="jp">くれました</b>.' },
+        { ex: 2, tok: 1, wrong: ['やまださんが ', 'やまださんを '], why: 'Với <span class="jp">〜て もらいます</span>, người làm giúp đi với <b class="jp">に</b>: <span class="jp">やまださん<b>に</b></span>.' },
+        { ex: 3, tok: 3, wrong: ['くれました。', 'もらいました。'], why: 'Mình làm cho em trai (người khác) → <b class="jp">あげました</b>.' },
+        { ex: 5, tok: 3, wrong: ['もらいませんか。', 'あげませんか。'], why: 'Nhờ vả thì dùng thể khả năng: <b class="jp">もらえませんか</b> (có thể nhận giúp đỡ của bạn không?).' },
+        { ex: 7, tok: 1, wrong: ['あげて、', 'もらって、'], why: 'Cảm ơn người đã giúp mình: <b class="jp">〜て くれて ありがとう</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn cần chuyển cái bàn nặng, bạn nhờ bạn cùng phòng:', a: 4, wrong: [['ちょっと てつだって あげませんか。', 'chotto tetsudatte agemasen ka.'], ['ちょっと てつだって もらいませんか。', 'chotto tetsudatte moraimasen ka.']] },
+        { sit: 'Bạn bị lạc đường, bạn hỏi lịch sự một bác lớn tuổi:', a: 6, wrong: [['すみません、みちを おしえて あげませんか。', 'sumimasen, michi o oshiete agemasen ka.'], ['すみません、みちを おしえて いただきました。', 'sumimasen, michi o oshiete itadakimashita.']] },
+        { q: 'えきから どうやって きましたか。', qr: 'eki kara dou yatte kimashita ka?', qv: 'Từ ga bạn đến đây bằng cách nào? — Bạn trả lời: bạn mình ra tận ga đón.', a: 0, wrong: [['ともだちが えきまで むかえに きて もらいました。', 'tomodachi ga eki made mukae ni kite moraimashita.'], ['ともだちが えきまで むかえに きて あげました。', 'tomodachi ga eki made mukae ni kite agemashita.']] },
+        { sit: 'Thấy thầy giáo xách túi đồ nặng, bạn lễ phép đề nghị giúp:', a: 9, wrong: [['せんせい、にもつを もって あげます。', 'sensei, nimotsu o motte agemasu.'], ['せんせい、にもつを もって くれませんか。', 'sensei, nimotsu o motte kuremasen ka.']] },
+        { sit: 'Bạn thân vừa giúp bạn chuyển nhà cả buổi. Bạn cảm ơn:', a: 7, wrong: [['てつだって あげて、ありがとう。', 'tetsudatte agete, arigatou.'], ['てつだって もらって、ありがとう。', 'tetsudatte moratte, arigatou.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111'],
   });
 })(window.SJ);
