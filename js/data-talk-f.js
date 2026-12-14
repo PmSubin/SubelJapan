@@ -17,6 +17,7 @@
  *  - g112: Để mà… 〜ために・〜ように (mục đích, なんの ために)
  *  - g113: Chắc chắn là… 〜はずです (có căn cứ, そんな はずは ありません)
  *  - g114: Sắp / đang / vừa mới 〜ところです (〜る・〜て いる・〜た ところです)
+ *  - g115: Quyết định làm… 〜ことに します・〜ことに なります (〜ことに して います・なって います)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -691,10 +692,49 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn đến lớp hơi muộn, hỏi bạn bên cạnh. Bạn ấy nói giờ học vừa mới bắt đầu thôi:', a: 8, wrong: [['じゅぎょうは いま はじまって ところです。', 'jugyou wa ima hajimatte tokoro desu.'], ['じゅぎょうは いま はじまる ことです。', 'jugyou wa ima hajimaru koto desu.']] },
       ],
     },
+    g115: {
+      title: 'Quyết định làm… 〜ことに します・〜ことに なります', jp: '〜ことに します', icon: 'calendar',
+      goal: 'Nói về quyết định: mình tự quyết làm gì (〜ことに します・しました), việc đã được quyết định sẵn (〜ことに なりました), thói quen tự đặt ra và quy định (〜ことに して います・〜ことに なって います)',
+      pattern: { parts: [['Động từ thể từ điển / thể ない', 'v'], ['ことに します', 'p', 'koto ni shimasu']], mean: 'Quyết định (làm / không làm)…' },
+      points: [
+        '<b class="jp">〜ことに します</b> = <b>mình tự quyết định</b> làm gì. Đứng trước là động từ thể từ điển (<span class="jp">はしる ことに します</span>) hoặc thể ない (<span class="jp">たべない ことに します</span>). Đã quyết xong thì hay nói <b class="jp">〜ことに しました</b>.',
+        '<b class="jp">〜ことに なります・なりました</b> = việc <b>được quyết định</b> bởi người khác hay hoàn cảnh (công ty, nhà trường…), không phải do mình. Người Nhật hay dùng <span class="jp">〜ことに なりました</span> để báo tin một cách khiêm tốn: <span class="jp">けっこんする ことに なりました</span> = mình sắp cưới rồi.',
+        '<b class="jp">〜ことに して います</b> = thói quen mình tự đặt ra và giữ đều (<span class="jp">まいにち にっきを かく ことに して います</span>). Còn <b class="jp">〜ことに なって います</b> = quy định, luật lệ (<span class="jp">ここでは くつを ぬぐ ことに なって います</span>).',
+        'Nhớ bài chọn đồ <span class="jp">コーヒーに します</span>: với <b>danh từ</b> thì chỉ cần に します; với <b>động từ</b> phải thêm <b class="jp">こと</b> rồi mới thêm に. Trợ từ luôn là <b class="jp">に</b>, không phải を hay が.',
+      ],
+      tip: 'Mẹo nhớ: <span class="jp">する</span> là "mình làm" → <b class="jp">ことに します</b> là mình tự quyết; <span class="jp">なる</span> là "trở thành" → <b class="jp">ことに なります</b> là mọi chuyện tự thành ra như thế. Đầu năm mới, thử viết ba điều <span class="jp">〜ことに しました</span> cho bản thân nhé!',
+      ex: [
+        { j: 'らいねん |にほんへ |りゅうがくする |ことに |しました。', r: 'rainen|nihon e|ryuugaku suru|koto ni|shimashita', v: 'Mình đã quyết định năm sau sang Nhật du học.', k: '来年日本へ留学することにしました。' },
+        { j: 'きょうから |まいにち |あさ |はしる |ことに |します。', r: 'kyou kara|mainichi|asa|hashiru|koto ni|shimasu', v: 'Từ hôm nay mình quyết định sáng nào cũng chạy bộ.', k: '今日から毎日朝走ることにします。' },
+        { j: 'あまい ものは |もう |たべない |ことに |しました。', r: 'amai mono wa|mou|tabenai|koto ni|shimashita', v: 'Mình đã quyết không ăn đồ ngọt nữa.', k: '甘い物はもう食べないことにしました。' },
+        { j: 'らいげつ |おおさかへ |てんきんする |ことに |なりました。', r: 'raigetsu|oosaka e|tenkin suru|koto ni|narimashita', v: 'Tháng sau mình sẽ chuyển công tác xuống Osaka (công ty đã quyết).', k: '来月大阪へ転勤することになりました。' },
+        { j: 'なつやすみに |けっこんする |ことに |なりました。', r: 'natsuyasumi ni|kekkon suru|koto ni|narimashita', v: 'Mình sẽ kết hôn vào kỳ nghỉ hè.', k: '夏休みに結婚することになりました。' },
+        { j: 'この |へやでは |くつを |ぬぐ |ことに |なって |います。', r: 'kono|heya de wa|kutsu o|nugu|koto ni|natte|imasu', v: 'Ở phòng này có quy định phải cởi giày.', k: 'この部屋では靴を脱ぐことになっています。' },
+        { j: 'としょかんでは |たべものを |たべない |ことに |なって |います。', r: 'toshokan de wa|tabemono o|tabenai|koto ni|natte|imasu', v: 'Trong thư viện có quy định không được ăn.', k: '図書館では食べ物を食べないことになっています。' },
+        { j: 'つかれたから、|きょうは |はやく |ねる |ことに |します。', r: 'tsukareta kara,|kyou wa|hayaku|neru|koto ni|shimasu', v: 'Mệt rồi nên hôm nay mình quyết định đi ngủ sớm.', k: '疲れたから、今日は早く寝ることにします。' },
+        { j: 'りょこうは |やめる |ことに |しました。', r: 'ryokou wa|yameru|koto ni|shimashita', v: 'Mình đã quyết định thôi không đi du lịch nữa.', k: '旅行はやめることにしました。' },
+        { j: 'らいねんから |えいごの |じゅぎょうが |はじまる |ことに |なりました。', r: 'rainen kara|eigo no|jugyou ga|hajimaru|koto ni|narimashita', v: 'Từ năm sau sẽ bắt đầu có giờ học tiếng Anh (nhà trường đã quyết).', k: '来年から英語の授業が始まることになりました。' },
+        { j: 'まいにち |にほんごで |にっきを |かく |ことに |して |います。', r: 'mainichi|nihongo de|nikki o|kaku|koto ni|shite|imasu', v: 'Mình tập thói quen ngày nào cũng viết nhật ký bằng tiếng Nhật.', k: '毎日日本語で日記を書くことにしています。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['ことを ', 'ことが '], why: 'Luôn dùng trợ từ <b class="jp">に</b>: <span class="jp">りゅうがくする こと<b>に</b> しました</span>.' },
+        { ex: 2, tok: 2, wrong: ['たべなくて ', 'たべません '], why: 'Quyết <b>không</b> làm → động từ thể ない thường <b class="jp">たべない</b> + ことに しました.' },
+        { ex: 1, tok: 3, wrong: ['はしります ', 'はしって '], why: 'Trước ことに là động từ <b>thể từ điển</b>: <b class="jp">はしる</b> ことに します (không dùng thể ます).' },
+        { ex: 3, tok: 4, wrong: ['しました。', 'ありました。'], why: 'Công ty quyết, không phải mình tự quyết → <b class="jp">ことに なりました</b>.' },
+        { ex: 5, tok: 5, wrong: ['して ', 'あって '], why: 'Quy định, luật lệ → <b class="jp">ことに なって います</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn bè hỏi kế hoạch năm sau. Bạn đã tự quyết định sang Nhật du học:', a: 0, wrong: [['らいねん にほんへ りゅうがくする ことを しました。', 'rainen nihon e ryuugaku suru koto o shimashita.'], ['らいねん にほんへ りゅうがくします ことに しました。', 'rainen nihon e ryuugaku shimasu koto ni shimashita.']] },
+        { q: 'どうして ケーキを たべないんですか。', qr: 'doushite keeki o tabenain desu ka?', qv: 'Sao bạn không ăn bánh? — Bạn đã quyết bỏ đồ ngọt.', a: 2, wrong: [['あまい ものは もう たべる ことに しました。', 'amai mono wa mou taberu koto ni shimashita.'], ['あまい ものは もう たべない ことが しました。', 'amai mono wa mou tabenai koto ga shimashita.']] },
+        { sit: 'Công ty vừa quyết định cho bạn chuyển công tác xuống Osaka tháng sau. Bạn báo tin với đồng nghiệp:', a: 3, wrong: [['らいげつ おおさかへ てんきんする ことが なりました。', 'raigetsu oosaka e tenkin suru koto ga narimashita.'], ['らいげつ おおさかへ てんきんします ことに なりました。', 'raigetsu oosaka e tenkin shimasu koto ni narimashita.']] },
+        { sit: 'Bạn mới hỏi vì sao mọi người cởi giày trước khi vào phòng này. Bạn giải thích đó là quy định:', a: 5, wrong: [['この へやでは くつを ぬいで ことに なって います。', 'kono heya de wa kutsu o nuide koto ni natte imasu.'], ['この へやでは くつを ぬぐ ことを なって います。', 'kono heya de wa kutsu o nugu koto o natte imasu.']] },
+        { sit: 'Hôm nay bạn mệt quá. Bạn nói với bạn cùng phòng là mình quyết định đi ngủ sớm:', a: 7, wrong: [['つかれたから、きょうは はやく ねます ことに します。', 'tsukareta kara, kyou wa hayaku nemasu koto ni shimasu.'], ['つかれたから、きょうは はやく ねる ことで します。', 'tsukareta kara, kyou wa hayaku neru koto de shimasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115'],
   });
 })(window.SJ);
