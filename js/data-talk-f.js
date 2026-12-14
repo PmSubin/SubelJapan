@@ -15,6 +15,7 @@
  *  - g110: Bắt… / cho… 〜させます (thể sai khiến)
  *  - g111: Nhờ giúp & cảm ơn 〜て くれませんか・〜て もらえませんか (đào sâu làm giúp)
  *  - g112: Để mà… 〜ために・〜ように (mục đích, なんの ために)
+ *  - g113: Chắc chắn là… 〜はずです (có căn cứ, そんな はずは ありません)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -613,10 +614,48 @@ window.SJ = window.SJ || {};
         { sit: 'Cô giáo hỏi sao bạn viết chữ to thế trên bảng. Bạn giải thích:', a: 4, wrong: [['うしろの ひとも みえない ように、おおきく かきます。', 'ushiro no hito mo mienai you ni, ookiku kakimasu.'], ['うしろの ひとも みえる のに、おおきく かきます。', 'ushiro no hito mo mieru noni, ookiku kakimasu.']] },
       ],
     },
+    g113: {
+      title: 'Chắc chắn là… 〜はずです', jp: '〜はずです', icon: 'bulb',
+      goal: 'Nói điều mình tin chắc vì có lý do rõ ràng: "chắc chắn là…", "lẽ ra…" bằng 〜はずです, phủ định 〜ない はずです và câu "không thể nào!" そんな はずは ありません',
+      pattern: { parts: [['Câu ở thể thường (động từ / tính từ)', 'v'], ['はずです', 'p', 'hazu desu']], mean: 'Chắc chắn là … (có căn cứ)' },
+      points: [
+        '<b class="jp">〜はずです</b> = "chắc chắn là…", dùng khi mình <b>có căn cứ rõ ràng</b> (lịch, giờ tàu, điều đã biết…): <span class="jp">きょうは にちようびだから、ぎんこうは やすみの <b>はずです</b></span> = hôm nay chủ nhật nên chắc chắn ngân hàng nghỉ.',
+        'Cách ghép giống như danh từ: <b>động từ thể thường</b> + はずです (<span class="jp">くる はずです・こない はずです・かけた はずです</span>), <b>tính từ い</b> giữ nguyên (<span class="jp">おいしい はずです</span>), <b>tính từ な</b> giữ な (<span class="jp">しずか<b>な</b> はずです</span>), <b>danh từ</b> thêm の (<span class="jp">やすみ<b>の</b> はずです</span>).',
+        '<b class="jp">〜た はずです</b> = "lẽ ra đã… rồi mà": <span class="jp">かぎは かけた はずです</span> = mình chắc là đã khóa cửa rồi mà. Khi nghe chuyện vô lý, người Nhật hay nói <b class="jp">そんな はずは ありません</b> = không thể nào có chuyện đó!',
+        'So với bài trước: <span class="jp">〜でしょう</span> là đoán chừng, <span class="jp">〜そうです</span> là nhìn thấy có vẻ, còn <b class="jp">はずです</b> chắc chắn hơn vì dựa trên lý lẽ. Không dùng はずです cho việc mình tự quyết định làm (nói <span class="jp">いきます</span>, đừng nói <span class="jp">わたしは いく はずです</span>).',
+      ],
+      tip: 'Mẹo nhớ: <span class="jp">はず</span> giống "phải thế" — có lý do thì <b>phải</b> như thế. Khi đi tàu ở Nhật bạn sẽ nghe rất nhiều: <span class="jp">でんしゃは もうすぐ くる はずです</span>.',
+      ex: [
+        { j: 'やまださんは |もうすぐ |くる |はずです。', r: 'Yamada-san wa|mousugu|kuru|hazu desu', v: 'Chắc chắn anh Yamada sắp đến rồi.', k: '山田さんはもうすぐ来るはずです。' },
+        { j: 'きょうは |にちようびだから、|ぎんこうは |やすみの |はずです。', r: 'kyou wa|nichiyoubi dakara,|ginkou wa|yasumi no|hazu desu', v: 'Hôm nay chủ nhật nên chắc chắn ngân hàng nghỉ.', k: '今日は日曜日だから、銀行は休みのはずです。' },
+        { j: 'テレビで |みたから、|この |みせの |ラーメンは |おいしい |はずです。', r: 'terebi de|mita kara,|kono|mise no|raamen wa|oishii|hazu desu', v: 'Mình đã xem trên TV rồi, nên ramen quán này chắc chắn ngon.', k: 'テレビで見たから、この店のラーメンはおいしいはずです。' },
+        { j: 'たなかさんは |かぜだから、|きょうは |こない |はずです。', r: 'Tanaka-san wa|kaze dakara,|kyou wa|konai|hazu desu', v: 'Chị Tanaka bị cảm nên chắc chắn hôm nay không đến.', k: '田中さんは風邪だから、今日は来ないはずです。' },
+        { j: 'かぎは |かけた |はずです。', r: 'kagi wa|kaketa|hazu desu', v: 'Mình chắc là đã khóa cửa rồi mà.', k: '鍵はかけたはずです。' },
+        { j: 'にもつは |あした |とどく |はずです。', r: 'nimotsu wa|ashita|todoku|hazu desu', v: 'Chắc chắn ngày mai hàng sẽ tới.', k: '荷物は明日届くはずです。' },
+        { j: 'としょかんだから、|しずかな |はずです。', r: 'toshokan dakara,|shizuka na|hazu desu', v: 'Là thư viện nên chắc chắn yên tĩnh.', k: '図書館だから、静かなはずです。' },
+        { j: 'リンさんは |にほんに |さんねん |すんで |いたから、|にほんごが |じょうずな |はずです。', r: 'Rin-san wa|nihon ni|sannen|sunde|ita kara,|nihongo ga|jouzu na|hazu desu', v: 'Linh đã sống ở Nhật ba năm nên chắc chắn giỏi tiếng Nhật.', k: 'リンさんは日本に三年住んでいたから、日本語が上手なはずです。' },
+        { j: 'でんしゃは |じゅうじに |つく |はずです。', r: 'densha wa|juuji ni|tsuku|hazu desu', v: 'Tàu chắc chắn đến lúc mười giờ.', k: '電車は十時に着くはずです。' },
+        { j: 'え？|そんな |はずは |ありません。', r: 'e?|sonna|hazu wa|arimasen', v: 'Hả? Không thể nào có chuyện đó.', k: 'え？そんなはずはありません。' },
+      ],
+      fill: [
+        { ex: 1, tok: 3, wrong: ['やすみな ', 'やすみ '], why: 'Danh từ + <b class="jp">の</b> + はずです: <span class="jp">やすみ<b>の</b> はずです</span>.' },
+        { ex: 6, tok: 1, wrong: ['しずかの ', 'しずかだ '], why: 'Tính từ な giữ <b class="jp">な</b> trước はず: <span class="jp">しずか<b>な</b> はずです</span>.' },
+        { ex: 3, tok: 3, wrong: ['こなくて ', 'きません '], why: 'Chắc chắn <b>không</b>… → động từ thể ない + はずです: <b class="jp">こない</b> はずです.' },
+        { ex: 4, tok: 1, wrong: ['かけて ', 'かけました '], why: 'Lẽ ra đã làm rồi → thể た thường <b class="jp">かけた</b> + はずです (không dùng thể ます trước はず).' },
+        { ex: 9, tok: 2, wrong: ['はずを ', 'はずで '], why: 'Câu cố định <b class="jp">そんな はずは ありません</b> = không thể nào!' },
+      ],
+      talk: [
+        { sit: 'Bạn bè hỏi hôm nay ngân hàng có mở không. Hôm nay là chủ nhật, bạn trả lời chắc chắn:', a: 1, wrong: [['きょうは にちようびだから、ぎんこうは やすみ はずです。', 'kyou wa nichiyoubi dakara, ginkou wa yasumi hazu desu.'], ['きょうは にちようびだから、ぎんこうは やすみな はずです。', 'kyou wa nichiyoubi dakara, ginkou wa yasumi na hazu desu.']] },
+        { q: 'たなかさんは きょう きますか。', qr: 'Tanaka-san wa kyou kimasu ka?', qv: 'Chị Tanaka hôm nay có đến không? — Bạn biết chị ấy đang bị cảm.', a: 3, wrong: [['たなかさんは かぜだから、きょうは くる はずです。', 'Tanaka-san wa kaze dakara, kyou wa kuru hazu desu.'], ['たなかさんは かぜだから、きょうは きない はずです。', 'Tanaka-san wa kaze dakara, kyou wa kinai hazu desu.']] },
+        { sit: 'Ra khỏi nhà rồi bạn mới lo không biết đã khóa cửa chưa. Bạn tự trấn an:', a: 4, wrong: [['かぎは かけて はずです。', 'kagi wa kakete hazu desu.'], ['かぎは かけた はずが ありません。', 'kagi wa kaketa hazu ga arimasen.']] },
+        { sit: 'Bạn khen Linh giỏi tiếng Nhật vì bạn ấy đã sống ở Nhật ba năm:', a: 7, wrong: [['リンさんは にほんに さんねん すんで いたから、にほんごが じょうずの はずです。', 'Rin-san wa nihon ni sannen sunde ita kara, nihongo ga jouzu no hazu desu.'], ['リンさんは にほんに さんねん すんで いたから、にほんごが じょうずだ はずです。', 'Rin-san wa nihon ni sannen sunde ita kara, nihongo ga jouzu da hazu desu.']] },
+        { sit: 'Bạn kia bảo bạn làm mất ví, nhưng ví vẫn nằm trong túi bạn. Bạn ngạc nhiên:', a: 9, wrong: [['え？そんな はずが あります。', 'e? sonna hazu ga arimasu.'], ['え？そんな はずを ありません。', 'e? sonna hazu o arimasen.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113'],
   });
 })(window.SJ);
