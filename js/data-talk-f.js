@@ -16,6 +16,7 @@
  *  - g111: Nhờ giúp & cảm ơn 〜て くれませんか・〜て もらえませんか (đào sâu làm giúp)
  *  - g112: Để mà… 〜ために・〜ように (mục đích, なんの ために)
  *  - g113: Chắc chắn là… 〜はずです (có căn cứ, そんな はずは ありません)
+ *  - g114: Sắp / đang / vừa mới 〜ところです (〜る・〜て いる・〜た ところです)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -652,10 +653,48 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn kia bảo bạn làm mất ví, nhưng ví vẫn nằm trong túi bạn. Bạn ngạc nhiên:', a: 9, wrong: [['え？そんな はずが あります。', 'e? sonna hazu ga arimasu.'], ['え？そんな はずを ありません。', 'e? sonna hazu o arimasen.']] },
       ],
     },
+    g114: {
+      title: 'Sắp / đang / vừa mới 〜ところです', jp: '〜ところです', icon: 'clock',
+      goal: 'Nói mình đang ở thời điểm nào của một việc: sắp làm (〜る ところです), đang làm (〜て いる ところです), vừa mới làm xong (〜た ところです)',
+      pattern: { parts: [['Động từ thể từ điển / 〜て いる / thể た', 'v'], ['ところです', 'p', 'tokoro desu']], mean: 'Sắp… / đang… / vừa mới…' },
+      points: [
+        '<b class="jp">ところ</b> nghĩa gốc là "chỗ", ở đây là "đúng lúc". Cả câu nói mình đang ở <b>điểm nào</b> của một việc. Chỉ cần đổi dạng động từ phía trước là đổi nghĩa.',
+        '<b>Sắp làm</b>: động từ thể từ điển + ところです. <span class="jp">いまから ばんごはんを たべる <b>ところです</b></span> = mình sắp ăn tối đây. Hay đi với <span class="jp">いまから・これから</span>.',
+        '<b>Đang làm</b>: <b class="jp">〜て いる ところです</b>. <span class="jp">いま しゅくだいを して いる <b>ところです</b></span> = mình đang làm bài tập (ngay lúc này, chưa xong). Rất hay dùng để xin người khác chờ một chút.',
+        '<b>Vừa mới làm xong</b>: thể た + ところです. <span class="jp">いま えきに ついた <b>ところです</b></span> = mình vừa mới tới ga. Hay đi với <span class="jp">いま・たったいま</span>. Nói về lúc đã qua thì đổi thành <b class="jp">ところでした</b>: <span class="jp">ちょうど でんわを かける ところでした</span> = mình vừa định gọi điện đấy.',
+      ],
+      tip: 'Mẹo nhớ ba bước như đi tàu: <b class="jp">のる ところ</b> (sắp lên) → <b class="jp">のって いる ところ</b> (đang ngồi trên tàu) → <b class="jp">のった ところ</b> (vừa lên xong). Bạn bè gọi điện hỏi <span class="jp">いま なにを して いますか</span> thì trả lời bằng 〜ところです là rất tự nhiên.',
+      ex: [
+        { j: 'いまから |ばんごはんを |たべる |ところです。', r: 'ima kara|bangohan o|taberu|tokoro desu', v: 'Mình sắp ăn tối đây.', k: '今から晩ご飯を食べるところです。' },
+        { j: 'いま |しゅくだいを |して |いる |ところです。', r: 'ima|shukudai o|shite|iru|tokoro desu', v: 'Mình đang làm bài tập.', k: '今宿題をしているところです。' },
+        { j: 'いま |えきに |ついた |ところです。', r: 'ima|eki ni|tsuita|tokoro desu', v: 'Mình vừa mới tới ga.', k: '今駅に着いたところです。' },
+        { j: 'これから |でかける |ところです。', r: 'korekara|dekakeru|tokoro desu', v: 'Mình chuẩn bị ra ngoài đây.', k: 'これから出かけるところです。' },
+        { j: 'いま |しらべて |いる |ところですから、|ちょっと |まって |ください。', r: 'ima|shirabete|iru|tokoro desu kara,|chotto|matte|kudasai', v: 'Mình đang tra rồi, bạn chờ một chút nhé.', k: '今調べているところですから、ちょっと待ってください。' },
+        { j: 'たったいま |おきた |ところです。', r: 'tatta ima|okita|tokoro desu', v: 'Mình vừa mới ngủ dậy xong.', k: 'たった今起きたところです。' },
+        { j: 'ちょうど |でんわを |かける |ところでした。', r: 'choudo|denwa o|kakeru|tokoro deshita', v: 'Mình vừa định gọi điện cho bạn đấy.', k: 'ちょうど電話をかけるところでした。' },
+        { j: 'いま |ごはんを |つくって |いる |ところです。', r: 'ima|gohan o|tsukutte|iru|tokoro desu', v: 'Mình đang nấu cơm.', k: '今ご飯を作っているところです。' },
+        { j: 'じゅぎょうは |いま |はじまった |ところです。', r: 'jugyou wa|ima|hajimatta|tokoro desu', v: 'Giờ học vừa mới bắt đầu.', k: '授業は今始まったところです。' },
+        { j: 'いま |バスに |のる |ところです。', r: 'ima|basu ni|noru|tokoro desu', v: 'Mình sắp lên xe buýt đây.', k: '今バスに乗るところです。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['たべた ', 'たべて '], why: '<b>Sắp</b> ăn → động từ thể từ điển <b class="jp">たべる</b> + ところです.' },
+        { ex: 2, tok: 2, wrong: ['つく ', 'ついて '], why: '<b>Vừa mới</b> tới xong → thể た <b class="jp">ついた</b> + ところです.' },
+        { ex: 7, tok: 3, wrong: ['いた ', 'ある '], why: '<b>Đang</b> nấu → <b class="jp">つくって いる</b> + ところです.' },
+        { ex: 8, tok: 2, wrong: ['はじまる ', 'はじまって '], why: 'Giờ học <b>vừa</b> bắt đầu → thể た <b class="jp">はじまった</b>.' },
+        { ex: 3, tok: 2, wrong: ['ことです。', 'ものです。'], why: 'Nói "sắp / đang / vừa" thì dùng <b class="jp">ところです</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn thân gọi điện hỏi bạn đang làm gì. Bạn đang đứng bếp nấu cơm:', a: 7, wrong: [['いま ごはんを つくる ところです。', 'ima gohan o tsukuru tokoro desu.'], ['いま ごはんを つくった ところです。', 'ima gohan o tsukutta tokoro desu.']] },
+        { q: 'もう えきに つきましたか。', qr: 'mou eki ni tsukimashita ka?', qv: 'Bạn tới ga chưa? — Bạn vừa mới bước tới ga xong.', a: 2, wrong: [['いま えきに つく ところです。', 'ima eki ni tsuku tokoro desu.'], ['いま えきに ついて ところです。', 'ima eki ni tsuite tokoro desu.']] },
+        { sit: 'Mẹ hỏi đã ăn tối chưa. Bạn vừa ngồi vào bàn, chuẩn bị ăn bây giờ:', a: 0, wrong: [['いまから ばんごはんを たべた ところです。', 'ima kara bangohan o tabeta tokoro desu.'], ['いまから ばんごはんを たべて ところです。', 'ima kara bangohan o tabete tokoro desu.']] },
+        { sit: 'Đồng nghiệp hỏi số điện thoại của khách. Bạn đang tìm, nhờ chị ấy chờ chút:', a: 4, wrong: [['いま しらべた ところですから、ちょっと まって ください。', 'ima shirabeta tokoro desu kara, chotto matte kudasai.'], ['いま しらべて ところですから、ちょっと まって ください。', 'ima shirabete tokoro desu kara, chotto matte kudasai.']] },
+        { sit: 'Bạn đến lớp hơi muộn, hỏi bạn bên cạnh. Bạn ấy nói giờ học vừa mới bắt đầu thôi:', a: 8, wrong: [['じゅぎょうは いま はじまって ところです。', 'jugyou wa ima hajimatte tokoro desu.'], ['じゅぎょうは いま はじまる ことです。', 'jugyou wa ima hajimaru koto desu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114'],
   });
 })(window.SJ);
