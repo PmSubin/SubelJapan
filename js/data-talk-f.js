@@ -18,6 +18,7 @@
  *  - g113: Chắc chắn là… 〜はずです (có căn cứ, そんな はずは ありません)
  *  - g114: Sắp / đang / vừa mới 〜ところです (〜る・〜て いる・〜た ところです)
  *  - g115: Quyết định làm… 〜ことに します・〜ことに なります (〜ことに して います・なって います)
+ *  - g116: Kính ngữ cơ bản いらっしゃいます・めしあがります・おります (nâng người trên, hạ mình)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -731,10 +732,49 @@ window.SJ = window.SJ || {};
         { sit: 'Hôm nay bạn mệt quá. Bạn nói với bạn cùng phòng là mình quyết định đi ngủ sớm:', a: 7, wrong: [['つかれたから、きょうは はやく ねます ことに します。', 'tsukareta kara, kyou wa hayaku nemasu koto ni shimasu.'], ['つかれたから、きょうは はやく ねる ことで します。', 'tsukareta kara, kyou wa hayaku neru koto de shimasu.']] },
       ],
     },
+    g116: {
+      title: 'Kính ngữ cơ bản いらっしゃいます・めしあがります・おります', jp: 'いらっしゃいます', icon: 'teacher',
+      goal: 'Nói lịch sự với người trên (thầy cô, khách, sếp): dùng kính ngữ いらっしゃいます (ở / đi / đến), めしあがります (ăn / uống) cho họ, và khiêm nhường ngữ おります cho bản thân mình',
+      pattern: { parts: [['Người trên + は', 'v'], ['いらっしゃいます', 'p', 'irasshaimasu']], mean: '(Người trên) ở / đi / đến — nói kính trọng' },
+      points: [
+        '<b>Kính ngữ</b> (<span class="jp">そんけいご</span>) là cách nói <b>nâng người khác lên</b> khi nói về việc <b>người trên</b> làm: thầy cô, khách hàng, giám đốc… Không bao giờ dùng kính ngữ cho chính mình.',
+        '<b class="jp">いらっしゃいます</b> thay cho cả ba động từ <span class="jp">います・いきます・きます</span>: <span class="jp">せんせいは きょうしつに いらっしゃいます</span> = thầy đang ở trong lớp. Gọi điện hỏi ai đó có ở đó không: <b class="jp">〜さんは いらっしゃいますか</b>. Câu chào quen thuộc ở cửa hàng <span class="jp">いらっしゃいませ</span> cũng từ động từ này mà ra.',
+        '<b class="jp">めしあがります</b> thay cho <span class="jp">たべます・のみます</span> khi người trên ăn uống. Mời ai đó dùng món: <b class="jp">どうぞ めしあがって ください</b>. Còn khi <b>mình</b> ăn thì nói <span class="jp">いただきます</span>, không dùng めしあがります.',
+        '<b class="jp">おります</b> là <b>khiêm nhường ngữ</b> (<span class="jp">けんじょうご</span>) của <span class="jp">います</span>: <b>hạ mình xuống</b> khi nói về mình hoặc người nhà, người cùng công ty với người ngoài. <span class="jp">〜て います</span> → <b class="jp">〜て おります</b>. Khi nói với khách về đồng nghiệp, bỏ さん: <span class="jp">たなかは やすんで おります</span>.',
+      ],
+      tip: 'Mẹo nhớ: người trên thì <b>nâng lên</b> (<span class="jp">いらっしゃいます・めしあがります</span>), mình thì <b>hạ xuống</b> (<span class="jp">おります</span>). Đừng bao giờ nói <span class="jp">せんせいは おります</span> hay <span class="jp">わたしは いらっしゃいます</span> nhé!',
+      ex: [
+        { j: 'せんせいは |いま |きょうしつに |いらっしゃいます。', r: 'sensei wa|ima|kyoushitsu ni|irasshaimasu.', v: 'Thầy bây giờ đang ở trong lớp học ạ.', k: '先生は今教室にいらっしゃいます。' },
+        { j: 'しゃちょうは |あした |とうきょうへ |いらっしゃいます。', r: 'shachou wa|ashita|toukyou e|irasshaimasu.', v: 'Ngày mai giám đốc sẽ đi Tokyo ạ.', k: '社長は明日東京へいらっしゃいます。' },
+        { j: 'どうぞ |めしあがって |ください。', r: 'douzo|meshiagatte|kudasai.', v: 'Xin mời (thầy / cô / quý khách) dùng ạ.', k: 'どうぞ召し上がってください。' },
+        { j: 'せんせい、|コーヒーを |めしあがりますか。', r: 'sensei,|koohii o|meshiagarimasu ka?', v: 'Thầy ơi, thầy dùng cà phê không ạ?', k: '先生、コーヒーを召し上がりますか。' },
+        { j: 'わたしは |ハノイに |すんで |おります。', r: 'watashi wa|hanoi ni|sunde|orimasu.', v: 'Tôi đang sống ở Hà Nội ạ.', k: '私はハノイに住んでおります。' },
+        { j: 'ちちは |いま |うちに |おります。', r: 'chichi wa|ima|uchi ni|orimasu.', v: 'Bố tôi bây giờ đang ở nhà ạ.', k: '父は今家におります。' },
+        { j: 'やまださんは |いらっしゃいますか。', r: 'yamada san wa|irasshaimasu ka?', v: 'Cho tôi hỏi anh / chị Yamada có ở đó không ạ?', k: '山田さんはいらっしゃいますか。' },
+        { j: 'おきゃくさまが |いらっしゃいました。', r: 'okyakusama ga|irasshaimashita.', v: 'Khách đã đến rồi ạ.', k: 'お客様がいらっしゃいました。' },
+        { j: 'せんせいは |もう |ひるごはんを |めしあがりました。', r: 'sensei wa|mou|hirugohan o|meshiagarimashita.', v: 'Thầy đã dùng bữa trưa rồi ạ.', k: '先生はもう昼ご飯を召し上がりました。' },
+        { j: 'すみません、|たなかは |きょう |やすんで |おります。', r: 'sumimasen,|tanaka wa|kyou|yasunde|orimasu.', v: 'Xin lỗi, hôm nay Tanaka (đồng nghiệp tôi) nghỉ ạ.', k: 'すみません、田中は今日休んでおります。' },
+        { j: 'せんせいは |なにを |めしあがりますか。', r: 'sensei wa|nani o|meshiagarimasu ka?', v: 'Thầy dùng món gì ạ?', k: '先生は何を召し上がりますか。' },
+      ],
+      fill: [
+        { ex: 0, tok: 3, wrong: ['おります。', 'あります。'], why: 'Thầy là người trên → kính ngữ <b class="jp">いらっしゃいます</b>. おります chỉ dùng cho mình; あります dùng cho đồ vật.' },
+        { ex: 2, tok: 1, wrong: ['いただいて ', 'めしあがります '], why: 'Mời người khác ăn → <b class="jp">めしあがって</b> ください (thể て). いただきます là khi chính mình ăn.' },
+        { ex: 4, tok: 3, wrong: ['いらっしゃいます。', 'あります。'], why: 'Nói về chính mình → hạ mình bằng <b class="jp">おります</b> (〜て います → 〜て おります).' },
+        { ex: 5, tok: 3, wrong: ['いらっしゃいます。', 'めしあがります。'], why: 'Bố mình là người nhà, nói với người ngoài → khiêm nhường <b class="jp">おります</b>, không nâng người nhà lên.' },
+        { ex: 6, tok: 1, wrong: ['おりますか。', 'ありますか。'], why: 'Hỏi về người khác (người ngoài) → kính ngữ <b class="jp">いらっしゃいますか</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn gọi điện đến công ty khách hàng, muốn hỏi anh Yamada có ở đó không:', a: 6, wrong: [['やまださんは おりますか。', 'yamada san wa orimasu ka?'], ['やまださんは ありますか。', 'yamada san wa arimasu ka?']] },
+        { sit: 'Cô giáo đến nhà bạn chơi. Bạn bưng bánh ra và mời cô dùng:', a: 2, wrong: [['どうぞ いただいて ください。', 'douzo itadaite kudasai.'], ['どうぞ めしあがります ください。', 'douzo meshiagarimasu kudasai.']] },
+        { q: 'いま どちらに すんで いらっしゃいますか。', qr: 'ima dochira ni sunde irasshaimasu ka?', qv: 'Hiện giờ anh / chị đang sống ở đâu ạ? — Bạn trả lời khiêm tốn: mình sống ở Hà Nội.', a: 4, wrong: [['わたしは ハノイに すんで いらっしゃいます。', 'watashi wa hanoi ni sunde irasshaimasu.'], ['わたしは ハノイに すんで あります。', 'watashi wa hanoi ni sunde arimasu.']] },
+        { sit: 'Khách gọi điện tìm anh Tanaka, đồng nghiệp của bạn. Hôm nay anh ấy nghỉ. Bạn trả lời khách:', a: 9, wrong: [['すみません、たなかさんは きょう やすんで いらっしゃいます。', 'sumimasen, tanaka san wa kyou yasunde irasshaimasu.'], ['すみません、たなかは きょう やすんで あります。', 'sumimasen, tanaka wa kyou yasunde arimasu.']] },
+        { sit: 'Bạn cùng lớp hỏi thầy đã ăn trưa chưa. Bạn thấy thầy ăn xong rồi, bạn trả lời:', a: 8, wrong: [['せんせいは もう ひるごはんを いただきました。', 'sensei wa mou hirugohan o itadakimashita.'], ['せんせいは もう ひるごはんを たべて おります。', 'sensei wa mou hirugohan o tabete orimasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116'],
   });
 })(window.SJ);
