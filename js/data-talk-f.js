@@ -20,6 +20,7 @@
  *  - g115: Quyết định làm… 〜ことに します・〜ことに なります (〜ことに して います・なって います)
  *  - g116: Kính ngữ cơ bản いらっしゃいます・めしあがります・おります (nâng người trên, hạ mình)
  *  - g117: Khiêm nhường ngữ まいります・もうします・いたします (hạ mình khi nói về việc của mình)
+ *  - g118: Kính ngữ おっしゃいます・ごらんに なります・なさいます (người trên nói / xem / làm)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -811,10 +812,50 @@ window.SJ = window.SJ || {};
         { sit: 'Khách hàng gọi đến nhưng bạn đang bận. Bạn hứa lát nữa sẽ gọi lại:', a: 8, wrong: [['あとで また でんわ いらっしゃいます。', 'ato de mata denwa irasshaimasu.'], ['あとで また でんわ もうします。', 'ato de mata denwa moushimasu.']] },
       ],
     },
+    g118: {
+      title: 'Kính ngữ おっしゃいます・ごらんに なります・なさいます', jp: 'おっしゃいます', icon: 'speech',
+      goal: 'Nâng người trên (thầy cô, khách, sếp) khi họ nói, xem, làm: おっしゃいます (nói), ごらんに なります (xem), なさいます (làm), và phân biệt với khiêm nhường ngữ của mình',
+      pattern: { parts: [['Người trên + は', 'v'], ['おっしゃいます・ごらんに なります・なさいます', 'p', 'osshaimasu / goran ni narimasu / nasaimasu']], mean: '(Người trên) nói / xem / làm — nói kính trọng' },
+      points: [
+        'Bài này học thêm ba động từ <b>kính ngữ</b> (<span class="jp">そんけいご</span>) nữa, cũng chỉ dùng khi <b>người trên</b> làm việc đó. Nhớ nhé: kính ngữ <b>không bao giờ</b> dùng cho chính mình.',
+        '<b class="jp">おっしゃいます</b> thay cho <span class="jp">いいます</span>: <span class="jp">せんせいは なんと おっしゃいましたか</span> = thầy đã nói gì ạ? Nhờ người trên nói lại: <b class="jp">もう いちど おっしゃって ください</b>. Còn mình nói thì dùng khiêm nhường <span class="jp">もうします</span> (bài trước).',
+        '<b class="jp">ごらんに なります</b> thay cho <span class="jp">みます</span>: <span class="jp">せんせいは まいあさ しんぶんを ごらんに なります</span>. Mời ai đó xem: <b class="jp">どうぞ ごらん ください</b>. Khi <b>mình</b> xem đồ của người trên thì nói khiêm tốn <b class="jp">はいけん します</b>.',
+        '<b class="jp">なさいます</b> thay cho <span class="jp">します</span>: <span class="jp">しゅうまつは なにを なさいますか</span>. Ở quán, nhân viên hỏi khách <span class="jp">おのみものは なにに なさいますか</span>; ở phòng khám, bác sĩ hỏi <span class="jp">どう なさいましたか</span> (anh / chị bị làm sao ạ?). Mình làm thì dùng <span class="jp">いたします</span>.',
+      ],
+      tip: 'Bảng nhỏ dễ nhớ — người trên ↔ mình: <span class="jp">いいます</span> → <b class="jp">おっしゃいます</b> ↔ <span class="jp">もうします</span>; <span class="jp">みます</span> → <b class="jp">ごらんに なります</b> ↔ <span class="jp">はいけん します</span>; <span class="jp">します</span> → <b class="jp">なさいます</b> ↔ <span class="jp">いたします</span>. Thể て của おっしゃいます là <span class="jp">おっしゃって</span>, của なさいます là <span class="jp">なさって</span>.',
+      ex: [
+        { j: 'せんせいは |なんと |おっしゃいましたか。', r: 'sensei wa|nan to|osshaimashita ka?', v: 'Thầy đã nói gì vậy ạ?', k: '先生は何とおっしゃいましたか。' },
+        { j: 'すみません、|もう いちど |おっしゃって |ください。', r: 'sumimasen,|mou ichido|osshatte|kudasai.', v: 'Xin lỗi, xin (thầy / cô / quý khách) nói lại một lần nữa ạ.', k: 'すみません、もう一度おっしゃってください。' },
+        { j: 'しゃちょうは |あした |かえると |おっしゃいました。', r: 'shachou wa|ashita|kaeru to|osshaimashita.', v: 'Giám đốc đã nói là ngày mai sẽ về ạ.', k: '社長は明日帰るとおっしゃいました。' },
+        { j: 'この |しゃしんを |ごらんに |なりましたか。', r: 'kono|shashin o|goran ni|narimashita ka?', v: '(Thầy / cô) đã xem bức ảnh này chưa ạ?', k: 'この写真をご覧になりましたか。' },
+        { j: 'どうぞ |ごらん |ください。', r: 'douzo|goran|kudasai.', v: 'Xin mời xem ạ.', k: 'どうぞご覧ください。' },
+        { j: 'せんせいは |まいあさ |しんぶんを |ごらんに |なります。', r: 'sensei wa|maiasa|shinbun o|goran ni|narimasu.', v: 'Sáng nào thầy cũng đọc báo ạ.', k: '先生は毎朝新聞をご覧になります。' },
+        { j: 'しゅうまつは |なにを |なさいますか。', r: 'shuumatsu wa|nani o|nasaimasu ka?', v: 'Cuối tuần (thầy / anh / chị) làm gì ạ?', k: '週末は何をなさいますか。' },
+        { j: 'しゃちょうは |よく |ゴルフを |なさいます。', r: 'shachou wa|yoku|gorufu o|nasaimasu.', v: 'Giám đốc hay chơi golf ạ.', k: '社長はよくゴルフをなさいます。' },
+        { j: 'きょうは |どう |なさいましたか。', r: 'kyou wa|dou|nasaimashita ka?', v: 'Hôm nay anh / chị bị làm sao ạ? (bác sĩ hỏi bệnh nhân)', k: '今日はどうなさいましたか。' },
+        { j: 'おのみものは |なにに |なさいますか。', r: 'onomimono wa|nani ni|nasaimasu ka?', v: 'Quý khách dùng đồ uống gì ạ?', k: 'お飲み物は何になさいますか。' },
+        { j: 'では、|しりょうを |はいけん |します。', r: 'de wa,|shiryou o|haiken|shimasu.', v: 'Vậy tôi xin phép xem tài liệu ạ.', k: 'では、資料を拝見します。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['もうしましたか。', 'いたしましたか。'], why: 'Thầy là người nói → kính ngữ <b class="jp">おっしゃいます</b>. もうします là khi mình nói (khiêm nhường).' },
+        { ex: 1, tok: 2, wrong: ['もうして ', 'おっしゃいます '], why: 'Nhờ người trên nói lại → thể て <b class="jp">おっしゃって</b> ください. Không ghép thể ます với ください.' },
+        { ex: 3, tok: 2, wrong: ['はいけんに ', 'まいりに '], why: 'Người trên xem → <b class="jp">ごらんに なります</b>. はいけん します là khi mình xem.' },
+        { ex: 6, tok: 2, wrong: ['いたしますか。', 'もうしますか。'], why: 'Hỏi người trên làm gì → kính ngữ <b class="jp">なさいます</b>. いたします chỉ dùng cho việc mình làm.' },
+        { ex: 10, tok: 2, wrong: ['ごらん ', 'なさい '], why: 'Mình xem tài liệu của người khác → khiêm nhường <b class="jp">はいけん します</b>. ごらん là kính ngữ cho người trên.' },
+      ],
+      talk: [
+        { sit: 'Thầy giáo vừa giảng một câu mà bạn nghe không rõ. Bạn lịch sự nhờ thầy nói lại:', a: 1, wrong: [['すみません、もう いちど もうして ください。', 'sumimasen, mou ichido moushite kudasai.'], ['すみません、もう いちど いたして ください。', 'sumimasen, mou ichido itashite kudasai.']] },
+        { sit: 'Bạn làm thêm ở quán cà phê. Bạn hỏi khách muốn dùng đồ uống gì:', a: 9, wrong: [['おのみものは なにに いたしますか。', 'onomimono wa nani ni itashimasu ka?'], ['おのみものは なにに もうしますか。', 'onomimono wa nani ni moushimasu ka?']] },
+        { sit: 'Bạn muốn hỏi thầy giáo cuối tuần thầy thường làm gì:', a: 6, wrong: [['しゅうまつは なにを いたしますか。', 'shuumatsu wa nani o itashimasu ka?'], ['しゅうまつは なにを まいりますか。', 'shuumatsu wa nani o mairimasu ka?']] },
+        { sit: 'Bạn là bác sĩ. Bệnh nhân vừa bước vào phòng khám, bạn hỏi họ bị làm sao:', a: 8, wrong: [['きょうは どう いたしましたか。', 'kyou wa dou itashimashita ka?'], ['きょうは どう もうしましたか。', 'kyou wa dou moushimashita ka?']] },
+        { sit: 'Bạn đưa album ảnh chuyến đi cho cô giáo và mời cô xem:', a: 4, wrong: [['どうぞ はいけん ください。', 'douzo haiken kudasai.'], ['どうぞ ごらんに ください。', 'douzo goran ni kudasai.']] },
+        { sit: 'Khách hàng đưa cho bạn một tập tài liệu. Bạn nói khiêm tốn là xin phép xem:', a: 10, wrong: [['では、しりょうを ごらんに なります。', 'de wa, shiryou o goran ni narimasu.'], ['では、しりょうを ごらん します。', 'de wa, shiryou o goran shimasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118'],
   });
 })(window.SJ);
