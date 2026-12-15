@@ -19,6 +19,7 @@
  *  - g114: Sắp / đang / vừa mới 〜ところです (〜る・〜て いる・〜た ところです)
  *  - g115: Quyết định làm… 〜ことに します・〜ことに なります (〜ことに して います・なって います)
  *  - g116: Kính ngữ cơ bản いらっしゃいます・めしあがります・おります (nâng người trên, hạ mình)
+ *  - g117: Khiêm nhường ngữ まいります・もうします・いたします (hạ mình khi nói về việc của mình)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -771,10 +772,49 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn cùng lớp hỏi thầy đã ăn trưa chưa. Bạn thấy thầy ăn xong rồi, bạn trả lời:', a: 8, wrong: [['せんせいは もう ひるごはんを いただきました。', 'sensei wa mou hirugohan o itadakimashita.'], ['せんせいは もう ひるごはんを たべて おります。', 'sensei wa mou hirugohan o tabete orimasu.']] },
       ],
     },
+    g117: {
+      title: 'Khiêm nhường ngữ まいります・もうします・いたします', jp: 'まいります', icon: 'worker',
+      goal: 'Hạ mình lịch sự khi nói về việc của mình (hoặc người nhà, người cùng công ty) với người trên, khách hàng: まいります (đi / đến), もうします (tên là / nói), いたします (làm)',
+      pattern: { parts: [['Tôi / người phía mình + は', 'v'], ['まいります・もうします・いたします', 'p', 'mairimasu / moushimasu / itashimasu']], mean: 'Tôi đi / tôi tên là / tôi làm — nói khiêm tốn' },
+      points: [
+        '<b>Khiêm nhường ngữ</b> (<span class="jp">けんじょうご</span>) là cách <b>hạ mình xuống</b> để tỏ lòng kính trọng người nghe. Chỉ dùng cho việc <b>mình</b> làm, hoặc người nhà, người cùng công ty khi nói với người ngoài. Bài trước đã có <span class="jp">おります</span> (thay cho います); bài này thêm ba động từ nữa.',
+        '<b class="jp">まいります</b> thay cho <span class="jp">いきます・きます</span>: <span class="jp">あした また まいります</span> = mai tôi lại đến ạ. Ngược lại, người trên đi / đến thì dùng kính ngữ <span class="jp">いらっしゃいます</span>.',
+        '<b class="jp">もうします</b> thay cho <span class="jp">いいます</span>, hay dùng nhất khi xưng tên: <b class="jp">グエンと もうします</b> = tôi tên là Nguyễn ạ. Gọi điện cho công ty khác: <span class="jp">さくらぎんこうの すずきと もうします</span> (tên mình thì <b>không</b> thêm さん).',
+        '<b class="jp">いたします</b> thay cho <span class="jp">します</span>: <span class="jp">よろしく おねがい いたします</span>, <span class="jp">しつれい いたします</span>, <span class="jp">でんわ いたします</span>. Danh từ + します đều đổi được thành danh từ + いたします.',
+      ],
+      tip: 'Ở nhà ga Nhật, loa thường thông báo <span class="jp">まもなく でんしゃが まいります</span> (tàu sắp vào ga). Đây là cách nói lịch sự với hành khách, nghe quen tai lắm đó! Mẹo nhớ: <b>mình</b> thì まいります・もうします・いたします; <b>người trên</b> thì いらっしゃいます・めしあがります.',
+      ex: [
+        { j: 'わたしは |グエンと |もうします。', r: 'watashi wa|guen to|moushimasu.', v: 'Tôi tên là Nguyễn ạ.', k: '私はグエンと申します。' },
+        { j: 'あした |また |まいります。', r: 'ashita|mata|mairimasu.', v: 'Ngày mai tôi sẽ lại đến ạ.', k: '明日また参ります。' },
+        { j: 'らいげつ |にほんへ |まいります。', r: 'raigetsu|nihon e|mairimasu.', v: 'Tháng sau tôi sẽ sang Nhật ạ.', k: '来月日本へ参ります。' },
+        { j: 'どうぞ |よろしく |おねがい |いたします。', r: 'douzo|yoroshiku|onegai|itashimasu.', v: 'Rất mong được giúp đỡ ạ.', k: 'どうぞよろしくお願いいたします。' },
+        { j: 'では、|しつれい |いたします。', r: 'de wa,|shitsurei|itashimasu.', v: 'Vậy tôi xin phép (về / ra ngoài) ạ.', k: 'では、失礼いたします。' },
+        { j: 'その |しごとは |わたしが |いたします。', r: 'sono|shigoto wa|watashi ga|itashimasu.', v: 'Việc đó để tôi làm ạ.', k: 'その仕事は私がいたします。' },
+        { j: 'さくらぎんこうの |すずきと |もうします。', r: 'sakura ginkou no|suzuki to|moushimasu.', v: 'Tôi là Suzuki của ngân hàng Sakura ạ.', k: 'さくら銀行の鈴木と申します。' },
+        { j: 'まもなく |にばんせんに |でんしゃが |まいります。', r: 'mamonaku|nibansen ni|densha ga|mairimasu.', v: 'Tàu sắp vào đường ray số 2.', k: 'まもなく二番線に電車が参ります。' },
+        { j: 'あとで |また |でんわ |いたします。', r: 'ato de|mata|denwa|itashimasu.', v: 'Lát nữa tôi sẽ gọi điện lại ạ.', k: '後でまた電話いたします。' },
+        { j: 'わたしの |ははも |いっしょに |まいります。', r: 'watashi no|haha mo|issho ni|mairimasu.', v: 'Mẹ tôi cũng sẽ đi cùng ạ.', k: '私の母も一緒に参ります。' },
+        { j: 'きのう |きょうとへ |まいりました。', r: 'kinou|kyouto e|mairimashita.', v: 'Hôm qua tôi đã đi Kyoto ạ.', k: '昨日京都へ参りました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['おっしゃいます。', 'いらっしゃいます。'], why: 'Xưng tên mình một cách khiêm tốn → <b class="jp">〜と もうします</b>. Kính ngữ không dùng cho bản thân.' },
+        { ex: 1, tok: 2, wrong: ['いらっしゃいます。', 'めしあがります。'], why: 'Mình đến → hạ mình bằng <b class="jp">まいります</b>. いらっしゃいます chỉ dùng khi người trên đi / đến.' },
+        { ex: 3, tok: 3, wrong: ['いらっしゃいます。', 'もうします。'], why: '<span class="jp">おねがい します</span> nói khiêm tốn hơn là <b class="jp">おねがい いたします</b> (します → いたします).' },
+        { ex: 5, tok: 3, wrong: ['めしあがります。', 'もうします。'], why: 'Mình làm việc đó → <b class="jp">いたします</b> (khiêm nhường của します).' },
+        { ex: 9, tok: 3, wrong: ['いらっしゃいます。', 'もうします。'], why: 'Mẹ mình là người nhà, nói với người ngoài → hạ xuống bằng <b class="jp">まいります</b>, không nâng người nhà lên.' },
+      ],
+      talk: [
+        { sit: 'Ngày đầu đi làm thêm, bạn tự giới thiệu tên mình (Nguyễn) với quản lý:', a: 0, wrong: [['わたしは グエンと おっしゃいます。', 'watashi wa guen to osshaimasu.'], ['わたしは グエンさんと もうします。', 'watashi wa guen san to moushimasu.']] },
+        { sit: 'Bạn là Suzuki, nhân viên ngân hàng Sakura, gọi điện cho một công ty khác và xưng danh:', a: 6, wrong: [['さくらぎんこうの すずきさんと もうします。', 'sakura ginkou no suzuki san to moushimasu.'], ['さくらぎんこうの すずきと いらっしゃいます。', 'sakura ginkou no suzuki to irasshaimasu.']] },
+        { q: 'あしたも いらっしゃいますか。', qr: 'ashita mo irasshaimasu ka?', qv: 'Ngày mai bạn cũng đến chứ ạ? — Bạn trả lời khiêm tốn là mai sẽ lại đến.', a: 1, wrong: [['あした また いらっしゃいます。', 'ashita mata irasshaimasu.'], ['あした また めしあがります。', 'ashita mata meshiagarimasu.']] },
+        { sit: 'Hết giờ làm, bạn về trước và chào mọi người trong văn phòng một cách lịch sự:', a: 4, wrong: [['では、しつれい いらっしゃいます。', 'de wa, shitsurei irasshaimasu.'], ['では、しつれい まいります。', 'de wa, shitsurei mairimasu.']] },
+        { sit: 'Khách hàng gọi đến nhưng bạn đang bận. Bạn hứa lát nữa sẽ gọi lại:', a: 8, wrong: [['あとで また でんわ いらっしゃいます。', 'ato de mata denwa irasshaimasu.'], ['あとで また でんわ もうします。', 'ato de mata denwa moushimasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117'],
   });
 })(window.SJ);
