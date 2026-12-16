@@ -21,6 +21,7 @@
  *  - g116: Kính ngữ cơ bản いらっしゃいます・めしあがります・おります (nâng người trên, hạ mình)
  *  - g117: Khiêm nhường ngữ まいります・もうします・いたします (hạ mình khi nói về việc của mình)
  *  - g118: Kính ngữ おっしゃいます・ごらんに なります・なさいます (người trên nói / xem / làm)
+ *  - g119: Kính ngữ dạng お〜に なります・お〜ください (công thức dùng cho nhiều động từ)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -852,10 +853,50 @@ window.SJ = window.SJ || {};
         { sit: 'Khách hàng đưa cho bạn một tập tài liệu. Bạn nói khiêm tốn là xin phép xem:', a: 10, wrong: [['では、しりょうを ごらんに なります。', 'de wa, shiryou o goran ni narimasu.'], ['では、しりょうを ごらん します。', 'de wa, shiryou o goran shimasu.']] },
       ],
     },
+    g119: {
+      title: 'Kính ngữ お〜に なります・お〜ください', jp: 'おまち ください', icon: 'chair',
+      goal: 'Dùng công thức kính ngữ cho rất nhiều động từ: お + thân ます + に なります (người trên làm), お + thân ます + ください (mời / nhờ thật lịch sự), và ご〜ください với từ gốc Hán',
+      pattern: { parts: [['お + thân ます', 'v'], ['に なります / ください', 'p', 'ni narimasu / kudasai']], mean: '(Người trên) làm… / Xin mời (quý khách) làm… — nói kính trọng' },
+      points: [
+        'Hai bài trước học các động từ kính ngữ <b>riêng</b> (いらっしゃいます, おっしゃいます…). Nhưng phần lớn động từ không có dạng riêng, khi đó dùng <b>công thức</b>: <b class="jp">お + thân ます + に なります</b>. <span class="jp">かえります → かえり → <b>おかえりに なります</b></span>, <span class="jp">よみます → <b>およみに なります</b></span>, <span class="jp">でかけます → <b>おでかけに なります</b></span>.',
+        'Động từ nào đã có kính ngữ riêng thì dùng dạng riêng: <span class="jp">いきます・きます・います → いらっしゃいます</span>, <span class="jp">たべます → めしあがります</span>, <span class="jp">みます → ごらんに なります</span>, <span class="jp">いいます → おっしゃいます</span>, <span class="jp">します → なさいます</span>. Không nói <span class="jp">おみに なります</span>.',
+        '<b class="jp">お + thân ます + ください</b> là cách mời / nhờ <b>lịch sự hơn</b> 〜て ください, nghe rất nhiều ở cửa hàng, khách sạn, nhà ga: <span class="jp">まって ください → <b>おまち ください</b></span>, <span class="jp">はいって ください → <b>おはいり ください</b></span>, <span class="jp">すわって ください → <b>おかけ ください</b></span>. Nhớ: không có て, cũng không có に.',
+        'Từ gốc Hán (danh từ + します) thì dùng <b class="jp">ご</b> thay cho お: <span class="jp">りよう します → <b>ごりよう ください</b></span> (xin hãy sử dụng), <span class="jp">ちゅうい します → <b>ごちゅうい ください</b></span> (xin hãy chú ý).',
+      ],
+      tip: 'Kính ngữ chỉ dành cho <b>người khác</b>, không bao giờ dùng cho mình: nói <span class="jp">わたしは おかえりに なります</span> là sai. Đi tàu ở Nhật bạn sẽ nghe loa nói <span class="jp">あしもとに ごちゅうい ください</span> (xin chú ý bước chân) suốt đó!',
+      ex: [
+        { j: 'せんせいは |なんじに |おかえりに |なりますか。', r: 'sensei wa|nanji ni|okaeri ni|narimasu ka?', v: 'Thầy mấy giờ về ạ?', k: '先生は何時にお帰りになりますか。' },
+        { j: 'せんせいは |もう |おでかけに |なりました。', r: 'sensei wa|mou|odekake ni|narimashita.', v: 'Thầy đã ra ngoài rồi ạ.', k: '先生はもうお出かけになりました。' },
+        { j: 'この |ほんを |およみに |なりましたか。', r: 'kono|hon o|oyomi ni|narimashita ka?', v: '(Thầy / cô) đã đọc cuốn sách này chưa ạ?', k: 'この本をお読みになりましたか。' },
+        { j: 'しょうしょう |おまち |ください。', r: 'shoushou|omachi|kudasai.', v: 'Xin quý khách vui lòng đợi một chút ạ.', k: '少々お待ちください。' },
+        { j: 'どうぞ |おはいり |ください。', r: 'douzo|ohairi|kudasai.', v: 'Xin mời vào ạ.', k: 'どうぞお入りください。' },
+        { j: 'こちらに |おかけ |ください。', r: 'kochira ni|okake|kudasai.', v: 'Xin mời ngồi ở đây ạ.', k: 'こちらにおかけください。' },
+        { j: 'どうぞ |おつかい |ください。', r: 'douzo|otsukai|kudasai.', v: 'Xin cứ dùng ạ.', k: 'どうぞお使いください。' },
+        { j: 'エレベーターを |ごりよう |ください。', r: 'erebeetaa o|goriyou|kudasai.', v: 'Xin quý khách hãy dùng thang máy.', k: 'エレベーターをご利用ください。' },
+        { j: 'ぶちょうは |なにを |おのみに |なりますか。', r: 'buchou wa|nani o|onomi ni|narimasu ka?', v: 'Trưởng phòng uống gì ạ?', k: '部長は何をお飲みになりますか。' },
+        { j: 'あしもとに |ごちゅうい |ください。', r: 'ashimoto ni|gochuui|kudasai.', v: 'Xin hãy chú ý bước chân.', k: '足元にご注意ください。' },
+        { j: 'おきを |つけて |おかえり |ください。', r: 'oki o|tsukete|okaeri|kudasai.', v: 'Xin (quý khách) về cẩn thận ạ.', k: 'お気をつけてお帰りください。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['かえりに ', 'おかえって '], why: 'Công thức kính ngữ: <b class="jp">お + thân ます (かえり) + に なります</b> → おかえりに なります. Thiếu お hoặc dùng thể て đều sai.' },
+        { ex: 2, tok: 2, wrong: ['およんで ', 'よみに '], why: 'よみます → thân ます là よみ → <b class="jp">およみに なります</b>.' },
+        { ex: 3, tok: 1, wrong: ['おまって ', 'まち '], why: 'Nhờ thật lịch sự: <b class="jp">お + まち + ください</b>. Không ghép お với thể て, cũng không bỏ お.' },
+        { ex: 5, tok: 1, wrong: ['おかけて ', 'おかけに '], why: 'Mời ngồi: <b class="jp">おかけ ください</b>. お〜ください không có て, cũng không có に.' },
+        { ex: 7, tok: 1, wrong: ['おりよう ', 'りよう '], why: 'りよう là từ gốc Hán → dùng <b class="jp">ご</b>: ごりよう ください.' },
+      ],
+      talk: [
+        { sit: 'Bạn muốn hỏi thầy giáo hôm nay mấy giờ thầy về:', a: 0, wrong: [['せんせいは なんじに かえりに なりますか。', 'sensei wa nanji ni kaeri ni narimasu ka?'], ['せんせいは なんじに おかえり しますか。', 'sensei wa nanji ni okaeri shimasu ka?']] },
+        { sit: 'Bạn nghe điện thoại ở công ty và cần đi tìm người khách muốn gặp. Bạn nhờ khách chờ một chút:', a: 3, wrong: [['しょうしょう おまって ください。', 'shoushou omatte kudasai.'], ['しょうしょう おまちに なります。', 'shoushou omachi ni narimasu.']] },
+        { sit: 'Khách đến công ty. Bạn chỉ vào chiếc ghế và mời khách ngồi:', a: 5, wrong: [['こちらに おかけて ください。', 'kochira ni okakete kudasai.'], ['こちらに おかけに なります。', 'kochira ni okake ni narimasu.']] },
+        { sit: 'Cô giáo đến nhà bạn. Bạn mở cửa và mời cô vào nhà:', a: 4, wrong: [['どうぞ おはいって ください。', 'douzo ohaitte kudasai.'], ['どうぞ おはいりに なります。', 'douzo ohairi ni narimasu.']] },
+        { sit: 'Bạn làm thêm ở siêu thị và đọc thông báo mời khách đi thang máy:', a: 7, wrong: [['エレベーターを おりよう ください。', 'erebeetaa o oriyou kudasai.'], ['エレベーターを りよう ください。', 'erebeetaa o riyou kudasai.']] },
+        { sit: 'Trời tối, khách chuẩn bị ra về. Bạn chào khách và dặn về cẩn thận:', a: 10, wrong: [['おきを つけて かえり ください。', 'oki o tsukete kaeri kudasai.'], ['おきを つけて おかえりに なります。', 'oki o tsukete okaeri ni narimasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119'],
   });
 })(window.SJ);
