@@ -35,6 +35,6 @@ window.SJ = window.SJ || {};
       lessons: ['g60', 'g78', 'g85', 'g87', 'g88'] },
     { id: 'b10', jlpt: 'N4', icon: 'gradcap', title: 'Nâng cao', jp: 'もっと じょうずに',
       desc: 'Nếu… thì, dù… vẫn, thể khả năng, thể ý chí, lỡ… mất rồi, cho & nhận, điều kiện ば・なら, làm sẵn ておく, nghe nói そうです, hình như ようです・みたいです, vậy mà のに, vừa… lại còn し, thể bị động られます, thể sai khiến させます, nhờ giúp てくれませんか・てもらえませんか, để mà ために・ように, chắc chắn là はずです, sắp / đang / vừa mới ところです, quyết định làm ことに します・ことに なります.',
-      lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119'] },
+      lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120'] },
   ];
 })(window.SJ);
