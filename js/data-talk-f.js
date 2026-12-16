@@ -23,6 +23,7 @@
  *  - g118: Kính ngữ おっしゃいます・ごらんに なります・なさいます (người trên nói / xem / làm)
  *  - g119: Kính ngữ dạng お〜に なります・お〜ください (công thức dùng cho nhiều động từ)
  *  - g120: Khiêm nhường ngữ dạng お〜します・ご〜します (mình làm việc gì đó cho người trên)
+ *  - g121: Câu hỏi lồng 〜か・〜か どうか (không biết … hay không, … ở đâu / khi nào)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -934,10 +935,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn làm ở quầy gửi đồ. Khách đưa vali, bạn nói sẽ giữ giúp:', a: 9, wrong: [['おにもつを おあずかりに なります。', 'onimotsu o oazukari ni narimasu.'], ['おにもつを あずかって します。', 'onimotsu o azukatte shimasu.']] },
       ],
     },
+    g121: {
+      title: 'Câu hỏi lồng 〜か・〜か どうか', jp: 'いくか どうか', icon: 'question',
+      goal: 'Đưa một câu hỏi vào trong câu dài: thể thường + か khi có từ để hỏi (いつ くるか わかりません), thể thường + か どうか khi là câu hỏi có / không (ふるか どうか わかりません)',
+      pattern: { parts: [['Câu hỏi ở thể thường', 'v'], ['か / か どうか', 'p', 'ka / ka dou ka'], ['わかりません・しって いますか…', 'e', 'wakarimasen / shitte imasu ka']], mean: '(Không biết / có biết / hãy cho biết) … hay không, … gì / ở đâu / khi nào' },
+      points: [
+        'Khi muốn nói "tôi không biết <b>khi nào</b> anh ấy đến", ta đặt cả câu hỏi vào giữa câu lớn. Câu hỏi có <b>từ để hỏi</b> (なに, だれ, どこ, いつ, なんじ, どう…) thì dùng <b class="jp">thể thường + か</b>: <span class="jp">かれが いつ <b>くるか</b> わかりません</span>.',
+        'Câu hỏi <b>có / không</b> (không có từ để hỏi) thì dùng <b class="jp">thể thường + か どうか</b> (= … hay không): <span class="jp">あした あめが <b>ふるか どうか</b> わかりません</span> (không biết mai có mưa hay không).',
+        'Danh từ và tính từ đuôi な thì <b>bỏ だ</b> trước か: <span class="jp">あの ひとが <b>だれか</b></span>, <span class="jp">しずか<b>か どうか</b></span>, <span class="jp">がくせい<b>か どうか</b></span>. Tính từ đuôi い và động từ giữ nguyên thể thường: <span class="jp">やすいか どうか</span>, <span class="jp">かけたか どうか</span>.',
+        'Theo sau thường là các động từ "biết / hỏi / tìm hiểu": <span class="jp">わかりません</span>, <span class="jp">しって いますか</span>, <span class="jp">おしえて ください</span>, <span class="jp">しらべます</span>, <span class="jp">きいて みます</span>, <span class="jp">おぼえて いません</span>, <span class="jp">きめて いません</span>. Có từ để hỏi rồi thì <b>không</b> thêm どうか.',
+      ],
+      tip: 'Mẹo phân biệt: thử trả lời câu hỏi nhỏ bên trong. Trả lời được bằng "có / không" → dùng <b class="jp">か どうか</b>. Phải trả lời bằng một thông tin (giờ, nơi, người…) → chỉ dùng <b class="jp">か</b>. Nói chuyện thân mật, người Nhật còn hay nói <span class="jp">いくか いかないか</span> (đi hay không đi) thay cho いくか どうか.',
+      ex: [
+        { j: 'かいぎは |なんじに |はじまるか |しって いますか。', r: 'kaigi wa|nanji ni|hajimaru ka|shitte imasu ka?', v: 'Bạn có biết cuộc họp bắt đầu lúc mấy giờ không?', k: '会議は何時に始まるか知っていますか。' },
+        { j: 'かれが |いつ |くるか |わかりません。', r: 'kare ga|itsu|kuru ka|wakarimasen.', v: 'Tôi không biết khi nào anh ấy đến.', k: '彼がいつ来るか分かりません。' },
+        { j: 'えきが |どこに |あるか |おしえて ください。', r: 'eki ga|doko ni|aru ka|oshiete kudasai.', v: 'Xin hãy chỉ cho tôi nhà ga ở đâu.', k: '駅がどこにあるか教えてください。' },
+        { j: 'あした |あめが |ふるか どうか |わかりません。', r: 'ashita|ame ga|furu ka dou ka|wakarimasen.', v: 'Tôi không biết ngày mai có mưa hay không.', k: '明日雨が降るかどうか分かりません。' },
+        { j: 'この |みせが |やすいか どうか |しらべて みます。', r: 'kono|mise ga|yasui ka dou ka|shirabete mimasu.', v: 'Tôi sẽ thử tìm hiểu xem cửa hàng này có rẻ không.', k: 'この店が安いかどうか調べてみます。' },
+        { j: 'かぎを |かけたか どうか |おぼえて いません。', r: 'kagi o|kaketa ka dou ka|oboete imasen.', v: 'Tôi không nhớ là đã khoá cửa hay chưa.', k: '鍵をかけたかどうか覚えていません。' },
+        { j: 'せんせいに |しゅくだいが |あるか どうか |きいて みます。', r: 'sensei ni|shukudai ga|aru ka dou ka|kiite mimasu.', v: 'Tôi sẽ thử hỏi thầy xem có bài tập về nhà không.', k: '先生に宿題があるかどうか聞いてみます。' },
+        { j: 'パーティーに |いくか どうか |まだ |きめて いません。', r: 'paatii ni|iku ka dou ka|mada|kimete imasen.', v: 'Tôi vẫn chưa quyết định có đi tiệc hay không.', k: 'パーティーに行くかどうかまだ決めていません。' },
+        { j: 'あの |ひとが |だれか |しって いますか。', r: 'ano|hito ga|dare ka|shitte imasu ka?', v: 'Bạn có biết người kia là ai không?', k: 'あの人が誰か知っていますか。' },
+        { j: 'その |レストランが |しずかか どうか |わかりますか。', r: 'sono|resutoran ga|shizuka ka dou ka|wakarimasu ka?', v: 'Bạn có biết nhà hàng đó có yên tĩnh không?', k: 'そのレストランが静かかどうか分かりますか。' },
+        { j: 'なにを |かったら いいか |わかりません。', r: 'nani o|kattara ii ka|wakarimasen.', v: 'Tôi không biết nên mua cái gì thì được.', k: '何を買ったらいいか分かりません。' },
+        { j: 'おいしいか どうか |たべて みて ください。', r: 'oishii ka dou ka|tabete mite kudasai.', v: 'Bạn ăn thử xem có ngon không nhé.', k: 'おいしいかどうか食べてみてください。' },
+      ],
+      fill: [
+        { ex: 1, tok: 2, wrong: ['くるか どうか ', 'くるを '], why: 'Đã có từ để hỏi <span class="jp">いつ</span> → chỉ dùng <b class="jp">くるか</b>, không thêm どうか.' },
+        { ex: 3, tok: 2, wrong: ['ふるだか どうか ', 'ふって どうか '], why: 'Câu hỏi có / không → <b class="jp">thể thường + か どうか</b>: ふるか どうか. Không thêm だ, không dùng thể て.' },
+        { ex: 5, tok: 1, wrong: ['かけたの どうか ', 'かけて どうか '], why: 'Đã khoá hay chưa là câu hỏi có / không → thể た + <b class="jp">か どうか</b>: かけたか どうか.' },
+        { ex: 8, tok: 2, wrong: ['だれが ', 'だれか どうか '], why: 'Danh từ để hỏi だれ + <b class="jp">か</b> → だれか. Có từ để hỏi thì không thêm どうか.' },
+        { ex: 9, tok: 2, wrong: ['しずかだか どうか ', 'しずかな どうか '], why: 'Tính từ đuôi な bỏ だ / な rồi thêm <b class="jp">か どうか</b>: しずかか どうか.' },
+      ],
+      talk: [
+        { sit: 'Bạn muốn hỏi đồng nghiệp có biết cuộc họp bắt đầu lúc mấy giờ không:', a: 0, wrong: [['かいぎは なんじに はじまるか どうか しって いますか。', 'kaigi wa nanji ni hajimaru ka dou ka shitte imasu ka?'], ['かいぎは なんじに はじまるを しって いますか。', 'kaigi wa nanji ni hajimaru o shitte imasu ka?']] },
+        { sit: 'Bạn bị lạc và nhờ người đi đường chỉ xem nhà ga ở đâu:', a: 2, wrong: [['えきが どこに あるか どうか おしえて ください。', 'eki ga doko ni aru ka dou ka oshiete kudasai.'], ['えきが どこに あるを おしえて ください。', 'eki ga doko ni aru o oshiete kudasai.']] },
+        { sit: 'Bạn bè hỏi mai có mưa không. Bạn trả lời là mình không biết mai có mưa hay không:', a: 3, wrong: [['あした あめが ふるだか どうか わかりません。', 'ashita ame ga furu da ka dou ka wakarimasen.'], ['あした あめが ふって どうか わかりません。', 'ashita ame ga futte dou ka wakarimasen.']] },
+        { sit: 'Vừa ra khỏi nhà, bạn chợt lo không nhớ mình đã khoá cửa chưa:', a: 5, wrong: [['かぎを かけたの どうか おぼえて いません。', 'kagi o kaketa no dou ka oboete imasen.'], ['かぎを かけて どうか おぼえて いません。', 'kagi o kakete dou ka oboete imasen.']] },
+        { sit: 'Bạn bè rủ đi tiệc cuối tuần, nhưng bạn vẫn đang phân vân:', a: 7, wrong: [['パーティーに いくの どうか まだ きめて いません。', 'paatii ni iku no dou ka mada kimete imasen.'], ['パーティーに いって どうか まだ きめて いません。', 'paatii ni itte dou ka mada kimete imasen.']] },
+        { sit: 'Bạn bè không chắc có bài tập về nhà không. Bạn nói sẽ thử hỏi thầy:', a: 6, wrong: [['せんせいに しゅくだいが あるか なにか きいて みます。', 'sensei ni shukudai ga aru ka nanika kiite mimasu.'], ['せんせいに しゅくだいが あって どうか きいて みます。', 'sensei ni shukudai ga atte dou ka kiite mimasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121'],
   });
 })(window.SJ);
