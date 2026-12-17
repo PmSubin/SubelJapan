@@ -25,6 +25,7 @@
  *  - g120: Khiêm nhường ngữ dạng お〜します・ご〜します (mình làm việc gì đó cho người trên)
  *  - g121: Câu hỏi lồng 〜か・〜か どうか (không biết … hay không, … ở đâu / khi nào)
  *  - g122: Có lẽ… 〜かもしれません (không chắc, かも thân mật, từ chối khéo)
+ *  - g123: … cũng không sao 〜ても かまいません (cho phép lịch sự, 〜なくても・〜でも かまいません)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1017,10 +1018,51 @@ window.SJ = window.SJ || {};
         { sit: 'Người quen rủ mai đi chơi nhưng bạn bận. Bạn từ chối thật khéo kiểu người Nhật:', a: 9, wrong: [['あしたは ちょっと むずかしいだ かもしれません。', 'ashita wa chotto muzukashii da kamoshiremasen.'], ['あしたは ちょっと むずかしく かもしれません。', 'ashita wa chotto muzukashiku kamoshiremasen.']] },
       ],
     },
+    g123: {
+      title: '… cũng không sao', jp: '〜ても かまいません', icon: 'thumb',
+      goal: 'Cho phép và xin phép lịch sự bằng 〜ても かまいません (… cũng được, không sao), nói "không cần … cũng được" bằng 〜なくても かまいません, và "ngày mai / tiếng Anh cũng được" bằng 〜でも かまいません',
+      pattern: { parts: [['Động từ / tính từ thể て', 'v'], ['も', 'p', 'mo'], ['かまいません', 'e', 'kamaimasen']], mean: '… cũng được / … cũng không sao' },
+      points: [
+        '<b class="jp">〜ても かまいません</b> = "… cũng được, không sao đâu". Nghĩa giống <span class="jp">〜ても いいです</span> nhưng <b>lịch sự, trang trọng hơn</b>, hay nghe ở cửa hàng, công ty, trường học: <span class="jp">ここで しゃしんを とっても かまいません</span>. Muốn xin phép thì thêm か: <span class="jp">まどを あけても かまいませんか</span>.',
+        'Cách ghép: <b>động từ thể て + も</b> (とって → <span class="jp">とっても</span>); <b>tính từ い</b> bỏ い thêm <b class="jp">くても</b> (せまい → <span class="jp">せまくても</span>); <b>danh từ / tính từ な</b> thêm <b class="jp">でも</b> (<span class="jp">あしたでも</span>, <span class="jp">えいごでも</span>, <span class="jp">しずかでも</span>).',
+        'Thể phủ định <b class="jp">〜なくても かまいません</b> = "không cần … cũng được": こない → <span class="jp">こなくても かまいません</span>, たべない → <span class="jp">たべなくても かまいません</span>. Danh từ / tính từ な thì dùng <span class="jp">〜じゃ なくても</span>: <span class="jp">じょうずじゃ なくても かまいません</span>.',
+        'Trả lời khi người khác hỏi 〜ても かまいませんか: đồng ý thì <b class="jp">ええ、かまいませんよ</b> hoặc <span class="jp">どうぞ</span>; không đồng ý thì nói khéo <b class="jp">すみません、ちょっと…</b>. Ghép với từ để hỏi + でも: <span class="jp">いつでも・なんでも・どこでも かまいません</span> = lúc nào / gì / đâu cũng được.',
+      ],
+      tip: 'かまいません nghĩa gốc là "tôi không bận tâm". Nói với bạn bè thì đổi thành thể thường <b class="jp">〜ても かまわない</b> hoặc quen hơn là <b class="jp">〜ても いいよ</b>. Còn ở chỗ làm, nghe sếp nói <span class="jp">あしたでも かまいません</span> là có thể thở phào rồi đó!',
+      ex: [
+        { j: 'ここで |しゃしんを |とっても |かまいません。', r: 'koko de|shashin o|totte mo|kamaimasen.', v: 'Ở đây chụp ảnh cũng được.', k: 'ここで写真を撮ってもかまいません。' },
+        { j: 'えんぴつで |かいても |かまいません。', r: 'enpitsu de|kaite mo|kamaimasen.', v: 'Viết bằng bút chì cũng được.', k: '鉛筆で書いてもかまいません。' },
+        { j: 'まどを |あけても |かまいませんか。', r: 'mado o|akete mo|kamaimasen ka?', v: 'Tôi mở cửa sổ có được không ạ?', k: '窓を開けてもかまいませんか。' },
+        { j: 'ええ、|かまいませんよ。', r: 'ee,|kamaimasen yo.', v: 'Vâng, không sao đâu.', k: 'ええ、かまいませんよ。' },
+        { j: 'あした |こなくても |かまいません。', r: 'ashita|konakute mo|kamaimasen.', v: 'Ngày mai không đến cũng được.', k: '明日来なくてもかまいません。' },
+        { j: 'ぜんぶ |たべなくても |かまいません。', r: 'zenbu|tabenakute mo|kamaimasen.', v: 'Không ăn hết cũng không sao.', k: '全部食べなくてもかまいません。' },
+        { j: 'しゅくだいは |あしたでも |かまいません。', r: 'shukudai wa|ashita de mo|kamaimasen.', v: 'Bài tập để ngày mai nộp cũng được.', k: '宿題は明日でもかまいません。' },
+        { j: 'へやが |せまくても |かまいません。', r: 'heya ga|semakute mo|kamaimasen.', v: 'Phòng chật một chút cũng không sao.', k: '部屋が狭くてもかまいません。' },
+        { j: 'えいごでも |かまいませんか。', r: 'eigo de mo|kamaimasen ka?', v: 'Nói bằng tiếng Anh có được không ạ?', k: '英語でもかまいませんか。' },
+        { j: 'いつでも |かまいません。', r: 'itsu demo|kamaimasen.', v: 'Lúc nào cũng được.', k: 'いつでもかまいません。' },
+        { j: 'すみません、|となりに |すわっても |かまいませんか。', r: 'sumimasen,|tonari ni|suwatte mo|kamaimasen ka?', v: 'Xin lỗi, tôi ngồi cạnh có được không ạ?', k: 'すみません、隣に座ってもかまいませんか。' },
+        { j: 'じょうずじゃ なくても |かまいません。', r: 'jouzu ja nakute mo|kamaimasen.', v: 'Không giỏi cũng không sao đâu.', k: '上手じゃなくてもかまいません。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['とって ', 'とるも '], why: 'Động từ <b>thể て + も</b>: とって → <b class="jp">とっても</b> かまいません. Thiếu も hoặc dùng thể từ điển đều sai.' },
+        { ex: 4, tok: 1, wrong: ['こないでも ', 'きなくても '], why: 'Phủ định: こない → bỏ い thêm くても → <b class="jp">こなくても</b>. Thể ない của くる đọc là こ, không phải き.' },
+        { ex: 6, tok: 1, wrong: ['あしたても ', 'あしたで '], why: 'Danh từ + <b class="jp">でも</b> かまいません: あしたでも = ngày mai cũng được.' },
+        { ex: 7, tok: 1, wrong: ['せまいても ', 'せまいでも '], why: 'Tính từ い bỏ い thêm <b class="jp">くても</b>: せまい → せまくても.' },
+        { ex: 11, tok: 0, wrong: ['じょうずくなくても ', 'じょうずないでも '], why: 'Tính từ な ở thể phủ định: じょうずじゃ ない → <b class="jp">じょうずじゃ なくても</b>.' },
+      ],
+      talk: [
+        { sit: 'Phòng học nóng quá. Bạn lịch sự hỏi thầy giáo xem mình mở cửa sổ có được không:', a: 2, wrong: [['まどを あけて かまいませんか。', 'mado o akete kamaimasen ka?'], ['まどを あけるも かまいませんか。', 'mado o akeru mo kamaimasen ka?']] },
+        { sit: 'Người bên cạnh hỏi bạn: "まどを あけても かまいませんか". Bạn đồng ý:', a: 3, wrong: [['ええ、かまいますよ。', 'ee, kamaimasu yo.'], ['ええ、かまって ください。', 'ee, kamatte kudasai.']] },
+        { sit: 'Trên xe buýt đông người, bạn muốn hỏi xem mình ngồi ghế trống bên cạnh có được không:', a: 10, wrong: [['すみません、となりに すわって かまいませんか。', 'sumimasen, tonari ni suwatte kamaimasen ka?'], ['すみません、となりに すわるでも かまいませんか。', 'sumimasen, tonari ni suwaru de mo kamaimasen ka?']] },
+        { sit: 'Bạn là quản lý. Ngày mai cửa hàng vắng khách, bạn bảo nhân viên làm thêm là không đến cũng được:', a: 4, wrong: [['あした こないでも かまいません。', 'ashita konai de mo kamaimasen.'], ['あした きなくても かまいません。', 'ashita kinakute mo kamaimasen.']] },
+        { sit: 'Học sinh xin lỗi vì chưa làm xong bài tập. Cô giáo hiền lành bảo nộp ngày mai cũng được:', a: 6, wrong: [['しゅくだいは あしたても かまいません。', 'shukudai wa ashita te mo kamaimasen.'], ['しゅくだいは あしたで かまいません。', 'shukudai wa ashita de kamaimasen.']] },
+        { sit: 'Bạn đi tìm thuê nhà. Nhân viên hỏi bạn có cần phòng rộng không, bạn nói phòng chật cũng không sao:', a: 7, wrong: [['へやが せまいても かまいません。', 'heya ga semai te mo kamaimasen.'], ['へやが せまいでも かまいません。', 'heya ga semai de mo kamaimasen.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123'],
   });
 })(window.SJ);
