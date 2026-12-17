@@ -24,6 +24,7 @@
  *  - g119: Kính ngữ dạng お〜に なります・お〜ください (công thức dùng cho nhiều động từ)
  *  - g120: Khiêm nhường ngữ dạng お〜します・ご〜します (mình làm việc gì đó cho người trên)
  *  - g121: Câu hỏi lồng 〜か・〜か どうか (không biết … hay không, … ở đâu / khi nào)
+ *  - g122: Có lẽ… 〜かもしれません (không chắc, かも thân mật, từ chối khéo)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -976,10 +977,50 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn bè không chắc có bài tập về nhà không. Bạn nói sẽ thử hỏi thầy:', a: 6, wrong: [['せんせいに しゅくだいが あるか なにか きいて みます。', 'sensei ni shukudai ga aru ka nanika kiite mimasu.'], ['せんせいに しゅくだいが あって どうか きいて みます。', 'sensei ni shukudai ga atte dou ka kiite mimasu.']] },
       ],
     },
+    g122: {
+      title: 'Có lẽ… 〜かもしれません', jp: '〜かもしれません', icon: 'cloudy',
+      goal: 'Nói điều có thể xảy ra nhưng mình không chắc (khoảng một nửa): thể thường + かもしれません, danh từ / tính từ な bỏ だ, dạng thân mật かも, và cách từ chối khéo ちょっと むずかしい かもしれません',
+      pattern: { parts: [['Câu ở thể thường (danh từ / tính từ な bỏ だ)', 'v'], ['かもしれません', 'p', 'kamoshiremasen']], mean: 'Có lẽ… / Không chừng… (không chắc lắm)' },
+      points: [
+        '<b class="jp">〜かもしれません</b> = "có lẽ…, không chừng…", dùng khi mình nghĩ một điều <b>có thể</b> đúng nhưng <b>không chắc</b>, khả năng chỉ khoảng một nửa: <span class="jp">あしたは あめが ふる <b>かもしれません</b></span> = mai có lẽ trời mưa (cũng có thể không).',
+        '<b>Động từ</b> và <b>tính từ い</b> giữ nguyên thể thường, cả thể ない và thể た: <span class="jp">おくれる・こない・わすれた かもしれません</span>, <span class="jp">たかい かもしれません</span>. Đừng dùng thể ます trước かもしれません.',
+        '<b>Danh từ</b> và <b>tính từ な</b> thì <b>bỏ だ</b>, không thêm な hay の: <span class="jp">びょうき かもしれません</span>, <span class="jp">ひま かもしれません</span>, <span class="jp">しずか かもしれません</span>. Muốn nhấn "biết đâu đấy" thì thêm <b class="jp">もしかしたら</b> ở đầu câu.',
+        'So độ chắc chắn: <span class="jp">〜はずです</span> (chắc chắn, có căn cứ) &gt; <span class="jp">〜でしょう</span> (chắc là) &gt; <b class="jp">〜かもしれません</b> (có lẽ, không chắc). Nói với bạn thân thì dùng <b class="jp">かもしれない</b> hoặc gọn hơn nữa là <b class="jp">かも</b>.',
+      ],
+      tip: 'Người Nhật rất hay dùng かもしれません để <b>từ chối khéo</b>: <span class="jp">あしたは ちょっと むずかしい かもしれません</span> nghe như "mai thì hơi khó…" nhưng thật ra là "không được" đó. Nghe câu này thì đừng hỏi lại "vậy là được hay không?" nhé!',
+      ex: [
+        { j: 'あしたは |あめが |ふる |かもしれません。', r: 'ashita wa|ame ga|furu|kamoshiremasen', v: 'Ngày mai có lẽ trời mưa.', k: '明日は雨が降るかもしれません。' },
+        { j: 'みちが |こんで |いるから、|すこし |おくれる |かもしれません。', r: 'michi ga|konde|iru kara,|sukoshi|okureru|kamoshiremasen', v: 'Đường đang đông nên có lẽ tôi sẽ đến muộn một chút.', k: '道が混んでいるから、少し遅れるかもしれません。' },
+        { j: 'この |かばんは |ちょっと |たかい |かもしれません。', r: 'kono|kaban wa|chotto|takai|kamoshiremasen', v: 'Cái túi này có lẽ hơi đắt.', k: 'このかばんはちょっと高いかもしれません。' },
+        { j: 'たなかさんは |びょうき |かもしれません。', r: 'Tanaka-san wa|byouki|kamoshiremasen', v: 'Có lẽ chị Tanaka bị ốm.', k: '田中さんは病気かもしれません。' },
+        { j: 'どようびなら |ひま |かもしれません。', r: 'doyoubi nara|hima|kamoshiremasen', v: 'Nếu là thứ Bảy thì có lẽ mình rảnh.', k: '土曜日なら暇かもしれません。' },
+        { j: 'さいふを |でんしゃに |わすれた |かもしれません。', r: 'saifu o|densha ni|wasureta|kamoshiremasen', v: 'Không chừng tôi đã để quên ví trên tàu.', k: '財布を電車に忘れたかもしれません。' },
+        { j: 'かれは |パーティーに |こない |かもしれません。', r: 'kare wa|paatii ni|konai|kamoshiremasen', v: 'Có lẽ anh ấy sẽ không đến bữa tiệc.', k: '彼はパーティーに来ないかもしれません。' },
+        { j: 'もしかしたら、|あの |ひとは |せんせい |かもしれません。', r: 'moshikashitara,|ano|hito wa|sensei|kamoshiremasen', v: 'Biết đâu người kia là thầy giáo đấy.', k: 'もしかしたら、あの人は先生かもしれません。' },
+        { j: 'その |みせは |しずか |かもしれません。', r: 'sono|mise wa|shizuka|kamoshiremasen', v: 'Quán đó có lẽ yên tĩnh.', k: 'その店は静かかもしれません。' },
+        { j: 'あしたは |ちょっと |むずかしい |かもしれません。', r: 'ashita wa|chotto|muzukashii|kamoshiremasen', v: 'Ngày mai thì có lẽ hơi khó… (từ chối khéo)', k: '明日はちょっと難しいかもしれません。' },
+        { j: 'あの |みせ、|もう |しまって |いる |かも。', r: 'ano|mise,|mou|shimatte|iru|kamo', v: 'Quán kia có khi đóng cửa rồi đấy. (nói thân mật)', k: 'あの店、もう閉まっているかも。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['ふります ', 'ふって '], why: 'Trước かもしれません dùng <b>thể thường</b>: <b class="jp">ふる</b> かもしれません, không dùng thể ます hay thể て.' },
+        { ex: 3, tok: 1, wrong: ['びょうきだ ', 'びょうきの '], why: 'Danh từ <b>bỏ だ</b> rồi thêm かもしれません: <b class="jp">びょうき</b> かもしれません.' },
+        { ex: 8, tok: 2, wrong: ['しずかな ', 'しずかだ '], why: 'Tính từ な bỏ だ, cũng không thêm な: <b class="jp">しずか</b> かもしれません.' },
+        { ex: 5, tok: 2, wrong: ['わすれました ', 'わすれて '], why: 'Việc có lẽ đã xảy ra → thể た thường <b class="jp">わすれた</b> + かもしれません.' },
+        { ex: 6, tok: 2, wrong: ['きない ', 'こなくて '], why: 'Thể ない của くる là <b class="jp">こない</b>: こない かもしれません = có lẽ không đến.' },
+      ],
+      talk: [
+        { sit: 'Bạn bè rủ mai đi dã ngoại. Bạn xem dự báo thời tiết thấy trời có thể mưa:', a: 0, wrong: [['あしたは あめが ふります かもしれません。', 'ashita wa ame ga furimasu kamoshiremasen.'], ['あしたは あめが ふって かもしれません。', 'ashita wa ame ga futte kamoshiremasen.']] },
+        { sit: 'Bạn nhắn cho đồng nghiệp: đường đang đông nên có lẽ bạn đến muộn một chút:', a: 1, wrong: [['みちが こんで いるから、すこし おくれて かもしれません。', 'michi ga konde iru kara, sukoshi okurete kamoshiremasen.'], ['みちが こんで いるから、すこし おくれます かもしれません。', 'michi ga konde iru kara, sukoshi okuremasu kamoshiremasen.']] },
+        { sit: 'Chị Tanaka hôm nay không đến lớp mà cũng không nhắn gì. Bạn đoán:', a: 3, wrong: [['たなかさんは びょうきだ かもしれません。', 'Tanaka-san wa byouki da kamoshiremasen.'], ['たなかさんは びょうきの かもしれません。', 'Tanaka-san wa byouki no kamoshiremasen.']] },
+        { sit: 'Tìm mãi không thấy ví, bạn chợt nghĩ không chừng đã để quên trên tàu:', a: 5, wrong: [['さいふを でんしゃに わすれて かもしれません。', 'saifu o densha ni wasurete kamoshiremasen.'], ['さいふを でんしゃに わすれました かもしれません。', 'saifu o densha ni wasuremashita kamoshiremasen.']] },
+        { sit: 'Bạn bè hỏi cuối tuần có rảnh không. Bạn nói nếu là thứ Bảy thì có lẽ rảnh:', a: 4, wrong: [['どようびなら ひまだ かもしれません。', 'doyoubi nara hima da kamoshiremasen.'], ['どようびなら ひまな かもしれません。', 'doyoubi nara hima na kamoshiremasen.']] },
+        { sit: 'Người quen rủ mai đi chơi nhưng bạn bận. Bạn từ chối thật khéo kiểu người Nhật:', a: 9, wrong: [['あしたは ちょっと むずかしいだ かもしれません。', 'ashita wa chotto muzukashii da kamoshiremasen.'], ['あしたは ちょっと むずかしく かもしれません。', 'ashita wa chotto muzukashiku kamoshiremasen.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122'],
   });
 })(window.SJ);
