@@ -26,6 +26,7 @@
  *  - g121: Câu hỏi lồng 〜か・〜か どうか (không biết … hay không, … ở đâu / khi nào)
  *  - g122: Có lẽ… 〜かもしれません (không chắc, かも thân mật, từ chối khéo)
  *  - g123: … cũng không sao 〜ても かまいません (cho phép lịch sự, 〜なくても・〜でも かまいません)
+ *  - g124: Mong ai đó làm… 〜て ほしいです (〜ないで ほしいです, khác 〜たい, nhờ người trên thì dùng 〜て いただけませんか)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1059,10 +1060,50 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn đi tìm thuê nhà. Nhân viên hỏi bạn có cần phòng rộng không, bạn nói phòng chật cũng không sao:', a: 7, wrong: [['へやが せまいても かまいません。', 'heya ga semai te mo kamaimasen.'], ['へやが せまいでも かまいません。', 'heya ga semai de mo kamaimasen.']] },
       ],
     },
+    g124: {
+      title: 'Mong ai đó làm…', jp: '〜て ほしいです', icon: 'star',
+      goal: 'Nói mình mong người khác (hoặc sự việc) làm gì bằng 〜て ほしいです, mong đừng làm gì bằng 〜ないで ほしいです, và biết khi nào nên đổi sang cách nhờ lịch sự',
+      pattern: { parts: [['Người', 'n'], ['に', 'p', 'ni'], ['Động từ thể て', 'v'], ['ほしいです', 'e', 'hoshii desu']], mean: 'Mong (người đó) làm …' },
+      points: [
+        '<b class="jp">〜て ほしいです</b> = "mình mong / muốn <b>người khác</b> làm …". Khác với <span class="jp">〜たいです</span> là <b>mình</b> muốn làm: <span class="jp">にほんへ いきたいです</span> (tôi muốn đi Nhật) ↔ <span class="jp">りょうしんに にほんへ きて ほしいです</span> (tôi muốn bố mẹ sang Nhật).',
+        'Người mà mình mong họ làm đi với <b class="jp">に</b>: <span class="jp">あにに おしえて ほしいです</span>. Cách ghép: động từ <b>thể て</b> + ほしいです (おしえる → <span class="jp">おしえて</span>, くる → <span class="jp">きて</span>, なる → <span class="jp">なって</span>).',
+        'Mong ai đó <b>đừng</b> làm: <b>thể ない + で</b> ほしいです: すわない → <b class="jp">すわないで ほしいです</b>, いわない → <span class="jp">いわないで ほしいです</span>. Không nói <span class="jp">〜なくて ほしい</span>.',
+        'Cũng dùng cho thời tiết, sự việc (không có người): <span class="jp">あしたは はれて ほしいです</span> (mong mai trời nắng), <span class="jp">はやく はるに なって ほしいです</span>. Nhớ: <span class="jp">N が ほしいです</span> là muốn có <b>đồ vật</b>, còn <b class="jp">〜て ほしいです</b> là mong một <b>hành động</b>.',
+      ],
+      tip: 'Nói thẳng <span class="jp">〜て ほしいです</span> với thầy cô, sếp, khách nghe hơi giống ra lệnh. Với người trên hãy nhờ bằng <b class="jp">〜て いただけませんか</b> (bài g111). Với bạn bè, người Nhật hay nói mềm <b class="jp">〜て ほしいんですけど…</b> rồi bỏ lửng để người nghe tự hiểu.',
+      ex: [
+        { j: 'ともだちに |きて |ほしいです。', r: 'tomodachi ni|kite|hoshii desu.', v: 'Tôi mong bạn bè đến.', k: '友達に来てほしいです。' },
+        { j: 'りょうしんに |にほんへ |きて |ほしいです。', r: 'ryoushin ni|nihon e|kite|hoshii desu.', v: 'Tôi muốn bố mẹ sang Nhật chơi.', k: '両親に日本へ来てほしいです。' },
+        { j: 'もっと |ゆっくり |はなして |ほしいです。', r: 'motto|yukkuri|hanashite|hoshii desu.', v: 'Tôi mong (người ta) nói chậm hơn chút.', k: 'もっとゆっくり話してほしいです。' },
+        { j: 'へやで |たばこを |すわないで |ほしいです。', r: 'heya de|tabako o|suwanaide|hoshii desu.', v: 'Mong bạn đừng hút thuốc trong phòng.', k: '部屋でたばこを吸わないでほしいです。' },
+        { j: 'あまり |むりを |しないで |ほしいです。', r: 'amari|muri o|shinaide|hoshii desu.', v: 'Mong bạn đừng cố quá sức.', k: 'あまり無理をしないでほしいです。' },
+        { j: 'だれに |てつだって |ほしいですか。', r: 'dare ni|tetsudatte|hoshii desu ka?', v: 'Bạn muốn ai giúp?', k: '誰に手伝ってほしいですか。' },
+        { j: 'あにに |しゅくだいを |おしえて |ほしいです。', r: 'ani ni|shukudai o|oshiete|hoshii desu.', v: 'Tôi muốn anh trai chỉ bài tập cho.', k: '兄に宿題を教えてほしいです。' },
+        { j: 'はやく |はるに |なって |ほしいです。', r: 'hayaku|haru ni|natte|hoshii desu.', v: 'Mong mùa xuân mau đến.', k: '早く春になってほしいです。' },
+        { j: 'あしたは |はれて |ほしいです。', r: 'ashita wa|harete|hoshii desu.', v: 'Mong ngày mai trời nắng.', k: '明日は晴れてほしいです。' },
+        { j: 'この ことは |だれにも |いわないで |ほしいです。', r: 'kono koto wa|dare ni mo|iwanaide|hoshii desu.', v: 'Chuyện này mong bạn đừng nói với ai.', k: 'このことは誰にも言わないでほしいです。' },
+        { j: 'ちょっと |てつだって |ほしいんですけど…', r: 'chotto|tetsudatte|hoshii n desu kedo...', v: 'Mình muốn nhờ bạn giúp một chút…', k: 'ちょっと手伝ってほしいんですけど…' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['くる ', 'きた '], why: 'Động từ <b>thể て</b> + ほしいです: くる → <b class="jp">きて</b> ほしいです.' },
+        { ex: 6, tok: 0, wrong: ['あにが ', 'あにを '], why: 'Người mà mình mong họ làm đi với <b class="jp">に</b>: <span class="jp">あにに おしえて ほしいです</span>.' },
+        { ex: 3, tok: 2, wrong: ['すわなくて ', 'すって '], why: 'Mong <b>đừng</b> làm: thể ない + <b class="jp">で</b>: すわない → <b class="jp">すわないで</b> ほしいです. すって ほしい lại là mong hút thuốc!' },
+        { ex: 7, tok: 2, wrong: ['なりて ', 'なる '], why: 'なる (trở nên) → thể て là <b class="jp">なって</b>.' },
+        { ex: 9, tok: 2, wrong: ['いわなくて ', 'いって '], why: 'Dặn đừng nói: いわない → <b class="jp">いわないで</b> ほしいです.' },
+      ],
+      talk: [
+        { sit: 'Người Nhật nói nhanh quá, bạn kể với bạn bè là mình mong họ nói chậm hơn:', a: 2, wrong: [['もっと ゆっくり はなしたいです。', 'motto yukkuri hanashitai desu.'], ['もっと ゆっくり はなすが ほしいです。', 'motto yukkuri hanasu ga hoshii desu.']] },
+        { sit: 'Bạn cùng phòng hay hút thuốc trong phòng. Bạn nói rõ mong muốn của mình:', a: 3, wrong: [['へやで たばこを すって ほしいです。', 'heya de tabako o sutte hoshii desu.'], ['へやで たばこを すわなくて ほしいです。', 'heya de tabako o suwanakute hoshii desu.']] },
+        { sit: 'Em bạn than bài tập khó quá. Bạn hỏi em muốn ai giúp:', a: 5, wrong: [['だれを てつだって ほしいですか。', 'dare o tetsudatte hoshii desu ka?'], ['だれに てつだうが ほしいですか。', 'dare ni tetsudau ga hoshii desu ka?']] },
+        { sit: 'Mai cả lớp đi dã ngoại. Bạn mong trời nắng:', a: 8, wrong: [['あしたは はれたいです。', 'ashita wa haretai desu.'], ['あしたは はれるが ほしいです。', 'ashita wa hareru ga hoshii desu.']] },
+        { sit: 'Bạn kể một bí mật rồi dặn bạn thân đừng nói với ai:', a: 9, wrong: [['この ことは だれにも いって ほしいです。', 'kono koto wa dare ni mo itte hoshii desu.'], ['この ことは だれにも いわなくて ほしいです。', 'kono koto wa dare ni mo iwanakute hoshii desu.']] },
+        { sit: 'Bạn dọn nhà một mình mệt quá, muốn nhờ bạn thân giúp một chút, nói thật nhẹ nhàng:', a: 10, wrong: [['ちょっと てつだいたいんですけど…', 'chotto tetsudaitai n desu kedo...'], ['ちょっと てつだうが ほしいんですけど…', 'chotto tetsudau ga hoshii n desu kedo...']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124'],
   });
 })(window.SJ);
