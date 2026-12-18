@@ -27,6 +27,7 @@
  *  - g122: Có lẽ… 〜かもしれません (không chắc, かも thân mật, từ chối khéo)
  *  - g123: … cũng không sao 〜ても かまいません (cho phép lịch sự, 〜なくても・〜でも かまいません)
  *  - g124: Mong ai đó làm… 〜て ほしいです (〜ないで ほしいです, khác 〜たい, nhờ người trên thì dùng 〜て いただけませんか)
+ *  - g125: Dễ… / khó… 〜やすい・〜にくい (chia như tính từ い, dễ xảy ra われやすい, khác やすい = rẻ)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1100,10 +1101,52 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn dọn nhà một mình mệt quá, muốn nhờ bạn thân giúp một chút, nói thật nhẹ nhàng:', a: 10, wrong: [['ちょっと てつだいたいんですけど…', 'chotto tetsudaitai n desu kedo...'], ['ちょっと てつだうが ほしいんですけど…', 'chotto tetsudau ga hoshii n desu kedo...']] },
       ],
     },
+    g125: {
+      title: 'Dễ… / khó…', jp: '〜やすい・〜にくい', icon: 'pen',
+      goal: 'Nói một việc dễ làm hay khó làm bằng 〜やすい・〜にくい: bút dễ viết, chữ nhỏ khó đọc, giải thích dễ hiểu, cốc thuỷ tinh dễ vỡ',
+      pattern: { parts: [['Động từ thể ます bỏ ます', 'v'], ['やすいです / にくいです', 'e', 'yasui desu / nikui desu']], mean: 'Dễ … / khó …' },
+      points: [
+        '<b class="jp">〜やすい</b> = "dễ …", <b class="jp">〜にくい</b> = "khó …". Cách ghép: lấy động từ <b>thể ます, bỏ ます</b> rồi thêm やすい / にくい: かきます → <span class="jp">かきやすい</span> (dễ viết), よみます → <span class="jp">よみにくい</span> (khó đọc), わかります → <span class="jp">わかりやすい</span> (dễ hiểu).',
+        'Từ mới tạo ra là <b>tính từ い</b>, nên chia y như tính từ い: <span class="jp">かきやすく ない</span> (không dễ viết), <span class="jp">わかりやすかった</span> (đã dễ hiểu), <span class="jp">かきやすくて べんりです</span> (dễ viết, lại tiện). Đứng trước danh từ thì để nguyên, không thêm な: <span class="jp">つかいやすい はさみ</span>.',
+        '〜やすい còn dùng cho chuyện <b>dễ xảy ra</b> (thường là chuyện không mong muốn): <span class="jp">ガラスは われやすい</span> (thuỷ tinh dễ vỡ), <span class="jp">ふゆは かぜを ひきやすい</span> (mùa đông dễ bị cảm), <span class="jp">まちがえやすい かんじ</span> (chữ Kanji dễ nhầm).',
+        '〜にくい là khó vì <b>đặc điểm của đồ vật / tình huống</b>, nhưng vẫn làm được: <span class="jp">じが ちいさくて よみにくい</span>. Hoàn toàn <b>không làm được</b> thì dùng thể khả năng: <span class="jp">よめません</span> (bài g93).',
+      ],
+      tip: 'Cẩn thận đừng nhầm: <b class="jp">やすい</b> đứng một mình là "rẻ" (<span class="jp">この ペンは やすいです</span> = cây bút này rẻ), còn gắn sau động từ mới là "dễ" (<span class="jp">この ペンは かきやすいです</span> = cây bút này dễ viết). Khen thầy cô giảng hay thì nói ngay: <span class="jp">せんせいの せつめいは わかりやすいです!</span>',
+      ex: [
+        { j: 'この ペンは |とても |かきやすいです。', r: 'kono pen wa|totemo|kakiyasui desu.', v: 'Cây bút này rất dễ viết.', k: 'このペンはとても書きやすいです。' },
+        { j: 'この ほんは |じが |ちいさくて |よみにくいです。', r: 'kono hon wa|ji ga|chiisakute|yominikui desu.', v: 'Cuốn sách này chữ nhỏ nên khó đọc.', k: 'この本は字が小さくて読みにくいです。' },
+        { j: 'せんせいの |せつめいは |わかりやすいです。', r: 'sensei no|setsumei wa|wakariyasui desu.', v: 'Thầy giải thích dễ hiểu.', k: '先生の説明は分かりやすいです。' },
+        { j: 'この くすりは |にがくて |のみにくいです。', r: 'kono kusuri wa|nigakute|nominikui desu.', v: 'Thuốc này đắng nên khó uống.', k: 'この薬は苦くて飲みにくいです。' },
+        { j: 'この くつは |あるきやすいです。', r: 'kono kutsu wa|arukiyasui desu.', v: 'Đôi giày này đi rất êm (dễ đi bộ).', k: 'この靴は歩きやすいです。' },
+        { j: 'ガラスの コップは |われやすいです。', r: 'garasu no koppu wa|wareyasui desu.', v: 'Cốc thuỷ tinh dễ vỡ.', k: 'ガラスのコップは割れやすいです。' },
+        { j: 'ふゆは |かぜを |ひきやすいです。', r: 'fuyu wa|kaze o|hikiyasui desu.', v: 'Mùa đông dễ bị cảm.', k: '冬は風邪をひきやすいです。' },
+        { j: 'この かんじは |にて いて、|まちがえやすいです。', r: 'kono kanji wa|nite ite,|machigaeyasui desu.', v: 'Chữ Kanji này giống nhau nên dễ nhầm.', k: 'この漢字は似ていて、間違えやすいです。' },
+        { j: 'つかいやすい |はさみを |さがして います。', r: 'tsukaiyasui|hasami o|sagashite imasu.', v: 'Tôi đang tìm một cái kéo dễ dùng.', k: '使いやすいはさみを探しています。' },
+        { j: 'この みちは |せまくて |あるきにくいです。', r: 'kono michi wa|semakute|arukinikui desu.', v: 'Con đường này hẹp nên khó đi.', k: 'この道は狭くて歩きにくいです。' },
+        { j: 'あの みせは |ばしょが |わかりにくいです。', r: 'ano mise wa|basho ga|wakarinikui desu.', v: 'Cửa hàng kia khó tìm.', k: 'あの店は場所が分かりにくいです。' },
+        { j: 'この ペンは |かきやすくて |べんりです。', r: 'kono pen wa|kakiyasukute|benri desu.', v: 'Cây bút này dễ viết, lại tiện.', k: 'このペンは書きやすくて便利です。' },
+        { j: 'きのうの |テストは |わかりやすかったです。', r: 'kinou no|tesuto wa|wakariyasukatta desu.', v: 'Bài kiểm tra hôm qua dễ hiểu.', k: '昨日のテストは分かりやすかったです。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['かくやすいです。', 'かいてやすいです。'], why: 'Động từ <b>thể ます bỏ ます</b> + やすい: かきます → <b class="jp">かきやすい</b>. Không ghép với thể từ điển hay thể て.' },
+        { ex: 1, tok: 3, wrong: ['よむにくいです。', 'よみにくです。'], why: 'よみます → bỏ ます → <b class="jp">よみにくい</b>です. にくい là tính từ い, giữ nguyên い trước です.' },
+        { ex: 8, tok: 0, wrong: ['つかうやすい ', 'つかいやすいな '], why: 'つかいます → <b class="jp">つかいやすい</b>. Là tính từ い nên đứng trước danh từ không thêm な.' },
+        { ex: 11, tok: 1, wrong: ['かきやすいで ', 'かきやすいくて '], why: 'Chia như tính từ い: bỏ い thêm くて → <b class="jp">かきやすくて</b>.' },
+        { ex: 12, tok: 2, wrong: ['わかりやすいでした。', 'わかるやすかったです。'], why: 'Quá khứ của tính từ い: bỏ い thêm かった → <b class="jp">わかりやすかった</b>です. Không nói 〜いでした.' },
+      ],
+      talk: [
+        { sit: 'Bạn vừa mua cây bút mới, viết thử thấy trơn tay quá. Bạn khen:', a: 0, wrong: [['この ペンは とても かくやすいです。', 'kono pen wa totemo kakuyasui desu.'], ['この ペンは とても やすいです。', 'kono pen wa totemo yasui desu.']] },
+        { sit: 'Cuốn sách mượn ở thư viện chữ bé tí. Bạn than:', a: 1, wrong: [['この ほんは じが ちいさくて よむにくいです。', 'kono hon wa ji ga chiisakute yomunikui desu.'], ['この ほんは じが ちいさくて よめやすいです。', 'kono hon wa ji ga chiisakute yomeyasui desu.']] },
+        { sit: 'Bạn bè hỏi thầy giáo mới dạy thế nào. Bạn khen thầy giảng dễ hiểu:', a: 2, wrong: [['せんせいの せつめいは わかりにくいです。', 'sensei no setsumei wa wakarinikui desu.'], ['せんせいの せつめいは わかるやすいです。', 'sensei no setsumei wa wakaruyasui desu.']] },
+        { sit: 'Em nhỏ cầm cốc thuỷ tinh chạy lung tung. Bạn nhắc em là cốc dễ vỡ:', a: 5, wrong: [['ガラスの コップは われにくいです。', 'garasu no koppu wa warenikui desu.'], ['ガラスの コップは われるやすいです。', 'garasu no koppu wa wareruyasui desu.']] },
+        { sit: 'Ở cửa hàng, nhân viên hỏi bạn cần gì. Bạn nói mình đang tìm cái kéo dễ dùng:', a: 8, wrong: [['つかうやすい はさみを さがして います。', 'tsukauyasui hasami o sagashite imasu.'], ['つかいやすいな はさみを さがして います。', 'tsukaiyasui na hasami o sagashite imasu.']] },
+        { sit: 'Bạn khuyên bạn mới sang Nhật mặc ấm vì mùa đông dễ bị cảm:', a: 6, wrong: [['ふゆは かぜを ひきにくいです。', 'fuyu wa kaze o hikinikui desu.'], ['ふゆは かぜを ひくやすいです。', 'fuyu wa kaze o hikuyasui desu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125'],
   });
 })(window.SJ);
