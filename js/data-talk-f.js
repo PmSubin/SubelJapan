@@ -29,6 +29,7 @@
  *  - g124: Mong ai đó làm… 〜て ほしいです (〜ないで ほしいです, khác 〜たい, nhờ người trên thì dùng 〜て いただけませんか)
  *  - g125: Dễ… / khó… 〜やすい・〜にくい (chia như tính từ い, dễ xảy ra われやすい, khác やすい = rẻ)
  *  - g126: Giá mà… thì tốt rồi 〜ば よかった (tiếc nuối, 〜なければ よかった, 〜ば よかったのに nói về người khác)
+ *  - g127: Đã làm được… rồi 〜ように なります (thay đổi dần, thể khả năng / thói quen mới, 〜なく なりました)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1185,10 +1186,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn bè kể buổi tiệc hôm qua vui lắm, bạn thì ở nhà. Bạn lẩm bẩm tiếc nuối:', a: 11, wrong: [['パーティーに いくば よかったなあ。', 'paatii ni iku ba yokatta naa.'], ['パーティーに いったら いいでしたなあ。', 'paatii ni ittara ii deshita naa.']] },
       ],
     },
+    g127: {
+      title: 'Đã làm được… rồi', jp: '〜ように なります', icon: 'sprout',
+      goal: 'Kể về thay đổi của bản thân bằng 〜ように なりました: trước không làm được, giờ đã làm được (およげる ように なりました), bắt đầu có thói quen mới (たべる ように なりました), và không làm được nữa 〜なく なりました',
+      pattern: { parts: [['Động từ thể khả năng / thể từ điển', 'v'], ['ように なりました', 'e', 'you ni narimashita']], mean: 'Đã (có thể) … rồi / Dần dần đã …' },
+      points: [
+        '<b class="jp">〜ように なります</b> nói về một <b>thay đổi</b> diễn ra dần dần: trước đây không như vậy, bây giờ thì đã như vậy. Thường dùng ở quá khứ <b class="jp">〜ように なりました</b>.',
+        'Đi với <b>thể khả năng</b> (bài g93) = "đã làm được rồi": およぐ → およげる → <span class="jp">およげる ように なりました</span> (đã bơi được rồi), よむ → <span class="jp">かんじが よめる ように なりました</span> (đã đọc được Kanji). Động từ vốn mang nghĩa "được" như <span class="jp">わかる・みえる</span> thì ghép thẳng: <span class="jp">わかる ように なりました</span>.',
+        'Đi với <b>thể từ điển</b> = "đã bắt đầu (có thói quen) làm …": <span class="jp">まいにち あさごはんを たべる ように なりました</span> (dạo này đã chịu ăn sáng mỗi ngày), <span class="jp">こどもが やさいを たべる ように なりました</span> (con đã chịu ăn rau).',
+        'Chiều ngược lại, <b>không làm được nữa</b>: thể ない bỏ い thêm <b class="jp">く なりました</b>: いけない → <span class="jp">いけなく なりました</span> (không đi được nữa). Cách này tự nhiên hơn 〜ない ように なりました.',
+      ],
+      tip: 'Nhớ phân biệt với bài g63: tính từ và danh từ thì dùng <span class="jp">〜く なります・〜に なります</span> (<span class="jp">さむく なりました</span>), còn <b>động từ</b> phải có <b class="jp">ように</b> ở giữa. Được người Nhật khen tiếng Nhật giỏi, đáp khiêm tốn: <span class="jp">いいえ、やっと すこし はなせる ように なりました</span>.',
+      ex: [
+        { j: 'にほんごが |すこし |はなせる |ように |なりました。', r: 'nihongo ga|sukoshi|hanaseru|you ni|narimashita.', v: 'Tôi đã nói được một chút tiếng Nhật rồi.', k: '日本語が少し話せるようになりました。' },
+        { j: 'やっと |およげる |ように |なりました。', r: 'yatto|oyogeru|you ni|narimashita.', v: 'Cuối cùng tôi cũng bơi được rồi.', k: 'やっと泳げるようになりました。' },
+        { j: 'かんじが |よめる |ように |なりました。', r: 'kanji ga|yomeru|you ni|narimashita.', v: 'Tôi đã đọc được chữ Kanji rồi.', k: '漢字が読めるようになりました。' },
+        { j: 'あかちゃんが |あるける |ように |なりました。', r: 'akachan ga|arukeru|you ni|narimashita.', v: 'Em bé đã biết đi rồi.', k: '赤ちゃんが歩けるようになりました。' },
+        { j: 'さいきん |まいにち |あさごはんを |たべる |ように |なりました。', r: 'saikin|mainichi|asagohan o|taberu|you ni|narimashita.', v: 'Dạo này tôi đã chịu ăn sáng mỗi ngày.', k: '最近毎日朝ご飯を食べるようになりました。' },
+        { j: 'にほんに |きてから、|さしみが |たべられる |ように |なりました。', r: 'nihon ni|kite kara,|sashimi ga|taberareru|you ni|narimashita.', v: 'Từ khi sang Nhật, tôi đã ăn được sashimi.', k: '日本に来てから、刺身が食べられるようになりました。' },
+        { j: 'れんしゅうして、|じてんしゃに |のれる |ように |なりました。', r: 'renshuu shite,|jitensha ni|noreru|you ni|narimashita.', v: 'Nhờ luyện tập, tôi đã đi được xe đạp.', k: '練習して、自転車に乗れるようになりました。' },
+        { j: 'めがねを |かけたら、|よく |みえる |ように |なりました。', r: 'megane o|kaketara,|yoku|mieru|you ni|narimashita.', v: 'Đeo kính vào thì tôi đã nhìn rõ rồi.', k: '眼鏡をかけたら、よく見えるようになりました。' },
+        { j: 'いつから |はしが |つかえる |ように |なりましたか。', r: 'itsu kara|hashi ga|tsukaeru|you ni|narimashita ka?', v: 'Bạn dùng được đũa từ khi nào vậy?', k: 'いつから箸が使えるようになりましたか。' },
+        { j: 'いそがしくて、|ジムに |いけなく |なりました。', r: 'isogashikute,|jimu ni|ikenaku|narimashita.', v: 'Bận quá nên tôi không đi phòng tập được nữa.', k: '忙しくて、ジムに行けなくなりました。' },
+        { j: 'でんしゃの |アナウンスが |わかる |ように |なりました。', r: 'densha no|anaunsu ga|wakaru|you ni|narimashita.', v: 'Tôi đã nghe hiểu được thông báo trên tàu.', k: '電車のアナウンスが分かるようになりました。' },
+        { j: 'こどもが |やさいを |たべる |ように |なりました。', r: 'kodomo ga|yasai o|taberu|you ni|narimashita.', v: 'Con tôi đã chịu ăn rau rồi.', k: '子どもが野菜を食べるようになりました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['はなす ', 'はなして '], why: '"Đã nói <b>được</b>" → dùng thể khả năng: はなす → <b class="jp">はなせる</b> + ように なりました.' },
+        { ex: 1, tok: 2, wrong: ['ために ', 'そうに '], why: 'Thay đổi "trước không được, giờ đã được" → <b class="jp">ように</b> なりました. ために là "để mà" (bài g112).' },
+        { ex: 3, tok: 3, wrong: ['しました。', 'ありました。'], why: 'Thay đổi tự nhiên, dần dần → <b class="jp">ように なりました</b>.' },
+        { ex: 6, tok: 2, wrong: ['のる ', 'のって '], why: 'のる → thể khả năng <b class="jp">のれる</b> (đi xe được) + ように なりました.' },
+        { ex: 9, tok: 2, wrong: ['いけないに ', 'いけなくて '], why: 'Không làm được <b>nữa</b>: thể ない bỏ い thêm く → <b class="jp">いけなく</b> なりました.' },
+      ],
+      talk: [
+        { sit: 'Học bơi cả mùa hè, giờ bạn đã bơi được. Bạn khoe với bạn bè:', a: 1, wrong: [['やっと およげる ために なりました。', 'yatto oyogeru tame ni narimashita.'], ['やっと およげて なりました。', 'yatto oyogete narimashita.']] },
+        { sit: 'Bạn người Nhật khen tiếng Nhật của bạn. Bạn đáp khiêm tốn là mình mới nói được một chút:', a: 0, wrong: [['にほんごが すこし はなせて なりました。', 'nihongo ga sukoshi hanasete narimashita.'], ['にほんごが すこし はなせる ために なりました。', 'nihongo ga sukoshi hanaseru tame ni narimashita.']] },
+        { sit: 'Con bạn trước rất ghét rau, giờ đã chịu ăn. Bạn kể vui với cô giáo:', a: 11, wrong: [['こどもが やさいを たべるに なりました。', 'kodomo ga yasai o taberu ni narimashita.'], ['こどもが やさいを たべて なりました。', 'kodomo ga yasai o tabete narimashita.']] },
+        { sit: 'Đồng nghiệp hỏi sao dạo này không thấy bạn ở phòng tập. Bạn nói vì bận quá:', a: 9, wrong: [['いそがしくて、ジムに いけないに なりました。', 'isogashikute, jimu ni ikenai ni narimashita.'], ['いそがしくて、ジムに いけないく なりました。', 'isogashikute, jimu ni ikenaiku narimashita.']] },
+        { sit: 'Bạn vừa đeo kính mới, giờ nhìn bảng rõ hẳn. Bạn nói:', a: 7, wrong: [['めがねを かけたら、よく みえるに なりました。', 'megane o kaketara, yoku mieru ni narimashita.'], ['めがねを かけたら、よく みえて なりました。', 'megane o kaketara, yoku miete narimashita.']] },
+        { sit: 'Bạn thấy bạn Nhật cầm đũa rất khéo, tò mò hỏi bạn ấy dùng được đũa từ bao giờ:', a: 8, wrong: [['いつから はしが つかえて なりましたか。', 'itsu kara hashi ga tsukaete narimashita ka?'], ['いつから はしが つかえる ために なりましたか。', 'itsu kara hashi ga tsukaeru tame ni narimashita ka?']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127'],
   });
 })(window.SJ);
