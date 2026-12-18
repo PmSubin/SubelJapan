@@ -28,6 +28,7 @@
  *  - g123: … cũng không sao 〜ても かまいません (cho phép lịch sự, 〜なくても・〜でも かまいません)
  *  - g124: Mong ai đó làm… 〜て ほしいです (〜ないで ほしいです, khác 〜たい, nhờ người trên thì dùng 〜て いただけませんか)
  *  - g125: Dễ… / khó… 〜やすい・〜にくい (chia như tính từ い, dễ xảy ra われやすい, khác やすい = rẻ)
+ *  - g126: Giá mà… thì tốt rồi 〜ば よかった (tiếc nuối, 〜なければ よかった, 〜ば よかったのに nói về người khác)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1143,10 +1144,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn khuyên bạn mới sang Nhật mặc ấm vì mùa đông dễ bị cảm:', a: 6, wrong: [['ふゆは かぜを ひきにくいです。', 'fuyu wa kaze o hikinikui desu.'], ['ふゆは かぜを ひくやすいです。', 'fuyu wa kaze o hikuyasui desu.']] },
       ],
     },
+    g126: {
+      title: 'Giá mà… thì tốt rồi', jp: '〜ば よかった', icon: 'sorry',
+      goal: 'Nói tiếc nuối về chuyện đã qua bằng 〜ば よかったです (giá mà đã làm), 〜なければ よかったです (giá mà đừng làm), và biết 〜ば よかったのに khi nói về người khác',
+      pattern: { parts: [['Động từ thể ば', 'v'], ['よかったです', 'e', 'yokatta desu']], mean: 'Giá mà (đã) … thì tốt rồi / Đáng lẽ nên …' },
+      points: [
+        '<b class="jp">〜ば よかったです</b> = "giá mà … thì tốt rồi", "đáng lẽ nên …". Dùng khi <b>tiếc</b> vì trong quá khứ mình đã <b>không</b> làm việc đó: <span class="jp">もっと べんきょうすれば よかったです</span> (giá mà mình học nhiều hơn — thật ra đã không học đủ).',
+        'Nhắc lại cách làm thể ば (bài g103): nhóm 1 đổi âm cuối u → e rồi thêm ば: いく → <span class="jp">いけば</span>, かう → <span class="jp">かえば</span>, いう → <span class="jp">いえば</span>. Nhóm 2 bỏ る thêm れば: ねる → <span class="jp">ねれば</span>, でる → <span class="jp">でれば</span>. Bất quy tắc: する → <span class="jp">すれば</span>, くる → <span class="jp">くれば</span>.',
+        'Tiếc vì <b>đã lỡ làm</b>: dùng thể ない, bỏ い thêm <b class="jp">ければ</b>: たべない → <b class="jp">たべなければ よかったです</b> (giá mà đừng ăn), いわない → <span class="jp">いわなければ よかったです</span> (giá mà đừng nói).',
+        'Nói về <b>người khác</b> thì thêm <b class="jp">のに</b>: <span class="jp">いっしょに いけば よかったのに</span> (giá mà bạn đi cùng thì hay biết mấy). Với bạn bè, nói thân mật <span class="jp">〜ば よかった</span> hoặc <span class="jp">〜ば よかったなあ</span> (tự nói một mình).',
+      ],
+      tip: '<b class="jp">よかった</b> ở đây không phải "tốt quá!" vui mừng, mà là tiếc nuối. Không nói <span class="jp">〜ば いいでした</span> vì いい chia quá khứ là <b class="jp">よかった</b>. Lỡ làm hỏng việc gì, muốn xin lời khuyên thì hỏi: <span class="jp">どう すれば よかったんですか</span> (Đáng lẽ tôi nên làm thế nào ạ?).',
+      ex: [
+        { j: 'もっと |べんきょうすれば |よかったです。', r: 'motto|benkyou sureba|yokatta desu.', v: 'Giá mà tôi học nhiều hơn thì tốt rồi.', k: 'もっと勉強すればよかったです。' },
+        { j: 'かさを |もって くれば |よかったです。', r: 'kasa o|motte kureba|yokatta desu.', v: 'Đáng lẽ tôi nên mang ô theo.', k: '傘を持ってくればよかったです。' },
+        { j: 'きのうは |はやく |ねれば |よかったです。', r: 'kinou wa|hayaku|nereba|yokatta desu.', v: 'Hôm qua đáng lẽ tôi nên đi ngủ sớm.', k: '昨日は早く寝ればよかったです。' },
+        { j: 'あんなに |たべなければ |よかったです。', r: 'annani|tabenakereba|yokatta desu.', v: 'Giá mà tôi đừng ăn nhiều như thế.', k: 'あんなに食べなければよかったです。' },
+        { j: 'あの くつを |かえば |よかったです。', r: 'ano kutsu o|kaeba|yokatta desu.', v: 'Giá mà tôi mua đôi giày đó.', k: 'あの靴を買えばよかったです。' },
+        { j: 'もっと |はやく |いえを |でれば |よかったです。', r: 'motto|hayaku|ie o|dereba|yokatta desu.', v: 'Đáng lẽ tôi nên ra khỏi nhà sớm hơn.', k: 'もっと早く家を出ればよかったです。' },
+        { j: 'ははに |でんわを |すれば |よかったです。', r: 'haha ni|denwa o|sureba|yokatta desu.', v: 'Giá mà tôi gọi điện cho mẹ.', k: '母に電話をすればよかったです。' },
+        { j: 'あんな ことを |いわなければ |よかったです。', r: 'anna koto o|iwanakereba|yokatta desu.', v: 'Giá mà tôi đừng nói điều như vậy.', k: 'あんなことを言わなければよかったです。' },
+        { j: 'しゅくだいを |さきに |やって おけば |よかったです。', r: 'shukudai o|saki ni|yatte okeba|yokatta desu.', v: 'Đáng lẽ tôi nên làm sẵn bài tập trước.', k: '宿題を先にやっておけばよかったです。' },
+        { j: 'いっしょに |いけば |よかったのに。', r: 'issho ni|ikeba|yokatta noni.', v: 'Giá mà bạn đi cùng thì hay biết mấy.', k: '一緒に行けばよかったのに。' },
+        { j: 'どう |すれば |よかったんですか。', r: 'dou|sureba|yokatta n desu ka?', v: 'Đáng lẽ tôi nên làm thế nào ạ?', k: 'どうすればよかったんですか。' },
+        { j: 'パーティーに |いけば |よかったなあ。', r: 'paatii ni|ikeba|yokatta naa.', v: 'Giá mà mình đi dự tiệc nhỉ.', k: 'パーティーに行けばよかったなあ。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['べんきょうするば ', 'べんきょうせば '], why: 'する là động từ bất quy tắc: する → <b class="jp">すれば</b>, nên べんきょうする → <b class="jp">べんきょうすれば</b>.' },
+        { ex: 2, tok: 2, wrong: ['ねるば ', 'ねりば '], why: 'Nhóm 2: bỏ る thêm <b class="jp">れば</b>: ねる → <b class="jp">ねれば</b>.' },
+        { ex: 3, tok: 1, wrong: ['たべないば ', 'たべれば '], why: 'Tiếc vì đã lỡ ăn: thể ない bỏ い thêm ければ → <b class="jp">たべなければ</b>. たべれば lại là "giá mà đã ăn".' },
+        { ex: 4, tok: 1, wrong: ['かうば ', 'かいば '], why: 'Nhóm 1: đổi u → e rồi thêm ば: かう → <b class="jp">かえば</b>.' },
+        { ex: 7, tok: 1, wrong: ['いわないば ', 'いえば '], why: 'Giá mà <b>đừng</b> nói: いわない → <b class="jp">いわなければ</b>. いえば là "giá mà đã nói".' },
+      ],
+      talk: [
+        { sit: 'Đi thi về, kết quả không tốt. Bạn tiếc vì đã không học chăm hơn:', a: 0, wrong: [['もっと べんきょうするば よかったです。', 'motto benkyou suru ba yokatta desu.'], ['もっと べんきょうしなければ よかったです。', 'motto benkyou shinakereba yokatta desu.']] },
+        { sit: 'Trời đổ mưa to mà bạn để ô ở nhà. Bạn than:', a: 1, wrong: [['かさを もって くれば いいでした。', 'kasa o motte kureba ii deshita.'], ['かさを もって くるば よかったです。', 'kasa o motte kuru ba yokatta desu.']] },
+        { sit: 'Tối qua bạn thức khuya xem phim, sáng nay buồn ngủ díp mắt. Bạn nói:', a: 2, wrong: [['きのうは はやく ねるば よかったです。', 'kinou wa hayaku neru ba yokatta desu.'], ['きのうは はやく ねれば いいでした。', 'kinou wa hayaku nereba ii deshita.']] },
+        { sit: 'Ăn buffet no căng, giờ đau bụng quá. Bạn hối hận:', a: 3, wrong: [['あんなに たべれば よかったです。', 'annani tabereba yokatta desu.'], ['あんなに たべないば よかったです。', 'annani tabenai ba yokatta desu.']] },
+        { sit: 'Bạn lỡ lời làm bạn thân buồn. Bạn hối hận nói với người khác:', a: 7, wrong: [['あんな ことを いえば よかったです。', 'anna koto o ieba yokatta desu.'], ['あんな ことを いわないば よかったです。', 'anna koto o iwanai ba yokatta desu.']] },
+        { sit: 'Bạn bè kể buổi tiệc hôm qua vui lắm, bạn thì ở nhà. Bạn lẩm bẩm tiếc nuối:', a: 11, wrong: [['パーティーに いくば よかったなあ。', 'paatii ni iku ba yokatta naa.'], ['パーティーに いったら いいでしたなあ。', 'paatii ni ittara ii deshita naa.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126'],
   });
 })(window.SJ);
