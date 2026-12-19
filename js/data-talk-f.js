@@ -31,6 +31,7 @@
  *  - g126: Giá mà… thì tốt rồi 〜ば よかった (tiếc nuối, 〜なければ よかった, 〜ば よかったのに nói về người khác)
  *  - g127: Đã làm được… rồi 〜ように なります (thay đổi dần, thể khả năng / thói quen mới, 〜なく なりました)
  *  - g128: Nghe đồn là… / Đúng chất… 〜らしいです (tin nghe được, N らしい ra dáng, so với そうです・ようです)
+ *  - g129: Mình cố gắng… mỗi ngày 〜ように して います (〜ない ように, hứa 〜ように します, dặn 〜ように して ください)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1269,10 +1270,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn nghe nhiều người khen phim mới, rủ bạn thân đi xem (nói thân mật):', a: 11, wrong: [['あの えいが、すごく おもしろいだらしいよ。', 'ano eiga, sugoku omoshiroi da rashii yo.'], ['あの えいが、すごく おもしろくらしいよ。', 'ano eiga, sugoku omoshiroku rashii yo.']] },
       ],
     },
+    g129: {
+      title: 'Mình cố gắng… mỗi ngày', jp: '〜ように して います', icon: 'apple',
+      goal: 'Kể về thói quen mình đang cố giữ bằng 〜ように して います (たべる ように・たべない ように), hứa từ nay sẽ cố gắng bằng 〜ように します, và dặn dò người khác bằng 〜ように して ください',
+      pattern: { parts: [['Động từ thể từ điển / thể ない', 'v'], ['ように して います', 'e', 'you ni shite imasu']], mean: 'Tôi (luôn) cố gắng … / Tôi chú ý để …' },
+      points: [
+        '<b class="jp">〜ように して います</b> = "tôi luôn cố gắng…", "tôi chú ý để…". Nói về một <b>thói quen mình đang cố giữ</b> mỗi ngày, bằng nỗ lực của bản thân: <span class="jp">まいにち やさいを たべる<b>ように して います</b></span> (tôi cố ăn rau mỗi ngày).',
+        'Cố gắng <b>không</b> làm gì: dùng <b>thể ない</b> + ように: <span class="jp">よる おそく たべない<b>ように して います</b></span> (tôi cố không ăn khuya), <span class="jp">おくれない ように</span> (cố không đến muộn).',
+        'Bỏ います, chỉ còn <b class="jp">〜ように します</b> = "từ nay tôi sẽ cố gắng…" (lời hứa, quyết tâm): <span class="jp">あしたから はやく ねる<b>ように します</b></span>. Dặn dò người khác giữ thói quen lâu dài: <b class="jp">〜ように して ください</b>: <span class="jp">くすりは まいにち のむ ように して ください</span> (bác sĩ dặn).',
+        'So sánh: <span class="jp">〜ように なります</span> (bài g127) = thay đổi <b>tự nhiên</b> (đã làm được rồi); <span class="jp">〜ように します</span> = <b>mình chủ động</b> cố gắng. Còn <span class="jp">〜ことに して います</span> (bài g115) = quy tắc mình đã đặt ra, chắc chắn hơn; <span class="jp">ように して います</span> mềm hơn: cố gắng thôi, đôi khi chưa làm được.',
+      ],
+      tip: 'Người Nhật hay hỏi <span class="jp">けんこうの ために なにか して いますか</span> (bạn có làm gì cho sức khỏe không?). Trả lời tự nhiên bằng <span class="jp">〜ように して います</span>: <span class="jp">できるだけ かいだんを つかう ように して います</span>. <span class="jp">〜ように して ください</span> dùng cho lời dặn <b>lâu dài</b>; nhờ làm ngay lúc này thì vẫn dùng <span class="jp">〜て ください</span> (<span class="jp">まどを あけて ください</span>).',
+      ex: [
+        { j: 'まいにち |やさいを |たべる |ように |して います。', r: 'mainichi|yasai o|taberu|you ni|shite imasu.', v: 'Tôi cố gắng ăn rau mỗi ngày.', k: '毎日野菜を食べるようにしています。' },
+        { j: 'よる |おそく |たべない |ように |して います。', r: 'yoru|osoku|tabenai|you ni|shite imasu.', v: 'Tôi cố gắng không ăn khuya.', k: '夜遅く食べないようにしています。' },
+        { j: 'できるだけ |かいだんを |つかう |ように |して います。', r: 'dekiru dake|kaidan o|tsukau|you ni|shite imasu.', v: 'Tôi cố gắng đi cầu thang bộ nhiều nhất có thể.', k: 'できるだけ階段を使うようにしています。' },
+        { j: 'まいばん |にほんごの ニュースを |きく |ように |して います。', r: 'maiban|nihongo no nyuusu o|kiku|you ni|shite imasu.', v: 'Tối nào tôi cũng cố nghe tin tức tiếng Nhật.', k: '毎晩日本語のニュースを聞くようにしています。' },
+        { j: 'じゅぎょうに |おくれない |ように |して います。', r: 'jugyou ni|okurenai|you ni|shite imasu.', v: 'Tôi chú ý để không bị muộn giờ học.', k: '授業に遅れないようにしています。' },
+        { j: 'あしたから |はやく |ねる |ように |します。', r: 'ashita kara|hayaku|neru|you ni|shimasu.', v: 'Từ mai tôi sẽ cố gắng ngủ sớm.', k: '明日から早く寝るようにします。' },
+        { j: 'これから |わすれものを |しない |ように |します。', r: 'korekara|wasuremono o|shinai|you ni|shimasu.', v: 'Từ giờ tôi sẽ cố không để quên đồ nữa.', k: 'これから忘れ物をしないようにします。' },
+        { j: 'じかんを |まもる |ように |して ください。', r: 'jikan o|mamoru|you ni|shite kudasai.', v: 'Mọi người hãy chú ý giữ đúng giờ nhé.', k: '時間を守るようにしてください。' },
+        { j: 'くすりは |まいにち |のむ |ように |して ください。', r: 'kusuri wa|mainichi|nomu|you ni|shite kudasai.', v: 'Thuốc thì nhớ uống đều mỗi ngày nhé.', k: '薬は毎日飲むようにしてください。' },
+        { j: 'しゅうまつは |スマホを |あまり |みない |ように |して います。', r: 'shuumatsu wa|sumaho o|amari|minai|you ni|shite imasu.', v: 'Cuối tuần tôi cố gắng không xem điện thoại nhiều.', k: '週末はスマホをあまり見ないようにしています。' },
+        { j: 'にほんじんの ともだちと |にほんごで |はなす |ように |して います。', r: 'nihonjin no tomodachi to|nihongo de|hanasu|you ni|shite imasu.', v: 'Tôi cố gắng nói tiếng Nhật với bạn người Nhật.', k: '日本人の友達と日本語で話すようにしています。' },
+        { j: 'ごみは |きめられた ひに |だす |ように |して ください。', r: 'gomi wa|kimerareta hi ni|dasu|you ni|shite kudasai.', v: 'Rác thì hãy chú ý bỏ đúng ngày quy định nhé.', k: 'ごみは決められた日に出すようにしてください。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['たべて ', 'たべた '], why: 'ように đi sau <b>thể từ điển</b>: <b class="jp">たべる</b> ように して います.' },
+        { ex: 1, tok: 2, wrong: ['たべなく ', 'たべません '], why: 'Cố gắng <b>không</b> làm → <b>thể ない</b>: <b class="jp">たべない</b> ように して います.' },
+        { ex: 4, tok: 2, wrong: ['ために ', 'そうに '], why: 'Chú ý, cố gắng để giữ thói quen → <b class="jp">ように</b> して います. ために là "để mà" (bài g112).' },
+        { ex: 5, tok: 4, wrong: ['なります。', 'あります。'], why: 'Mình <b>chủ động</b> quyết tâm cố gắng → <b class="jp">ように します</b>. ように なります là thay đổi tự nhiên (bài g127).' },
+        { ex: 7, tok: 3, wrong: ['なって ください。', 'いて ください。'], why: 'Dặn người khác chú ý giữ thói quen → <b class="jp">ように して ください</b>.' },
+      ],
+      talk: [
+        { sit: 'Bác sĩ hỏi bạn có làm gì cho sức khỏe không. Bạn nói mình cố ăn rau mỗi ngày:', a: 0, wrong: [['まいにち やさいを たべて ように して います。', 'mainichi yasai o tabete you ni shite imasu.'], ['まいにち やさいを たべるに して います。', 'mainichi yasai o taberu ni shite imasu.']] },
+        { sit: 'Đồng nghiệp rủ đi ăn đêm lúc 11 giờ. Bạn từ chối khéo vì đang cố không ăn khuya:', a: 1, wrong: [['よる おそく たべなく ように して います。', 'yoru osoku tabenaku you ni shite imasu.'], ['よる おそく たべません ように して います。', 'yoru osoku tabemasen you ni shite imasu.']] },
+        { sit: 'Cô giáo nhắc bạn hay ngủ gật trong lớp. Bạn hứa từ mai sẽ cố đi ngủ sớm:', a: 5, wrong: [['あしたから はやく ねて ように します。', 'ashita kara hayaku nete you ni shimasu.'], ['あしたから はやく ねる ように なります。', 'ashita kara hayaku neru you ni narimasu.']] },
+        { sit: 'Bạn là trưởng nhóm, dặn các bạn mới chú ý luôn giữ đúng giờ:', a: 7, wrong: [['じかんを まもるに して ください。', 'jikan o mamoru ni shite kudasai.'], ['じかんを まもって ように して ください。', 'jikan o mamotte you ni shite kudasai.']] },
+        { sit: 'Bạn Nhật hỏi sao tiếng Nhật của bạn tiến bộ nhanh thế. Bạn kể bí quyết:', a: 10, wrong: [['にほんじんの ともだちと にほんごで はなして ように して います。', 'nihonjin no tomodachi to nihongo de hanashite you ni shite imasu.'], ['にほんじんの ともだちと にほんごで はなすに して います。', 'nihonjin no tomodachi to nihongo de hanasu ni shite imasu.']] },
+        { sit: 'Bạn lại để quên ô ở trường. Mẹ nhắc, bạn hứa từ giờ sẽ cẩn thận:', a: 6, wrong: [['これから わすれものを しなく ように します。', 'korekara wasuremono o shinaku you ni shimasu.'], ['これから わすれものを しません ように します。', 'korekara wasuremono o shimasen you ni shimasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129'],
   });
 })(window.SJ);
