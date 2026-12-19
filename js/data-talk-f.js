@@ -30,6 +30,7 @@
  *  - g125: Dễ… / khó… 〜やすい・〜にくい (chia như tính từ い, dễ xảy ra われやすい, khác やすい = rẻ)
  *  - g126: Giá mà… thì tốt rồi 〜ば よかった (tiếc nuối, 〜なければ よかった, 〜ば よかったのに nói về người khác)
  *  - g127: Đã làm được… rồi 〜ように なります (thay đổi dần, thể khả năng / thói quen mới, 〜なく なりました)
+ *  - g128: Nghe đồn là… / Đúng chất… 〜らしいです (tin nghe được, N らしい ra dáng, so với そうです・ようです)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1227,10 +1228,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn thấy bạn Nhật cầm đũa rất khéo, tò mò hỏi bạn ấy dùng được đũa từ bao giờ:', a: 8, wrong: [['いつから はしが つかえて なりましたか。', 'itsu kara hashi ga tsukaete narimashita ka?'], ['いつから はしが つかえる ために なりましたか。', 'itsu kara hashi ga tsukaeru tame ni narimashita ka?']] },
       ],
     },
+    g128: {
+      title: 'Nghe đồn là… / Đúng chất…', jp: '〜らしいです', icon: 'tv',
+      goal: 'Kể lại tin nghe được (nghe đồn, đọc báo) bằng 〜らしいです một cách dè dặt, biết danh từ / tính từ な đi thẳng với らしい (không thêm だ), và dùng N らしい = đúng chất, ra dáng (はるらしい てんき)',
+      pattern: { parts: [['Câu ở thể thông thường', 'v'], ['らしいです', 'e', 'rashii desu']], mean: 'Nghe đâu là … / Hình như là … (theo thông tin nghe được)' },
+      points: [
+        '<b class="jp">〜らしいです</b> = "nghe đâu là…", "nghe đồn là…". Mình nói lại thông tin <b>nghe hoặc đọc được từ bên ngoài</b> (tin tức, lời đồn, người khác kể), và hơi <b>giữ khoảng cách</b>: mình không chắc chắn, không chịu trách nhiệm. Đi sau <b>thể thông thường</b>: <span class="jp">ふる<b>らしいです</b></span>, <span class="jp">こない<b>らしいです</b></span>, <span class="jp">あった<b>らしいです</b></span>.',
+        'Tính từ い: giữ nguyên い: <span class="jp">おいしい<b>らしいです</b></span>. Danh từ và tính từ な: ghép <b>thẳng</b>, <b>không</b> thêm だ: <span class="jp">にほんじん<b>らしいです</b></span>, <span class="jp">しずか<b>らしいです</b></span>. (Khác bài g105: にほんじん<b>だ</b>そうです.)',
+        'So sánh ba cách nói chưa chắc: <span class="jp">〜そうです</span> (g105) = kể lại <b>đúng lời</b> người ta nói, có nguồn rõ; <span class="jp">〜ようです</span> (g106) = <b>mình tự đoán</b> từ cái mình thấy; <span class="jp">〜らしいです</span> = <b>nghe đồn</b>, thông tin từ bên ngoài, giọng dè dặt hơn.',
+        'Cách dùng thứ hai: <b>Danh từ + らしい</b> = "đúng chất…", "ra dáng…": <span class="jp">はる<b>らしい</b> てんき</span> (thời tiết đúng kiểu mùa xuân), <span class="jp">こども<b>らしい</b> え</span> (bức tranh đúng chất trẻ con). らしい chia như tính từ い: <span class="jp">はる<b>らしく</b> なりました</span> (đã ra dáng mùa xuân).',
+      ],
+      tip: 'Nói với bạn bè thì dùng <span class="jp">〜らしいよ</span>: <span class="jp">あの えいが、おもしろいらしいよ</span> (nghe bảo phim đó hay lắm đó). Không dùng らしい cho chuyện của <b>chính mình</b> mà mình biết rõ, kẻo nghe như đang nói chuyện người khác. Khen ai đó đúng tính cách thường ngày: <span class="jp">〜さんらしいですね</span> (đúng là phong cách của bạn nhỉ).',
+      ex: [
+        { j: 'あしたは |あめが |ふるらしいです。', r: 'ashita wa|ame ga|furu rashii desu.', v: 'Nghe nói mai trời mưa đấy.', k: '明日は雨が降るらしいです。' },
+        { j: 'たなかさんは |らいげつ |けっこんするらしいです。', r: 'tanaka san wa|raigetsu|kekkon suru rashii desu.', v: 'Nghe đâu tháng sau anh Tanaka cưới vợ.', k: '田中さんは来月結婚するらしいです。' },
+        { j: 'あの みせの ラーメンは |とても |おいしいらしいです。', r: 'ano mise no raamen wa|totemo|oishii rashii desu.', v: 'Nghe nói mì ramen quán đó ngon lắm.', k: 'あの店のラーメンはとてもおいしいらしいです。' },
+        { j: 'あたらしい せんせいは |にほんじんらしいです。', r: 'atarashii sensei wa|nihonjin rashii desu.', v: 'Nghe nói thầy mới là người Nhật.', k: '新しい先生は日本人らしいです。' },
+        { j: 'その まちは |とても |しずからしいです。', r: 'sono machi wa|totemo|shizuka rashii desu.', v: 'Nghe nói thị trấn đó yên tĩnh lắm.', k: 'その町はとても静からしいです。' },
+        { j: 'やまださんは |きょう |こないらしいです。', r: 'yamada san wa|kyou|konai rashii desu.', v: 'Nghe đâu hôm nay chị Yamada không đến.', k: '山田さんは今日来ないらしいです。' },
+        { j: 'きのう |えきの ちかくで |じこが |あったらしいです。', r: 'kinou|eki no chikaku de|jiko ga|atta rashii desu.', v: 'Nghe nói hôm qua có tai nạn ở gần ga.', k: '昨日駅の近くで事故があったらしいです。' },
+        { j: 'ニュースに よると、|ことしの なつは |あついらしいです。', r: 'nyuusu ni yoru to,|kotoshi no natsu wa|atsui rashii desu.', v: 'Theo tin tức, nghe nói mùa hè năm nay sẽ nóng.', k: 'ニュースによると、今年の夏は暑いらしいです。' },
+        { j: 'きょうは |はるらしい |てんきですね。', r: 'kyou wa|haru rashii|tenki desu ne.', v: 'Hôm nay thời tiết đúng kiểu mùa xuân nhỉ.', k: '今日は春らしい天気ですね。' },
+        { j: 'こどもらしい |かわいい |えですね。', r: 'kodomo rashii|kawaii|e desu ne.', v: 'Bức tranh dễ thương đúng chất trẻ con nhỉ.', k: '子どもらしいかわいい絵ですね。' },
+        { j: 'さいきん |あたたかく なって、|はるらしく |なりましたね。', r: 'saikin|atatakaku natte,|haru rashiku|narimashita ne.', v: 'Dạo này ấm lên, đã ra dáng mùa xuân rồi nhỉ.', k: '最近暖かくなって、春らしくなりましたね。' },
+        { j: 'あの えいが、|すごく |おもしろいらしいよ。', r: 'ano eiga,|sugoku|omoshiroi rashii yo.', v: 'Nghe bảo phim đó hay cực luôn đó.', k: 'あの映画、すごく面白いらしいよ。' },
+      ],
+      fill: [
+        { ex: 3, tok: 1, wrong: ['にほんじんだらしいです。', 'にほんじんならしいです。'], why: 'Danh từ ghép <b>thẳng</b> với らしい, không thêm だ hay な: <b class="jp">にほんじんらしいです</b>.' },
+        { ex: 4, tok: 2, wrong: ['しずかだらしいです。', 'しずかならしいです。'], why: 'Tính từ な cũng ghép thẳng: しずか → <b class="jp">しずからしいです</b>.' },
+        { ex: 5, tok: 2, wrong: ['きませんらしいです。', 'くるないらしいです。'], why: 'らしい đi sau <b>thể thông thường</b>. Thể ない của くる là <b class="jp">こない</b> → こないらしいです.' },
+        { ex: 6, tok: 3, wrong: ['ありましたらしいです。', 'あるだらしいです。'], why: 'Chuyện đã xảy ra → thể た thông thường: <b class="jp">あった</b>らしいです. Không ghép らしい sau 〜ました.' },
+        { ex: 10, tok: 2, wrong: ['はるらしい ', 'はるらしいに '], why: 'らしい chia như tính từ い: bỏ い thêm く rồi + なります → <b class="jp">はるらしく</b> なりました.' },
+      ],
+      talk: [
+        { sit: 'Bạn xem dự báo thấy mai có mưa. Bạn nhắc bạn cùng phòng:', a: 0, wrong: [['あしたは あめが ふりますらしいです。', 'ashita wa ame ga furimasu rashii desu.'], ['あしたは あめが ふるだらしいです。', 'ashita wa ame ga furu da rashii desu.']] },
+        { sit: 'Lớp sắp có thầy giáo mới. Bạn nghe phong thanh thầy là người Nhật và kể với bạn học:', a: 3, wrong: [['あたらしい せんせいは にほんじんだらしいです。', 'atarashii sensei wa nihonjin da rashii desu.'], ['あたらしい せんせいは にほんじんならしいです。', 'atarashii sensei wa nihonjin na rashii desu.']] },
+        { sit: 'Thầy hỏi sao chị Yamada chưa tới. Bạn nghe các bạn bảo hôm nay chị ấy không đến:', a: 5, wrong: [['やまださんは きょう きませんらしいです。', 'yamada san wa kyou kimasen rashii desu.'], ['やまださんは きょう くるないらしいです。', 'yamada san wa kyou kurunai rashii desu.']] },
+        { sit: 'Đồng nghiệp hỏi sao sáng nay tàu đông thế. Bạn kể lại tin nghe được về vụ tai nạn hôm qua:', a: 6, wrong: [['きのう えきの ちかくで じこが ありましたらしいです。', 'kinou eki no chikaku de jiko ga arimashita rashii desu.'], ['きのう えきの ちかくで じこが あるだらしいです。', 'kinou eki no chikaku de jiko ga aru da rashii desu.']] },
+        { sit: 'Nắng ấm, hoa anh đào chớm nở. Bạn chào bà hàng xóm và nói về thời tiết đúng kiểu mùa xuân:', a: 8, wrong: [['きょうは はるの らしい てんきですね。', 'kyou wa haru no rashii tenki desu ne.'], ['きょうは はるらしいな てんきですね。', 'kyou wa haru rashii na tenki desu ne.']] },
+        { sit: 'Bạn nghe nhiều người khen phim mới, rủ bạn thân đi xem (nói thân mật):', a: 11, wrong: [['あの えいが、すごく おもしろいだらしいよ。', 'ano eiga, sugoku omoshiroi da rashii yo.'], ['あの えいが、すごく おもしろくらしいよ。', 'ano eiga, sugoku omoshiroku rashii yo.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128'],
   });
 })(window.SJ);
