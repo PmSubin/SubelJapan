@@ -32,6 +32,7 @@
  *  - g127: Đã làm được… rồi 〜ように なります (thay đổi dần, thể khả năng / thói quen mới, 〜なく なりました)
  *  - g128: Nghe đồn là… / Đúng chất… 〜らしいです (tin nghe được, N らしい ra dáng, so với そうです・ようです)
  *  - g129: Mình cố gắng… mỗi ngày 〜ように して います (〜ない ように, hứa 〜ように します, dặn 〜ように して ください)
+ *  - g130: Không… mà… 〜ずに・〜ないで (する → せずに, ないで = thay vào đó, khác 〜なくて)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1311,10 +1312,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn lại để quên ô ở trường. Mẹ nhắc, bạn hứa từ giờ sẽ cẩn thận:', a: 6, wrong: [['これから わすれものを しなく ように します。', 'korekara wasuremono o shinaku you ni shimasu.'], ['これから わすれものを しません ように します。', 'korekara wasuremono o shimasen you ni shimasu.']] },
       ],
     },
+    g130: {
+      title: 'Không… mà…', jp: '〜ずに・〜ないで', icon: 'walk',
+      goal: 'Nói làm việc B mà không làm việc A bằng 〜ずに / 〜ないで (たべずに いきました), nhớ ngoại lệ する → せずに, くる → こずに, và dùng 〜ないで cho nghĩa "không… mà thay vào đó…" (でんしゃに のらないで あるいて かえりました)',
+      pattern: { parts: [['Động từ thể ない (bỏ ない)', 'v'], ['ずに', 'p', 'zu ni'], ['Việc chính', 'v']], mean: 'Làm … mà không … / không … mà …' },
+      points: [
+        '<b class="jp">〜ずに</b> = "mà không…": làm việc chính <b>trong khi không</b> làm việc kia. Cách ghép: lấy <b>thể ない</b>, bỏ <b>ない</b>, thêm <b>ずに</b>: <span class="jp">たべない → たべ<b>ずに</b></span>, <span class="jp">もたない → もた<b>ずに</b></span>, <span class="jp">いわない → いわ<b>ずに</b></span>. Ví dụ: <span class="jp">あさごはんを たべずに がっこうへ いきました</span> (đi học mà không ăn sáng).',
+        'Hai ngoại lệ cần thuộc: <b class="jp">する → せずに</b> (không phải しずに): <span class="jp">しゅくだいを <b>せずに</b></span>, <span class="jp">れんらく<b>せずに</b></span>; và <b class="jp">くる → こずに</b>.',
+        '<b class="jp">〜ないで</b> (thể ない + で) có nghĩa giống hệt ずに, nghe <b>thân mật, hay dùng khi nói</b> hơn: <span class="jp">さとうを いれ<b>ないで</b> のみます</span> = <span class="jp">いれ<b>ずに</b> のみます</span>. ずに nghe gọn, hơi trang trọng, hay gặp trong văn viết.',
+        'ないで còn có nghĩa "<b>không… mà thay vào đó…</b>": <span class="jp">でんしゃに のら<b>ないで</b>、あるいて かえりました</span> (không đi tàu mà đi bộ về). Đừng nhầm với <span class="jp">〜なくて</span> = lý do (<span class="jp">バスが こなくて、こまりました</span>: xe buýt không đến nên khổ quá), và <span class="jp">〜ないで ください</span> (bài g59) = xin đừng.',
+      ],
+      tip: 'Lời động viên rất hay gặp: <span class="jp">あきらめずに がんばって ください</span> (đừng bỏ cuộc, cố lên nhé!). Khi nói với bạn bè thì <span class="jp">あきらめないで！</span> là đủ. Nhớ mẹo: ずに chỉ ghép vào <b>gốc</b> của thể ない, không bao giờ nói <span class="jp">たべないずに</span>.',
+      ex: [
+        { j: 'あさごはんを |たべずに |がっこうへ |いきました。', r: 'asagohan o|tabezu ni|gakkou e|ikimashita.', v: 'Tôi đi học mà không ăn sáng.', k: '朝ご飯を食べずに学校へ行きました。' },
+        { j: 'かさを |もたずに |でかけました。', r: 'kasa o|motazu ni|dekakemashita.', v: 'Tôi ra ngoài mà không mang ô.', k: '傘を持たずに出かけました。' },
+        { j: 'じしょを |つかわずに |よんで みて ください。', r: 'jisho o|tsukawazu ni|yonde mite kudasai.', v: 'Hãy thử đọc mà không dùng từ điển nhé.', k: '辞書を使わずに読んでみてください。' },
+        { j: 'しゅくだいを |せずに |ねて しまいました。', r: 'shukudai o|sezu ni|nete shimaimashita.', v: 'Tôi lỡ ngủ mất mà chưa làm bài tập.', k: '宿題をせずに寝てしまいました。' },
+        { j: 'さとうを |いれないで |コーヒーを |のみます。', r: 'satou o|irenaide|koohii o|nomimasu.', v: 'Tôi uống cà phê không cho đường.', k: '砂糖を入れないでコーヒーを飲みます。' },
+        { j: 'でんしゃに |のらないで、|あるいて |かえりました。', r: 'densha ni|noranaide,|aruite|kaerimashita.', v: 'Tôi không đi tàu mà đi bộ về.', k: '電車に乗らないで、歩いて帰りました。' },
+        { j: 'かれは |なにも |いわずに |へやを |でました。', r: 'kare wa|nani mo|iwazu ni|heya o|demashita.', v: 'Anh ấy ra khỏi phòng mà không nói gì cả.', k: '彼は何も言わずに部屋を出ました。' },
+        { j: 'あきらめずに |がんばって ください。', r: 'akiramezu ni|ganbatte kudasai.', v: 'Đừng bỏ cuộc, cố lên nhé!', k: 'あきらめずに頑張ってください。' },
+        { j: 'よやくを |しないで |レストランに |いきました。', r: 'yoyaku o|shinaide|resutoran ni|ikimashita.', v: 'Tôi đến nhà hàng mà không đặt chỗ trước.', k: '予約をしないでレストランに行きました。' },
+        { j: 'かぎを |かけずに |でかけて しまいました。', r: 'kagi o|kakezu ni|dekakete shimaimashita.', v: 'Tôi lỡ ra ngoài mà không khóa cửa.', k: '鍵をかけずに出かけてしまいました。' },
+        { j: 'れんらくせずに |やすんでは |いけません。', r: 'renraku sezu ni|yasunde wa|ikemasen.', v: 'Không được nghỉ mà không báo trước.', k: '連絡せずに休んではいけません。' },
+        { j: 'きょうは |どこへも |いかないで、|うちで |やすみます。', r: 'kyou wa|doko e mo|ikanaide,|uchi de|yasumimasu.', v: 'Hôm nay tôi không đi đâu cả, ở nhà nghỉ ngơi.', k: '今日はどこへも行かないで、家で休みます。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['たべないずに ', 'たべるずに '], why: 'Lấy thể ない <span class="jp">たべない</span>, bỏ ない rồi thêm ずに → <b class="jp">たべずに</b>.' },
+        { ex: 1, tok: 1, wrong: ['もちずに ', 'もつずに '], why: 'もつ → thể ない <span class="jp">もたない</span> → bỏ ない → <b class="jp">もたずに</b>.' },
+        { ex: 3, tok: 1, wrong: ['しずに ', 'しないずに '], why: 'Ngoại lệ: する → <b class="jp">せずに</b> (không nói しずに).' },
+        { ex: 5, tok: 1, wrong: ['のらなくて、', 'のらずで、'], why: 'Không làm A mà làm B thay vào → <b class="jp">のらないで</b>. 〜なくて là lý do, không hợp ở đây.' },
+        { ex: 7, tok: 0, wrong: ['あきらめないずに ', 'あきらめなくて '], why: 'あきらめない → bỏ ない → <b class="jp">あきらめずに</b>: đừng bỏ cuộc mà hãy cố gắng.' },
+      ],
+      talk: [
+        { sit: 'Mới 10 giờ sáng bụng bạn đã kêu ọc ọc. Bạn cùng lớp hỏi, bạn giải thích:', a: 0, wrong: [['あさごはんを たべないずに がっこうへ いきました。', 'asagohan o tabenaizu ni gakkou e ikimashita.'], ['あさごはんを たべるずに がっこうへ いきました。', 'asagohan o taberuzu ni gakkou e ikimashita.']] },
+        { sit: 'Bạn về công ty người ướt sũng. Đồng nghiệp hỏi sao thế, bạn nói mình đi mà không mang ô:', a: 1, wrong: [['かさを もちずに でかけました。', 'kasa o mochizu ni dekakemashita.'], ['かさを もたないずに でかけました。', 'kasa o motanaizu ni dekakemashita.']] },
+        { sit: 'Cô giáo hỏi bài tập về nhà đâu. Bạn ngại ngùng thú nhận:', a: 3, wrong: [['しゅくだいを しずに ねて しまいました。', 'shukudai o shizu ni nete shimaimashita.'], ['しゅくだいを しないずに ねて しまいました。', 'shukudai o shinaizu ni nete shimaimashita.']] },
+        { sit: 'Bạn dạy kèm em nhỏ. Bạn bảo em thử đọc đoạn văn mà không tra từ điển:', a: 2, wrong: [['じしょを つかいずに よんで みて ください。', 'jisho o tsukaizu ni yonde mite kudasai.'], ['じしょを つかわないずに よんで みて ください。', 'jisho o tsukawanaizu ni yonde mite kudasai.']] },
+        { sit: 'Bạn cùng phòng hỏi sao hôm qua về muộn. Bạn kể mình không đi tàu mà đi bộ về:', a: 5, wrong: [['でんしゃに のらなくて、あるいて かえりました。', 'densha ni noranakute, aruite kaerimashita.'], ['でんしゃに のらずで、あるいて かえりました。', 'densha ni norazu de, aruite kaerimashita.']] },
+        { sit: 'Bạn thân thi trượt JLPT lần đầu, buồn lắm. Bạn động viên:', a: 7, wrong: [['あきらめないずに がんばって ください。', 'akiramenaizu ni ganbatte kudasai.'], ['あきらめなくて がんばって ください。', 'akiramenakute ganbatte kudasai.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130'],
   });
 })(window.SJ);
