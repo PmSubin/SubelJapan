@@ -33,6 +33,7 @@
  *  - g128: Nghe đồn là… / Đúng chất… 〜らしいです (tin nghe được, N らしい ra dáng, so với そうです・ようです)
  *  - g129: Mình cố gắng… mỗi ngày 〜ように して います (〜ない ように, hứa 〜ように します, dặn 〜ように して ください)
  *  - g130: Không… mà… 〜ずに・〜ないで (する → せずに, ないで = thay vào đó, khác 〜なくて)
+ *  - g131: Bắt đầu… / … xong / … mãi 〜はじめます・〜おわります・〜つづけます (mưa tạnh = やみます, 〜だします bỗng)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1353,10 +1354,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn thân thi trượt JLPT lần đầu, buồn lắm. Bạn động viên:', a: 7, wrong: [['あきらめないずに がんばって ください。', 'akiramenaizu ni ganbatte kudasai.'], ['あきらめなくて がんばって ください。', 'akiramenakute ganbatte kudasai.']] },
       ],
     },
+    g131: {
+      title: 'Bắt đầu… / … xong / … mãi', jp: '〜はじめます・〜おわります・〜つづけます', icon: 'flag',
+      goal: 'Ghép thể ます (bỏ ます) với はじめます / おわります / つづけます để nói bắt đầu làm (ふりはじめました), làm xong (たべおわったら) và làm liên tục (あるきつづけました); biết mưa tạnh thì nói やみました chứ không nói ふりおわりました',
+      pattern: { parts: [['Động từ thể ます (bỏ ます)', 'v'], ['はじめます / おわります / つづけます', 'p', 'hajimemasu / owarimasu / tsuzukemasu']], mean: 'Bắt đầu … / … xong / … liên tục' },
+      points: [
+        'Cách ghép rất dễ: lấy <b>thể ます</b>, bỏ <b>ます</b>, rồi gắn thêm động từ thứ hai: <span class="jp">よみます → よみ<b>はじめます</b></span> (bắt đầu đọc), <span class="jp">よみ<b>おわります</b></span> (đọc xong), <span class="jp">よみ<b>つづけます</b></span> (đọc mãi, đọc tiếp). Phần sau chia bình thường: <span class="jp">よみおわっ<b>たら</b></span>, <span class="jp">ふりつづけ<b>て います</b></span>.',
+        '<b class="jp">〜はじめます</b> = bắt đầu làm. Luôn dùng <b class="jp">はじめる</b> (không dùng はじまる) khi ghép sau động từ, kể cả với mưa, gió: <span class="jp">あめが ふり<b>はじめました</b></span>. Còn khi đứng một mình thì nhớ: <span class="jp">じゅぎょう<b>が はじまります</b></span> (lớp học bắt đầu), <span class="jp">じゅぎょう<b>を はじめます</b></span> (thầy cô bắt đầu buổi học).',
+        '<b class="jp">〜おわります</b> = làm xong, làm hết. Dùng cho việc mình chủ động làm và có điểm kết thúc rõ: <span class="jp">たべおわります</span>, <span class="jp">かきおわります</span>. Mưa, tuyết ngừng rơi thì dùng từ riêng <b class="jp">やみます</b>: <span class="jp">あめが <b>やみました</b></span> (trời tạnh mưa), không nói ふりおわりました.',
+        '<b class="jp">〜つづけます</b> = làm liên tục, làm tiếp mãi: <span class="jp">さんじかん あるき<b>つづけました</b></span>. Hay đi với <span class="jp">ずっと</span> (suốt). Thêm một bạn nhỏ: <b class="jp">〜だします</b> = <b>bỗng</b> bắt đầu, bất ngờ: <span class="jp">あかちゃんが きゅうに なき<b>だしました</b></span> (em bé bỗng òa khóc).',
+      ],
+      tip: 'Mẹo nhớ ba bước của một việc: <span class="jp">はじめる</span> (mở đầu) → <span class="jp">つづける</span> (giữa chừng) → <span class="jp">おわる</span> (kết thúc). Lỗi hay gặp là ghép vào thể từ điển: <span class="jp">よむはじめます</span> ✗ → phải là <span class="jp">よみはじめます</span> ✓.',
+      ex: [
+        { j: 'あめが |ふりはじめました。', r: 'ame ga|furihajimemashita.', v: 'Trời bắt đầu mưa rồi.', k: '雨が降り始めました。' },
+        { j: 'らいげつから |にほんごを |ならいはじめます。', r: 'raigetsu kara|nihongo o|naraihajimemasu.', v: 'Từ tháng sau tôi bắt đầu học tiếng Nhật.', k: '来月から日本語を習い始めます。' },
+        { j: 'この ほんは |きのう |よみはじめました。', r: 'kono hon wa|kinou|yomihajimemashita.', v: 'Quyển sách này tôi mới bắt đầu đọc hôm qua.', k: 'この本は昨日読み始めました。' },
+        { j: 'ごはんを |たべおわったら、|はを |みがきます。', r: 'gohan o|tabeowattara,|ha o|migakimasu.', v: 'Ăn cơm xong thì tôi đánh răng.', k: 'ご飯を食べ終わったら、歯を磨きます。' },
+        { j: 'レポートを |やっと |かきおわりました。', r: 'repooto o|yatto|kakiowarimashita.', v: 'Cuối cùng tôi cũng viết xong bài báo cáo.', k: 'レポートをやっと書き終わりました。' },
+        { j: 'その ほん、|よみおわったら |かして ください。', r: 'sono hon,|yomiowattara|kashite kudasai.', v: 'Đọc xong quyển đó thì cho mình mượn nhé.', k: 'その本、読み終わったら貸してください。' },
+        { j: 'さんじかん |あるきつづけました。', r: 'sanjikan|arukitsuzukemashita.', v: 'Tôi đã đi bộ liền ba tiếng.', k: '三時間歩き続けました。' },
+        { j: 'あさから |ずっと |あめが |ふりつづけて います。', r: 'asa kara|zutto|ame ga|furitsuzukete imasu.', v: 'Mưa suốt từ sáng đến giờ.', k: '朝からずっと雨が降り続けています。' },
+        { j: 'これからも |にほんごを |べんきょうしつづけたいです。', r: 'korekara mo|nihongo o|benkyou shitsuzuketai desu.', v: 'Từ giờ về sau tôi vẫn muốn học tiếng Nhật mãi.', k: 'これからも日本語を勉強し続けたいです。' },
+        { j: 'あめが |やみました。', r: 'ame ga|yamimashita.', v: 'Trời tạnh mưa rồi.', k: '雨がやみました。' },
+        { j: 'くじに |じゅぎょうが |はじまります。', r: 'kuji ni|jugyou ga|hajimarimasu.', v: 'Lớp học bắt đầu lúc chín giờ.', k: '九時に授業が始まります。' },
+        { j: 'あかちゃんが |きゅうに |なきだしました。', r: 'akachan ga|kyuu ni|nakidashimashita.', v: 'Em bé bỗng òa khóc.', k: '赤ちゃんが急に泣き出しました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['ふりはじまりました。', 'ふるはじめました。'], why: 'Ghép sau động từ luôn dùng はじめる: ふります → ふり + はじめました → <b class="jp">ふりはじめました</b>.' },
+        { ex: 3, tok: 1, wrong: ['たべるおわったら、', 'たべおわりたら、'], why: 'たべます → bỏ ます → たべ + おわったら → <b class="jp">たべおわったら</b> (thể た của おわる là おわった).' },
+        { ex: 6, tok: 1, wrong: ['あるくつづけました。', 'あるいて つづけました。'], why: 'あるきます → bỏ ます → <b class="jp">あるきつづけました</b>. Không ghép với thể từ điển hay thể て.' },
+        { ex: 9, tok: 1, wrong: ['ふりおわりました。', 'おわりました。'], why: 'Mưa ngừng rơi thì dùng từ riêng <b class="jp">やみました</b>, không dùng おわります.' },
+        { ex: 10, tok: 2, wrong: ['はじめます。', 'はじめまります。'], why: 'Lớp học tự bắt đầu, đi với が → <b class="jp">はじまります</b>. はじめます đi với を (ai đó bắt đầu việc gì).' },
+      ],
+      talk: [
+        { sit: 'Đang đi dạo thì lộp độp mấy hạt mưa rơi xuống. Bạn nói với bạn đi cùng:', a: 0, wrong: [['あめが ふりはじまりました。', 'ame ga furihajimarimashita.'], ['あめが ふるはじめました。', 'ame ga furuhajimemashita.']] },
+        { sit: 'Bạn mới quen hỏi khi nào bạn bắt đầu học tiếng Nhật. Bạn nói là từ tháng sau:', a: 1, wrong: [['らいげつから にほんごを ならいはじまります。', 'raigetsu kara nihongo o naraihajimarimasu.'], ['らいげつから にほんごを ならうはじめます。', 'raigetsu kara nihongo o narauhajimemasu.']] },
+        { sit: 'Mẹ nhắc nhớ đánh răng nhé. Bạn trả lời là ăn cơm xong thì sẽ đánh:', a: 3, wrong: [['ごはんを たべるおわったら、はを みがきます。', 'gohan o taberuowattara, ha o migakimasu.'], ['ごはんを たべおわりたら、はを みがきます。', 'gohan o tabeowaritara, ha o migakimasu.']] },
+        { sit: 'Bạn thấy bạn mình đang đọc cuốn truyện tranh bạn rất muốn đọc. Bạn nhờ:', a: 5, wrong: [['その ほん、よむおわったら かして ください。', 'sono hon, yomuowattara kashite kudasai.'], ['その ほん、よみおわるたら かして ください。', 'sono hon, yomiowarutara kashite kudasai.']] },
+        { sit: 'Đi leo núi về, bạn kể với đồng nghiệp là hôm qua mình đi bộ liền ba tiếng:', a: 6, wrong: [['さんじかん あるくつづけました。', 'sanjikan arukutsuzukemashita.'], ['さんじかん あるいて つづけました。', 'sanjikan aruite tsuzukemashita.']] },
+        { sit: 'Mưa cả buổi sáng, đến trưa thì trời ngừng mưa. Bạn vui vẻ báo cho cả nhà:', a: 9, wrong: [['あめが ふりおわりました。', 'ame ga furiowarimashita.'], ['あめが おわりました。', 'ame ga owarimashita.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131'],
   });
 })(window.SJ);
