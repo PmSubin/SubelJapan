@@ -34,6 +34,7 @@
  *  - g129: Mình cố gắng… mỗi ngày 〜ように して います (〜ない ように, hứa 〜ように します, dặn 〜ように して ください)
  *  - g130: Không… mà… 〜ずに・〜ないで (する → せずに, ないで = thay vào đó, khác 〜なくて)
  *  - g131: Bắt đầu… / … xong / … mãi 〜はじめます・〜おわります・〜つづけます (mưa tạnh = やみます, 〜だします bỗng)
+ *  - g132: Cứ để nguyên… 〜まま (〜た まま・〜ない まま・N の まま, そのまま・このまま)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1395,10 +1396,51 @@ window.SJ = window.SJ || {};
         { sit: 'Mưa cả buổi sáng, đến trưa thì trời ngừng mưa. Bạn vui vẻ báo cho cả nhà:', a: 9, wrong: [['あめが ふりおわりました。', 'ame ga furiowarimashita.'], ['あめが おわりました。', 'ame ga owarimashita.']] },
       ],
     },
+    g132: {
+      title: 'Cứ để nguyên…', jp: '〜まま', icon: 'tv',
+      goal: 'Dùng 〜た まま / 〜ない まま / N の まま để nói một trạng thái vẫn giữ nguyên trong khi làm việc khác (テレビを つけた まま ねて しまいました), và dùng そのまま・このまま cho nghĩa "cứ như thế"',
+      pattern: { parts: [['Động từ thể た / thể ない', 'v'], ['まま', 'p', 'mama'], ['Việc khác', 'v']], mean: 'Cứ để nguyên … mà … / vẫn chưa … mà …' },
+      points: [
+        '<b class="jp">〜まま</b> = "cứ để nguyên như thế": một trạng thái <b>không thay đổi</b> trong khi việc khác diễn ra. Thường ghép với <b>thể た</b>: <span class="jp">テレビを つけ<b>た まま</b> ねました</span> (để nguyên TV bật mà ngủ), <span class="jp">くつを はい<b>た まま</b></span> (vẫn đi giày nguyên).',
+        'Không ghép với thể từ điển hay thể て: <span class="jp">つける まま</span> ✗, <span class="jp">つけて まま</span> ✗ → <span class="jp">つけた まま</span> ✓. Vì まま nói về trạng thái <b>đã xảy ra rồi</b> và còn giữ nguyên.',
+        '<b class="jp">〜ない まま</b> = vẫn chưa… mà (việc đó cứ bỏ dở): <span class="jp">しゅくだいが おわら<b>ない まま</b> あさに なりました</span> (bài tập chưa xong mà trời đã sáng). Với danh từ dùng <b class="jp">N の まま</b>: <span class="jp">なま<b>の まま</b></span> (để sống, không nấu), <span class="jp">むかし<b>の まま</b></span> (vẫn y như xưa). Tính từ: <span class="jp">わかい まま</span>, <span class="jp">きれいな まま</span>.',
+        'Câu hay dùng: <b class="jp">そのままで いいです</b> (cứ để vậy là được), <b class="jp">このまま まっすぐ</b> (cứ thế đi thẳng). Khác với <span class="jp">〜ずに・〜ないで</span> (bài g130) chỉ nói "không làm", まま nhấn mạnh <b>trạng thái vẫn còn kéo dài</b>, thường là điều không bình thường hoặc đáng tiếc.',
+      ],
+      tip: 'Ở Nhật nhớ câu này: <span class="jp">くつを はいた まま はいらないで ください</span> (xin đừng đi nguyên giày vào nhà). Mẹo nhớ: まま giống như bấm nút "tạm dừng" — mọi thứ đứng yên nguyên như lúc đó.',
+      ex: [
+        { j: 'テレビを |つけた まま |ねて しまいました。', r: 'terebi o|tsuketa mama|nete shimaimashita.', v: 'Tôi lỡ ngủ quên mà để nguyên TV bật.', k: 'テレビをつけたまま寝てしまいました。' },
+        { j: 'くつを |はいた まま |へやに |はいらないで ください。', r: 'kutsu o|haita mama|heya ni|hairanaide kudasai.', v: 'Xin đừng đi nguyên giày vào phòng.', k: '靴を履いたまま部屋に入らないでください。' },
+        { j: 'まどを |あけた まま |でかけました。', r: 'mado o|aketa mama|dekakemashita.', v: 'Tôi ra ngoài mà để cửa sổ mở nguyên.', k: '窓を開けたまま出かけました。' },
+        { j: 'めがねを |かけた まま |おふろに |はいりました。', r: 'megane o|kaketa mama|ofuro ni|hairimashita.', v: 'Tôi vào bồn tắm mà vẫn đeo nguyên kính.', k: '眼鏡をかけたままお風呂に入りました。' },
+        { j: 'でんきを |けさない まま |でかけて しまいました。', r: 'denki o|kesanai mama|dekakete shimaimashita.', v: 'Tôi lỡ ra ngoài mà chưa tắt đèn.', k: '電気を消さないまま出かけてしまいました。' },
+        { j: 'しゅくだいが |おわらない まま |あさに |なりました。', r: 'shukudai ga|owaranai mama|asa ni|narimashita.', v: 'Bài tập còn chưa xong mà trời đã sáng.', k: '宿題が終わらないまま朝になりました。' },
+        { j: 'この やさいは |なまの まま |たべます。', r: 'kono yasai wa|nama no mama|tabemasu.', v: 'Loại rau này ăn sống (để nguyên không nấu).', k: 'この野菜は生のまま食べます。' },
+        { j: 'ふるさとの まちは |むかしの ままです。', r: 'furusato no machi wa|mukashi no mama desu.', v: 'Thị trấn quê tôi vẫn y như ngày xưa.', k: 'ふるさとの町は昔のままです。' },
+        { j: 'そのままで |いいですよ。', r: 'sono mama de|ii desu yo.', v: 'Cứ để nguyên vậy là được rồi.', k: 'そのままでいいですよ。' },
+        { j: 'このまま |まっすぐ |いって ください。', r: 'kono mama|massugu|itte kudasai.', v: 'Cứ thế đi thẳng nhé.', k: 'このまままっすぐ行ってください。' },
+        { j: 'いつまでも |わかい ままで |いたいです。', r: 'itsumademo|wakai mama de|itai desu.', v: 'Tôi muốn mãi trẻ trung như thế này.', k: 'いつまでも若いままでいたいです。' },
+        { j: 'かった ほんを |よまない まま |すてて しまいました。', r: 'katta hon o|yomanai mama|sutete shimaimashita.', v: 'Tôi lỡ vứt quyển sách đã mua mà chưa đọc.', k: '買った本を読まないまま捨ててしまいました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['つける まま ', 'つけて まま '], why: 'まま đi sau <b>thể た</b>: つけます → <b class="jp">つけた まま</b>. Không dùng thể từ điển hay thể て.' },
+        { ex: 1, tok: 1, wrong: ['はいて まま ', 'はく まま '], why: 'Vẫn đang đi giày nguyên → thể た: <b class="jp">はいた まま</b>.' },
+        { ex: 5, tok: 1, wrong: ['おわらないで まま ', 'おわります まま '], why: 'Việc còn dở dang, chưa xong → <b>thể ない</b> + まま: <b class="jp">おわらない まま</b>.' },
+        { ex: 6, tok: 1, wrong: ['なまな まま ', 'なまで まま '], why: 'Danh từ thì nối bằng の: <b class="jp">なまの まま</b> (để sống nguyên).' },
+        { ex: 10, tok: 1, wrong: ['わかくて ままで ', 'わかいの ままで '], why: 'Tính từ い ghép thẳng với まま: <b class="jp">わかい ままで</b>.' },
+      ],
+      talk: [
+        { sit: 'Sáng ra mẹ thấy TV vẫn bật cả đêm. Bạn ngại ngùng giải thích:', a: 0, wrong: [['テレビを つける まま ねて しまいました。', 'terebi o tsukeru mama nete shimaimashita.'], ['テレビを つけて まま ねて しまいました。', 'terebi o tsukete mama nete shimaimashita.']] },
+        { sit: 'Bạn người nước ngoài định đi giày vào nhà bạn ở Nhật. Bạn nhắc nhẹ:', a: 1, wrong: [['くつを はく まま へやに はいらないで ください。', 'kutsu o haku mama heya ni hairanaide kudasai.'], ['くつを はいて まま へやに はいらないで ください。', 'kutsu o haite mama heya ni hairanaide kudasai.']] },
+        { sit: 'Đến lớp mặt bạn bơ phờ. Bạn kể làm bài tập cả đêm mà vẫn chưa xong:', a: 5, wrong: [['しゅくだいが おわらないで まま あさに なりました。', 'shukudai ga owaranaide mama asa ni narimashita.'], ['しゅくだいが おわります まま あさに なりました。', 'shukudai ga owarimasu mama asa ni narimashita.']] },
+        { sit: 'Nhân viên cửa hàng định gói lại món đồ cho bạn. Bạn nói không cần, cứ để vậy:', a: 8, wrong: [['その ままに いいですよ。', 'sono mama ni ii desu yo.'], ['それ ままで いいですよ。', 'sore mama de ii desu yo.']] },
+        { sit: 'Người đi đường hỏi đường đến ga. Ga ở ngay phía trước, bạn bảo cứ thế đi thẳng:', a: 9, wrong: [['この ままに まっすぐ いって ください。', 'kono mama ni massugu itte kudasai.'], ['これ まま まっすぐ いって ください。', 'kore mama massugu itte kudasai.']] },
+        { sit: 'Bạn Nhật về thăm quê bạn ở Việt Nam, hỏi quê có thay đổi nhiều không. Bạn nói vẫn y như xưa:', a: 7, wrong: [['ふるさとの まちは むかしな ままです。', 'furusato no machi wa mukashi na mama desu.'], ['ふるさとの まちは むかし ままです。', 'furusato no machi wa mukashi mama desu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132'],
   });
 })(window.SJ);
