@@ -35,6 +35,7 @@
  *  - g130: Không… mà… 〜ずに・〜ないで (する → せずに, ないで = thay vào đó, khác 〜なくて)
  *  - g131: Bắt đầu… / … xong / … mãi 〜はじめます・〜おわります・〜つづけます (mưa tạnh = やみます, 〜だします bỗng)
  *  - g132: Cứ để nguyên… 〜まま (〜た まま・〜ない まま・N の まま, そのまま・このまま)
+ *  - g133: Càng… càng… 〜ば 〜ほど (động từ, tính từ い ければ, tính từ な なら〜な ほど, はやければ はやいほど いい)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1437,10 +1438,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn Nhật về thăm quê bạn ở Việt Nam, hỏi quê có thay đổi nhiều không. Bạn nói vẫn y như xưa:', a: 7, wrong: [['ふるさとの まちは むかしな ままです。', 'furusato no machi wa mukashi na mama desu.'], ['ふるさとの まちは むかし ままです。', 'furusato no machi wa mukashi mama desu.']] },
       ],
     },
+    g133: {
+      title: 'Càng… càng…', jp: '〜ば 〜ほど', icon: 'muscle',
+      goal: 'Dùng 〜ば 〜ほど để nói "càng… càng…" với động từ (れんしゅうすれば するほど), tính từ い (やすければ やすいほど) và tính từ な (かんたんなら かんたんなほど); thuộc câu quen thuộc はやければ はやいほど いいです (càng sớm càng tốt)',
+      pattern: { parts: [['Thể ば', 'v'], ['Cùng từ đó (thể từ điển)', 'v'], ['ほど', 'p', 'hodo'], ['Kết quả thay đổi theo', 'v']], mean: 'Càng … càng …' },
+      points: [
+        '<b class="jp">〜ば 〜ほど</b> = <b>càng… càng…</b>: việc thứ nhất tăng lên thì việc thứ hai cũng thay đổi theo. Công thức: <b>thể ば</b> + <b>cùng từ đó ở thể từ điển</b> + <b class="jp">ほど</b>: <span class="jp">よめば よむ<b>ほど</b></span> (càng đọc càng…), <span class="jp">れんしゅうすれば する<b>ほど</b></span> (càng luyện càng…). Nhớ là <b>lặp lại cùng một từ</b> hai lần.',
+        'Động từ: <span class="jp">よむ → よめば よむほど</span>, <span class="jp">する → すれば するほど</span>, <span class="jp">くる → くれば くるほど</span>. Tính từ い: bỏ い thêm ければ → <span class="jp">やす<b>ければ</b> やすい<b>ほど</b></span>, <span class="jp">はや<b>ければ</b> はやい<b>ほど</b></span>. Tính từ な: dùng <b>なら</b> rồi <b>な ほど</b> → <span class="jp">かんたん<b>なら</b> かんたん<b>なほど</b></span>.',
+        'Vế sau thường là một sự <b>thay đổi</b> hoặc đánh giá: <span class="jp">〜く なります</span>, <span class="jp">〜に なります</span>, <span class="jp">いいです</span>, <span class="jp">すきです</span>: <span class="jp">かんがえれば かんがえるほど <b>わからなく なりました</b></span> (càng nghĩ càng không hiểu).',
+        'Câu rất hay dùng ở Nhật: <b class="jp">はやければ はやいほど いいです</b> (càng sớm càng tốt) và <b class="jp">おおければ おおいほど いいです</b> (càng nhiều càng tốt). Lỗi hay gặp: dùng hai thể ば (<span class="jp">よめば よめば</span> ✗) hoặc dùng と thay ば (<span class="jp">よむと よむほど</span> ✗).',
+      ],
+      tip: 'Mẹo nhớ: hình dung cái thang máy đi lên — <span class="jp">〜ば</span> là bấm nút, <span class="jp">〜ほど</span> là "lên đến mức đó". Học tiếng Nhật cũng vậy: <span class="jp">はなせば はなすほど じょうずに なります</span>, càng nói nhiều càng giỏi!',
+      ex: [
+        { j: 'にほんごは |べんきょうすれば するほど |おもしろく なります。', r: 'nihongo wa|benkyou sureba suru hodo|omoshiroku narimasu.', v: 'Tiếng Nhật càng học càng thấy thú vị.', k: '日本語は勉強すればするほど面白くなります。' },
+        { j: 'れんしゅうすれば するほど |じょうずに なります。', r: 'renshuu sureba suru hodo|jouzu ni narimasu.', v: 'Càng luyện tập càng giỏi.', k: '練習すればするほど上手になります。' },
+        { j: 'この ほんは |よめば よむほど |おもしろいです。', r: 'kono hon wa|yomeba yomu hodo|omoshiroi desu.', v: 'Quyển sách này càng đọc càng hay.', k: 'この本は読めば読むほど面白いです。' },
+        { j: 'へやは |ひろければ ひろいほど |いいです。', r: 'heya wa|hirokereba hiroi hodo|ii desu.', v: 'Phòng càng rộng càng tốt.', k: '部屋は広ければ広いほどいいです。' },
+        { j: 'きかいは |かんたんなら かんたんなほど |いいです。', r: 'kikai wa|kantan nara kantan na hodo|ii desu.', v: 'Máy móc càng đơn giản càng tốt.', k: '機械は簡単なら簡単なほどいいです。' },
+        { j: 'ねだんは |やすければ やすいほど |うれしいです。', r: 'nedan wa|yasukereba yasui hodo|ureshii desu.', v: 'Giá càng rẻ thì càng vui.', k: '値段は安ければ安いほどうれしいです。' },
+        { j: 'かんがえれば かんがえるほど |わからなく なりました。', r: 'kangaereba kangaeru hodo|wakaranaku narimashita.', v: 'Càng nghĩ càng không hiểu.', k: '考えれば考えるほどわからなくなりました。' },
+        { j: 'にほんに |すめば すむほど |にほんが |すきに なります。', r: 'nihon ni|sumeba sumu hodo|nihon ga|suki ni narimasu.', v: 'Càng sống ở Nhật càng thích Nhật.', k: '日本に住めば住むほど日本が好きになります。' },
+        { j: 'へんじは |はやければ はやいほど |いいです。', r: 'henji wa|hayakereba hayai hodo|ii desu.', v: 'Trả lời càng sớm càng tốt.', k: '返事は早ければ早いほどいいです。' },
+        { j: 'あるけば あるくほど |げんきに なります。', r: 'arukeba aruku hodo|genki ni narimasu.', v: 'Càng đi bộ càng khỏe ra.', k: '歩けば歩くほど元気になります。' },
+        { j: 'ケーキは |あまければ あまいほど |すきです。', r: 'keeki wa|amakereba amai hodo|suki desu.', v: 'Bánh kem càng ngọt tôi càng thích.', k: 'ケーキは甘ければ甘いほど好きです。' },
+        { j: 'かいわは |はなせば はなすほど |じょうずに なりますよ。', r: 'kaiwa wa|hanaseba hanasu hodo|jouzu ni narimasu yo.', v: 'Hội thoại thì càng nói càng giỏi đấy.', k: '会話は話せば話すほど上手になりますよ。' },
+      ],
+      fill: [
+        { ex: 1, tok: 0, wrong: ['れんしゅうすると するほど ', 'れんしゅうすれば すれば '], why: 'Thể ば của する là すれば, rồi lặp lại thể từ điển + ほど → <b class="jp">れんしゅうすれば するほど</b>.' },
+        { ex: 2, tok: 1, wrong: ['よめば よめほど ', 'よむと よむほど '], why: 'よむ → thể ば <span class="jp">よめば</span> + thể từ điển <span class="jp">よむ</span> + ほど → <b class="jp">よめば よむほど</b>.' },
+        { ex: 3, tok: 1, wrong: ['ひろいば ひろいほど ', 'ひろければ ひろくほど '], why: 'Tính từ い: bỏ い thêm ければ → <span class="jp">ひろければ</span>, vế sau giữ nguyên い → <b class="jp">ひろければ ひろいほど</b>.' },
+        { ex: 4, tok: 1, wrong: ['かんたんければ かんたんほど ', 'かんたんなら かんたんいほど '], why: 'Tính từ な: <span class="jp">かんたんなら</span> + <span class="jp">かんたんな</span> + ほど → <b class="jp">かんたんなら かんたんなほど</b>.' },
+        { ex: 8, tok: 1, wrong: ['はやいば はやいほど ', 'はやければ はやければ '], why: 'Càng sớm càng tốt: <b class="jp">はやければ はやいほど</b> いいです — câu rất hay dùng.' },
+      ],
+      talk: [
+        { sit: 'Bạn mới học tiếng Nhật hỏi bạn có thấy tiếng Nhật khó không. Bạn nói càng học càng thấy thú vị:', a: 0, wrong: [['にほんごは べんきょうすると するほど おもしろく なります。', 'nihongo wa benkyou suru to suru hodo omoshiroku narimasu.'], ['にほんごは べんきょうすれば すれば おもしろく なります。', 'nihongo wa benkyou sureba sureba omoshiroku narimasu.']] },
+        { sit: 'Em nhỏ than đánh đàn mãi không giỏi. Bạn động viên là càng luyện càng giỏi:', a: 1, wrong: [['れんしゅうすれば すれほど じょうずに なります。', 'renshuu sureba sure hodo jouzu ni narimasu.'], ['れんしゅうしたら するほど じょうずに なります。', 'renshuu shitara suru hodo jouzu ni narimasu.']] },
+        { sit: 'Nhân viên nhà đất hỏi bạn muốn phòng thế nào. Bạn nói phòng càng rộng càng tốt:', a: 3, wrong: [['へやは ひろいば ひろいほど いいです。', 'heya wa hiroiba hiroi hodo ii desu.'], ['へやは ひろければ ひろくほど いいです。', 'heya wa hirokereba hiroku hodo ii desu.']] },
+        { sit: 'Đồng nghiệp hỏi bao giờ cần trả lời email của khách. Bạn nói càng sớm càng tốt:', a: 8, wrong: [['へんじは はやいば はやいほど いいです。', 'henji wa hayaiba hayai hodo ii desu.'], ['へんじは はやければ はやければ いいです。', 'henji wa hayakereba hayakereba ii desu.']] },
+        { sit: 'Bạn Nhật hỏi sống ở Nhật lâu rồi có thấy chán không. Bạn nói càng sống càng thích:', a: 7, wrong: [['にほんに すむと すむほど にほんが すきに なります。', 'nihon ni sumu to sumu hodo nihon ga suki ni narimasu.'], ['にほんに すめば すめほど にほんが すきに なります。', 'nihon ni sumeba sume hodo nihon ga suki ni narimasu.']] },
+        { sit: 'Bạn cùng lớp ngại nói tiếng Nhật vì sợ sai. Bạn khuyên càng nói càng giỏi:', a: 11, wrong: [['かいわは はなすと はなすほど じょうずに なりますよ。', 'kaiwa wa hanasu to hanasu hodo jouzu ni narimasu yo.'], ['かいわは はなせば はなせほど じょうずに なりますよ。', 'kaiwa wa hanaseba hanase hodo jouzu ni narimasu yo.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133'],
   });
 })(window.SJ);
