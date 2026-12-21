@@ -37,6 +37,7 @@
  *  - g132: Cứ để nguyên… 〜まま (〜た まま・〜ない まま・N の まま, そのまま・このまま)
  *  - g133: Càng… càng… 〜ば 〜ほど (động từ, tính từ い ければ, tính từ な なら〜な ほど, はやければ はやいほど いい)
  *  - g134: Ai đó đang muốn… 〜たがって います (người thứ ba, N を ほしがって います, 〜たがりません, 〜たいと いって いました)
+ *  - g135: Định… / cố… thì… 〜ようと します (cố mà không được, 〜ようと した とき, 〜ようと しません không chịu)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1521,10 +1522,51 @@ window.SJ = window.SJ || {};
         { sit: 'Chủ tiệc hỏi bạn Linh có đến không. Hôm qua Linh có nói là muốn đến, bạn trả lời:', a: 11, wrong: [['リンさんも パーティーに きたいです。', 'Rin-san mo paatii ni kitai desu.'], ['リンさんも パーティーに きたがると いって いました。', 'Rin-san mo paatii ni kitagaru to itte imashita.']] },
       ],
     },
+    g135: {
+      title: 'Định… / cố… thì…', jp: '〜ようと します', icon: 'sleep',
+      goal: 'Dùng thể ý chí + と します để nói "định làm / cố làm (nhưng…)" (ねようと しましたが、ねられませんでした), "đúng lúc sắp làm thì…" (でかけようと した とき), "không chịu làm" (べんきょうしようと しません), và phân biệt với 〜ようと おもいます・〜て みます',
+      pattern: { parts: [['Động từ thể ý chí (〜よう・〜おう)', 'v'], ['と します', 'p', 'to shimasu']], mean: 'Định … / cố … / sắp …' },
+      points: [
+        '<b class="jp">〜ようと します</b> = <b>định làm, cố làm</b> một việc — đã bắt tay vào hoặc ngay sát lúc làm. Ghép: <b>thể ý chí</b> (bài g94) + <b class="jp">と します</b>: <span class="jp">ねる → ね<b>よう</b>と します</span>, <span class="jp">たつ → た<b>とう</b>と します</span>, <span class="jp">する → <b>しよう</b>と します</span>, <span class="jp">くる → <b>こよう</b>と します</span>.',
+        'Hay dùng nhất ở thì quá khứ + <b class="jp">が</b>: cố làm <b>nhưng không được</b>: <span class="jp">ねようと しました<b>が</b>、ねられませんでした</span> (định ngủ mà không ngủ được), <span class="jp">ドアを あけようと しましたが、あきませんでした</span>.',
+        '<b class="jp">〜ようと した とき</b> = <b>đúng lúc sắp làm thì…</b> có chuyện xảy ra: <span class="jp">でかけようと した とき、でんわが なりました</span>. Thể <span class="jp">〜ようと して います</span> = <b>đang sắp / đang cố</b>: <span class="jp">あかちゃんが たとうと して います</span> (em bé đang cố đứng lên).',
+        'Phủ định <b class="jp">〜ようと しません</b> = <b>không chịu làm</b> (thường nói về người khác): <span class="jp">むすこは べんきょうしようと しません</span>. Phân biệt: <span class="jp">〜ようと おもいます</span> chỉ là <b>dự định trong đầu</b>; <span class="jp">〜て みます</span> là <b>làm thử thật</b> rồi xem kết quả; còn <span class="jp">〜ようと します</span> là <b>cố / sắp làm</b>, thường chưa thành.',
+      ],
+      tip: 'Mẹo nhớ: <span class="jp">〜よう</span> là "ý định", <span class="jp">と します</span> là "ra tay". Ý định vừa ra tay thì… <span class="jp">でんしゃに のろうと した とき、ドアが しまりました</span> — cánh cửa đóng sập trước mũi! Lỗi hay gặp: dùng thể từ điển (<span class="jp">ねると しました</span> ✗) hoặc thêm よう sau thể từ điển (<span class="jp">ねるようと しました</span> ✗).',
+      ex: [
+        { j: 'よる |ねようと しましたが、|ねられませんでした。', r: 'yoru|neyou to shimashita ga,|neraremasen deshita.', v: 'Tối tôi định ngủ mà không ngủ được.', k: '夜寝ようとしましたが、寝られませんでした。' },
+        { j: 'でかけようと した とき、|でんわが |なりました。', r: 'dekakeyou to shita toki,|denwa ga|narimashita.', v: 'Đúng lúc tôi định ra ngoài thì điện thoại reo.', k: '出かけようとした時、電話が鳴りました。' },
+        { j: 'ドアを |あけようと しましたが、|あきませんでした。', r: 'doa o|akeyou to shimashita ga,|akimasen deshita.', v: 'Tôi định mở cửa nhưng cửa không mở được.', k: 'ドアを開けようとしましたが、開きませんでした。' },
+        { j: 'むすこは |ぜんぜん |べんきょうしようと しません。', r: 'musuko wa|zenzen|benkyou shiyou to shimasen.', v: 'Con trai tôi chẳng chịu học gì cả.', k: '息子は全然勉強しようとしません。' },
+        { j: 'あかちゃんが |たとうと して います。', r: 'akachan ga|tatou to shite imasu.', v: 'Em bé đang cố đứng lên.', k: '赤ちゃんが立とうとしています。' },
+        { j: 'でんしゃに |のろうと した とき、|ドアが |しまりました。', r: 'densha ni|norou to shita toki,|doa ga|shimarimashita.', v: 'Đúng lúc tôi định lên tàu thì cửa đóng lại.', k: '電車に乗ろうとした時、ドアが閉まりました。' },
+        { j: 'おもい にもつを |もとうと しましたが、|もてませんでした。', r: 'omoi nimotsu o|motou to shimashita ga,|motemasen deshita.', v: 'Tôi cố nhấc hành lý nặng nhưng không nhấc nổi.', k: '重い荷物を持とうとしましたが、持てませんでした。' },
+        { j: 'ねこが |さかなを |たべようと して います。', r: 'neko ga|sakana o|tabeyou to shite imasu.', v: 'Con mèo đang định ăn con cá.', k: '猫が魚を食べようとしています。' },
+        { j: 'かれは |わたしの はなしを |きこうと しません。', r: 'kare wa|watashi no hanashi o|kikou to shimasen.', v: 'Anh ấy không chịu nghe tôi nói.', k: '彼は私の話を聞こうとしません。' },
+        { j: 'なまえを |おもいだそうと しましたが、|おもいだせませんでした。', r: 'namae o|omoidasou to shimashita ga,|omoidasemasen deshita.', v: 'Tôi cố nhớ lại cái tên mà không nhớ ra.', k: '名前を思い出そうとしましたが、思い出せませんでした。' },
+        { j: 'おふろに |はいろうと した とき、|ともだちが |きました。', r: 'ofuro ni|hairou to shita toki,|tomodachi ga|kimashita.', v: 'Đúng lúc tôi định đi tắm thì bạn đến.', k: 'お風呂に入ろうとした時、友達が来ました。' },
+        { j: 'にほんじんと |にほんごで |はなそうと して います。', r: 'nihonjin to|nihongo de|hanasou to shite imasu.', v: 'Tôi đang cố gắng nói chuyện với người Nhật bằng tiếng Nhật.', k: '日本人と日本語で話そうとしています。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['ねるようと しましたが、', 'ねろうと しましたが、'], why: 'ねる (nhóm 2) → thể ý chí <span class="jp">ねよう</span> + と します → <b class="jp">ねようと しましたが</b>.' },
+        { ex: 2, tok: 1, wrong: ['あけろうと しましたが、', 'あけると しましたが、'], why: 'あける (nhóm 2) → <span class="jp">あけよう</span> → <b class="jp">あけようと しましたが</b>: định mở mà không mở được.' },
+        { ex: 3, tok: 2, wrong: ['べんきょうするようと しません。', 'べんきょうしろうと しません。'], why: 'する → thể ý chí <span class="jp">しよう</span> → <b class="jp">べんきょうしようと しません</b> = không chịu học.' },
+        { ex: 4, tok: 1, wrong: ['たちようと して います。', 'たつようと して います。'], why: 'たつ (nhóm 1, つ → とう) → <b class="jp">たとうと して います</b> = đang cố đứng lên.' },
+        { ex: 9, tok: 1, wrong: ['おもいだすようと しましたが、', 'おもいだしようと しましたが、'], why: 'おもいだす (nhóm 1, す → そう) → <b class="jp">おもいだそうと しましたが</b>.' },
+      ],
+      talk: [
+        { sit: 'Sáng nay bạn đến muộn. Bạn giải thích: đúng lúc định ra khỏi nhà thì điện thoại reo:', a: 1, wrong: [['でかけると した とき、でんわが なりました。', 'dekakeru to shita toki, denwa ga narimashita.'], ['でかけろうと した とき、でんわが なりました。', 'dekakerou to shita toki, denwa ga narimashita.']] },
+        { sit: 'Bạn cùng lớp hỏi sao trông bạn mệt thế. Bạn kể tối qua định ngủ mà không ngủ được:', a: 0, wrong: [['よる ねるようと しましたが、ねられませんでした。', 'yoru neru you to shimashita ga, neraremasen deshita.'], ['よる ねようと しましたが、ねました。', 'yoru neyou to shimashita ga, nemashita.']] },
+        { sit: 'Cô giáo hỏi con bạn ở nhà có học bài không. Bạn than là bé chẳng chịu học:', a: 3, wrong: [['むすこは ぜんぜん べんきょうしたがります。', 'musuko wa zenzen benkyou shitagarimasu.'], ['むすこは ぜんぜん べんきょうしろうと しません。', 'musuko wa zenzen benkyou shirou to shimasen.']] },
+        { sit: 'Bạn gọi video cho bà, khoe là em bé đang cố đứng lên:', a: 4, wrong: [['あかちゃんが たちようと して います。', 'akachan ga tachiyou to shite imasu.'], ['あかちゃんが たつと して います。', 'akachan ga tatsu to shite imasu.']] },
+        { sit: 'Bạn cùng phòng hỏi sao bạn cứ đứng mãi trước cửa. Bạn nói định mở mà cửa không mở:', a: 2, wrong: [['ドアを あけろうと しましたが、あきませんでした。', 'doa o akerou to shimashita ga, akimasen deshita.'], ['ドアが あけようと しましたが、あきませんでした。', 'doa ga akeyou to shimashita ga, akimasen deshita.']] },
+        { sit: 'Bạn Nhật khen bạn nói tiếng Nhật nhiều. Bạn nói mình đang cố gắng nói bằng tiếng Nhật:', a: 11, wrong: [['にほんじんと にほんごで はなすようと して います。', 'nihonjin to nihongo de hanasu you to shite imasu.'], ['にほんじんと にほんごで はなしようと して います。', 'nihonjin to nihongo de hanashiyou to shite imasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135'],
   });
 })(window.SJ);
