@@ -36,6 +36,7 @@
  *  - g131: Bắt đầu… / … xong / … mãi 〜はじめます・〜おわります・〜つづけます (mưa tạnh = やみます, 〜だします bỗng)
  *  - g132: Cứ để nguyên… 〜まま (〜た まま・〜ない まま・N の まま, そのまま・このまま)
  *  - g133: Càng… càng… 〜ば 〜ほど (động từ, tính từ い ければ, tính từ な なら〜な ほど, はやければ はやいほど いい)
+ *  - g134: Ai đó đang muốn… 〜たがって います (người thứ ba, N を ほしがって います, 〜たがりません, 〜たいと いって いました)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1479,10 +1480,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn cùng lớp ngại nói tiếng Nhật vì sợ sai. Bạn khuyên càng nói càng giỏi:', a: 11, wrong: [['かいわは はなすと はなすほど じょうずに なりますよ。', 'kaiwa wa hanasu to hanasu hodo jouzu ni narimasu yo.'], ['かいわは はなせば はなせほど じょうずに なりますよ。', 'kaiwa wa hanaseba hanase hodo jouzu ni narimasu yo.']] },
       ],
     },
+    g134: {
+      title: 'Ai đó đang muốn…', jp: '〜たがって います', icon: 'kid',
+      goal: 'Nói về mong muốn của người khác (không phải mình) bằng 〜たがって います (おとうとは ゲームを かいたがって います) và N を ほしがって います, biết dùng を thay cho が, và cách nói khác 〜たいと いって いました',
+      pattern: { parts: [['Người thứ ba は', 'n'], ['N を', 'n'], ['Động từ thể ます (bỏ ます)', 'v'], ['たがって います', 'p', 'tagatte imasu']], mean: '(Ai đó) đang muốn …' },
+      points: [
+        '<span class="jp">〜たいです</span> chỉ dùng cho <b>mong muốn của chính mình</b> (hoặc hỏi người đang nói chuyện: <span class="jp">なにが たべたいですか</span>). Vì người Nhật cho rằng mình không thể biết chắc lòng người khác, nên khi kể về <b>người thứ ba</b> thì dùng <b class="jp">〜たがって います</b> = "(ai đó) đang muốn…, trông có vẻ muốn…".',
+        'Cách ghép: động từ thể ます bỏ ます + <b>たがって います</b>: <span class="jp">かいます → かい<b>たがって います</b></span>, <span class="jp">いきます → いき<b>たがって います</b></span>, <span class="jp">みます → み<b>たがって います</b></span>. Với <span class="jp">N が ほしい</span> thì đổi thành <b class="jp">N を ほしがって います</b>: <span class="jp">いもうとは あたらしい ふく<b>を</b> ほしがって います</span>.',
+        'Chú ý trợ từ: với たい có thể nói <span class="jp">ケーキ<b>が</b> たべたい</span>, nhưng với たがる <b>luôn dùng を</b>: <span class="jp">ケーキ<b>を</b> たべたがって います</span> ✓, <span class="jp">ケーキが たべたがって います</span> ✗. Nói về <b>thói quen, tính cách</b> thì dùng <b class="jp">〜たがります</b> / phủ định <b class="jp">〜たがりません</b>: <span class="jp">むすこは やさいを たべたがりません</span> (con trai tôi không chịu ăn rau).',
+        'Cách nói khác, nhẹ nhàng hơn: kể lại lời người đó <b class="jp">〜たいと いって いました</b> (bạn ấy nói là muốn…): <span class="jp">リンさんも パーティーに きたいと いって いました</span>. Không dùng たがって います với người trên ngay trước mặt họ (nghe như đoán bừa ý người ta) — hãy hỏi thẳng <span class="jp">〜たいですか</span> hoặc lịch sự hơn <span class="jp">〜ませんか</span>.',
+      ],
+      tip: 'Mẹo nhớ: thêm <b>がる</b> vào là "nhìn từ bên ngoài thấy có vẻ…". Mình thì nói <span class="jp">いきたい！</span>, còn kể về em bé đang kéo tay mẹ ra cửa thì nói <span class="jp">そとへ いきたがって います</span>. Giống thế còn có <span class="jp">こわがります</span> (sợ), <span class="jp">さむがります</span> (kêu lạnh).',
+      ex: [
+        { j: 'おとうとは |ゲームを |かいたがって います。', r: 'otouto wa|geemu o|kaitagatte imasu.', v: 'Em trai tôi đang muốn mua trò chơi điện tử.', k: '弟はゲームを買いたがっています。' },
+        { j: 'ともだちは |にほんへ |いきたがって います。', r: 'tomodachi wa|nihon e|ikitagatte imasu.', v: 'Bạn tôi đang muốn đi Nhật.', k: '友達は日本へ行きたがっています。' },
+        { j: 'こどもたちは |そとで |あそびたがって います。', r: 'kodomotachi wa|soto de|asobitagatte imasu.', v: 'Bọn trẻ đang muốn chơi ở ngoài.', k: '子供たちは外で遊びたがっています。' },
+        { j: 'むすめは |ねこを |かいたがって います。', r: 'musume wa|neko o|kaitagatte imasu.', v: 'Con gái tôi đang muốn nuôi mèo.', k: '娘は猫を飼いたがっています。' },
+        { j: 'いもうとは |あたらしい ふくを |ほしがって います。', r: 'imouto wa|atarashii fuku o|hoshigatte imasu.', v: 'Em gái tôi đang muốn có quần áo mới.', k: '妹は新しい服を欲しがっています。' },
+        { j: 'ねこが |ごはんを |ほしがって います。', r: 'neko ga|gohan o|hoshigatte imasu.', v: 'Con mèo đang đòi ăn.', k: '猫がご飯を欲しがっています。' },
+        { j: 'むすこは |やさいを |たべたがりません。', r: 'musuko wa|yasai o|tabetagarimasen.', v: 'Con trai tôi không chịu ăn rau.', k: '息子は野菜を食べたがりません。' },
+        { j: 'やまださんが |あなたに |あいたがって いましたよ。', r: 'Yamada-san ga|anata ni|aitagatte imashita yo.', v: 'Anh Yamada đã rất muốn gặp bạn đấy.', k: '山田さんがあなたに会いたがっていましたよ。' },
+        { j: 'あには |くるまの めんきょを |とりたがって います。', r: 'ani wa|kuruma no menkyo o|toritagatte imasu.', v: 'Anh trai tôi đang muốn lấy bằng lái ô tô.', k: '兄は車の免許を取りたがっています。' },
+        { j: 'ははは |まごの かおを |みたがって います。', r: 'haha wa|mago no kao o|mitagatte imasu.', v: 'Mẹ tôi đang mong được nhìn mặt cháu.', k: '母は孫の顔を見たがっています。' },
+        { j: 'こどもは |なんでも |じぶんで |やりたがります。', r: 'kodomo wa|nandemo|jibun de|yaritagarimasu.', v: 'Trẻ con việc gì cũng muốn tự làm.', k: '子供は何でも自分でやりたがります。' },
+        { j: 'リンさんも |パーティーに |きたいと |いって いました。', r: 'Rin-san mo|paatii ni|kitai to|itte imashita.', v: 'Bạn Linh cũng nói là muốn đến bữa tiệc.', k: 'リンさんもパーティーに来たいと言っていました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['かいたいです。', 'かいたがって あります。'], why: 'Nói về mong muốn của <b>em trai</b> (người thứ ba) → <b class="jp">かいたがって います</b>. 〜たいです chỉ dùng cho mình.' },
+        { ex: 4, tok: 1, wrong: ['あたらしい ふくが ', 'あたらしい ふくに '], why: 'ほしがります luôn đi với <b>を</b>: <b class="jp">ふくを</b> ほしがって います (khác với ふくが ほしい).' },
+        { ex: 5, tok: 2, wrong: ['ほしいがって います。', 'ほしくて います。'], why: 'ほしい bỏ い thêm がって います → <b class="jp">ほしがって います</b>.' },
+        { ex: 6, tok: 2, wrong: ['たべたいがりません。', 'たべたがって ありません。'], why: 'Thói quen, tính cách → <b class="jp">たべたがりません</b> (thể ます bỏ ます + たがりません).' },
+        { ex: 9, tok: 2, wrong: ['みたいがって います。', 'みたがって あります。'], why: 'みます → bỏ ます + たがって います → <b class="jp">みたがって います</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn và bố mẹ đang bàn quà sinh nhật cho em trai. Bạn nói em đang muốn mua trò chơi:', a: 0, wrong: [['おとうとは ゲームを かいたいです。', 'otouto wa geemu o kaitai desu.'], ['おとうとは ゲームが かいたがって います。', 'otouto wa geemu ga kaitagatte imasu.']] },
+        { sit: 'Đi siêu thị với mẹ, em gái cứ đứng mãi trước quầy quần áo. Bạn nói với mẹ:', a: 4, wrong: [['いもうとは あたらしい ふくが ほしいです。', 'imouto wa atarashii fuku ga hoshii desu.'], ['いもうとは あたらしい ふくを ほしいがって います。', 'imouto wa atarashii fuku o hoshiigatte imasu.']] },
+        { sit: 'Con mèo cứ kêu meo meo bên bát ăn. Bạn giải thích với bạn cùng phòng:', a: 5, wrong: [['ねこが ごはんを ほしくて います。', 'neko ga gohan o hoshikute imasu.'], ['ねこが ごはんが ほしいです。', 'neko ga gohan ga hoshii desu.']] },
+        { sit: 'Cô giáo mẫu giáo hỏi con bạn ăn uống thế nào. Bạn than là bé không chịu ăn rau:', a: 6, wrong: [['むすこは やさいを たべたくないです。', 'musuko wa yasai o tabetakunai desu.'], ['むすこは やさいを たべたいがりません。', 'musuko wa yasai o tabetaigarimasen.']] },
+        { sit: 'Bạn gặp lại người bạn lâu ngày. Bạn kể hôm trước anh Yamada đã rất muốn gặp bạn ấy:', a: 7, wrong: [['やまださんが あなたに あいたいでした。', 'Yamada-san ga anata ni aitai deshita.'], ['やまださんが あなたを あいたがって いましたよ。', 'Yamada-san ga anata o aitagatte imashita yo.']] },
+        { sit: 'Chủ tiệc hỏi bạn Linh có đến không. Hôm qua Linh có nói là muốn đến, bạn trả lời:', a: 11, wrong: [['リンさんも パーティーに きたいです。', 'Rin-san mo paatii ni kitai desu.'], ['リンさんも パーティーに きたがると いって いました。', 'Rin-san mo paatii ni kitagaru to itte imashita.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134'],
   });
 })(window.SJ);
