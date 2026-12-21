@@ -38,6 +38,7 @@
  *  - g133: Càng… càng… 〜ば 〜ほど (động từ, tính từ い ければ, tính từ な なら〜な ほど, はやければ はやいほど いい)
  *  - g134: Ai đó đang muốn… 〜たがって います (người thứ ba, N を ほしがって います, 〜たがりません, 〜たいと いって いました)
  *  - g135: Định… / cố… thì… 〜ようと します (cố mà không được, 〜ようと した とき, 〜ようと しません không chịu)
+ *  - g136: Toàn là… / Vừa mới… 〜ばかり (N ばかり, 〜て ばかり います, 〜た ばかりです・〜た ばかりの N, khác 〜た ところです)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1563,10 +1564,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn Nhật khen bạn nói tiếng Nhật nhiều. Bạn nói mình đang cố gắng nói bằng tiếng Nhật:', a: 11, wrong: [['にほんじんと にほんごで はなすようと して います。', 'nihonjin to nihongo de hanasu you to shite imasu.'], ['にほんじんと にほんごで はなしようと して います。', 'nihonjin to nihongo de hanashiyou to shite imasu.']] },
       ],
     },
+    g136: {
+      title: 'Toàn là… / Vừa mới…', jp: '〜ばかり', icon: 'game',
+      goal: 'Dùng ばかり để nói "toàn là…" (ゲームばかり), "suốt ngày chỉ…" (〜て ばかり います), "vừa mới…" (〜た ばかりです・〜た ばかりの N), và phân biệt với 〜た ところです',
+      pattern: { parts: [['Danh từ / động từ thể て / thể た', 'v'], ['ばかり', 'p', 'bakari']], mean: 'Toàn là … / suốt ngày chỉ … / vừa mới …' },
+      points: [
+        '<b>Danh từ + <span class="jp">ばかり</span></b> = <b>toàn là</b> thứ đó, chẳng có gì khác (thường hơi chê): <span class="jp">おかし<b>ばかり</b> たべて います</span> (toàn ăn bánh kẹo), <span class="jp">あめ<b>ばかり</b> ふって います</span> (toàn mưa). Trợ từ <span class="jp">を</span> và <span class="jp">が</span> thường bỏ đi: <span class="jp">ゲーム<s>を</s>ばかり</span> → <b class="jp">ゲームばかり</b>.',
+        '<b>Thể て + <span class="jp">ばかり います</span></b> = <b>suốt ngày chỉ làm</b> một việc — giọng than phiền, trách: <span class="jp">テレビを み<b>て ばかり</b> います</span>, <span class="jp">あかちゃんが ない<b>て ばかり</b> います</span>. Mắng nhẹ: <span class="jp">あそんで ばかり いないで、…</span> (đừng chỉ chơi suốt thế).',
+        '<b>Thể た + <span class="jp">ばかりです</span></b> = <b>vừa mới</b> làm xong: <span class="jp">にほんに き<b>た ばかり</b>です</span>. Đứng trước danh từ thì thêm <b class="jp">の</b>: <span class="jp">かった ばかり<b>の</b> かさ</span> (cái ô mới mua). Nói lý do: <span class="jp">おきた ばかり<b>な</b>ので</span> (vì mới dậy) — nhớ là <b class="jp">なので</b>, không phải だので.',
+        'Phân biệt với <span class="jp">〜た ところです</span> (bài g114): <b class="jp">ところ</b> là <b>đúng ngay lúc vừa xong</b> (vài phút trước); <b class="jp">ばかり</b> là <b>người nói cảm thấy mới</b>, dù đã một tuần hay vài tháng: <span class="jp">せんしゅう かった ばかりです</span> ✓, nhưng không nói <span class="jp">せんしゅう かった ところです</span> ✗.',
+      ],
+      tip: 'Câu "ruột" của người mới sang Nhật: <b class="jp">にほんに きた ばかりなので、まだ よく わかりません</b> (mình mới sang Nhật nên chưa rành lắm). Nói câu này thì người Nhật sẽ nói chậm lại và giúp bạn nhiệt tình hơn! Lỗi hay gặp: dùng thể từ điển (<span class="jp">くる ばかりです</span> ✗) hoặc quên て (<span class="jp">みる ばかり います</span> ✗).',
+      ex: [
+        { j: 'おとうとは |まいにち |ゲームばかり |して います。', r: 'otouto wa|mainichi|geemu bakari|shite imasu.', v: 'Em trai tôi ngày nào cũng toàn chơi game.', k: '弟は毎日ゲームばかりしています。' },
+        { j: 'こどもが |おかしばかり |たべて います。', r: 'kodomo ga|okashi bakari|tabete imasu.', v: 'Con tôi toàn ăn bánh kẹo.', k: '子供がお菓子ばかり食べています。' },
+        { j: 'あねは |テレビを |みて ばかり |います。', r: 'ane wa|terebi o|mite bakari|imasu.', v: 'Chị tôi suốt ngày chỉ xem tivi.', k: '姉はテレビを見てばかりいます。' },
+        { j: 'あかちゃんは |あさから |ないて ばかり |います。', r: 'akachan wa|asa kara|naite bakari|imasu.', v: 'Em bé khóc suốt từ sáng.', k: '赤ちゃんは朝から泣いてばかりいます。' },
+        { j: 'にほんに |きた ばかりです。', r: 'nihon ni|kita bakari desu.', v: 'Tôi vừa mới sang Nhật.', k: '日本に来たばかりです。' },
+        { j: 'さっき |ひるごはんを |たべた ばかりです。', r: 'sakki|hirugohan o|tabeta bakari desu.', v: 'Lúc nãy tôi vừa mới ăn trưa xong.', k: 'さっき昼ご飯を食べたばかりです。' },
+        { j: 'この くつは |せんしゅう |かった ばかりです。', r: 'kono kutsu wa|senshuu|katta bakari desu.', v: 'Đôi giày này tôi mới mua tuần trước.', k: 'この靴は先週買ったばかりです。' },
+        { j: 'かった ばかりの |かさが |こわれました。', r: 'katta bakari no|kasa ga|kowaremashita.', v: 'Cái ô mới mua đã hỏng mất rồi.', k: '買ったばかりの傘が壊れました。' },
+        { j: 'にほんごの べんきょうを |はじめた ばかりです。', r: 'nihongo no benkyou o|hajimeta bakari desu.', v: 'Tôi mới bắt đầu học tiếng Nhật.', k: '日本語の勉強を始めたばかりです。' },
+        { j: 'あそんで ばかり いないで、|べんきょうも |して ください。', r: 'asonde bakari inaide,|benkyou mo|shite kudasai.', v: 'Đừng chỉ chơi suốt thế, học bài nữa đi con.', k: '遊んでばかりいないで、勉強もしてください。' },
+        { j: 'さいきん |あめばかり |ふって います。', r: 'saikin|ame bakari|futte imasu.', v: 'Dạo này toàn mưa thôi.', k: '最近雨ばかり降っています。' },
+        { j: 'さっき |おきた ばかりなので、|まだ |ねむいです。', r: 'sakki|okita bakari na node,|mada|nemui desu.', v: 'Tôi vừa mới dậy lúc nãy nên vẫn còn buồn ngủ.', k: 'さっき起きたばかりなので、まだ眠いです。' },
+      ],
+      fill: [
+        { ex: 2, tok: 2, wrong: ['みる ばかり', 'みた ばかり'], why: '"Suốt ngày chỉ…" dùng <b>thể て</b> + ばかり います: <span class="jp">みる → みて</span> → <b class="jp">みて ばかり います</b>.' },
+        { ex: 3, tok: 2, wrong: ['なく ばかり', 'ないた ばかり'], why: 'なく (nhóm 1, く → いて) → <span class="jp">ないて</span> → <b class="jp">ないて ばかり います</b> = khóc suốt.' },
+        { ex: 4, tok: 1, wrong: ['くる ばかりです。', 'きて ばかりです。'], why: '"Vừa mới" dùng <b>thể た</b> + ばかりです: <span class="jp">くる → きた</span> → <b class="jp">きた ばかりです</b>.' },
+        { ex: 7, tok: 0, wrong: ['かう ばかりの', 'かって ばかりの'], why: 'Mới mua: thể た <span class="jp">かった</span> + ばかり, đứng trước danh từ thêm の → <b class="jp">かった ばかりの かさ</b>.' },
+        { ex: 11, tok: 1, wrong: ['おきた ばかりだので、', 'おきて ばかりなので、'], why: 'ばかり nối với ので giống danh từ: <b class="jp">ばかりなので</b> (không nói だので). Và "vừa mới dậy" phải là thể た <span class="jp">おきた</span>.' },
+      ],
+      talk: [
+        { sit: 'Ở chỗ làm thêm, quản lý giải thích nhanh quá. Bạn xin lỗi vì mình mới sang Nhật nên chưa hiểu lắm:', a: ['すみません、にほんに きた ばかりなので、まだ よく わかりません。', 'sumimasen, nihon ni kita bakari na node, mada yoku wakarimasen.', 'Xin lỗi, tôi mới sang Nhật nên chưa hiểu rõ lắm ạ.'], wrong: [['すみません、にほんに くる ばかりなので、まだ よく わかりません。', 'sumimasen, nihon ni kuru bakari na node, mada yoku wakarimasen.'], ['すみません、にほんに きて ばかりなので、まだ よく わかりません。', 'sumimasen, nihon ni kite bakari na node, mada yoku wakarimasen.']] },
+        { sit: 'Bạn rủ đi ăn trưa nhưng người kia vừa ăn xong lúc nãy. Họ trả lời:', a: 5, wrong: [['さっき ひるごはんを たべて ばかりです。', 'sakki hirugohan o tabete bakari desu.'], ['さっき ひるごはんを たべる ばかりです。', 'sakki hirugohan o taberu bakari desu.']] },
+        { sit: 'Mẹ bạn than với hàng xóm là em trai bạn ngày nào cũng chỉ chơi game:', a: 0, wrong: [['おとうとは まいにち ゲームを ばかりに して います。', 'otouto wa mainichi geemu o bakari ni shite imasu.'], ['おとうとは まいにち ゲームばかり して いきます。', 'otouto wa mainichi geemu bakari shite ikimasu.']] },
+        { sit: 'Bạn khoe với bạn thân đôi giày đẹp — mới mua tuần trước:', a: 6, wrong: [['この くつは せんしゅう かう ばかりです。', 'kono kutsu wa senshuu kau bakari desu.'], ['この くつは せんしゅう かった ところです。', 'kono kutsu wa senshuu katta tokoro desu.']] },
+        { sit: 'Cái ô vừa mua hôm qua đã gãy vì gió to. Bạn than với đồng nghiệp:', a: 7, wrong: [['かう ばかりの かさが こわれました。', 'kau bakari no kasa ga kowaremashita.'], ['かった ばかりな かさが こわれました。', 'katta bakari na kasa ga kowaremashita.']] },
+        { sit: 'Bạn Nhật hỏi thời tiết ở chỗ bạn dạo này thế nào. Bạn nói dạo này toàn mưa:', a: 10, wrong: [['さいきん あめばかり ふりました。', 'saikin ame bakari furimashita.'], ['さいきん あめが ばかり ふって います。', 'saikin ame ga bakari futte imasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136'],
   });
 })(window.SJ);
