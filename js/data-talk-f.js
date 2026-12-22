@@ -39,6 +39,7 @@
  *  - g134: Ai đó đang muốn… 〜たがって います (người thứ ba, N を ほしがって います, 〜たがりません, 〜たいと いって いました)
  *  - g135: Định… / cố… thì… 〜ようと します (cố mà không được, 〜ようと した とき, 〜ようと しません không chịu)
  *  - g136: Toàn là… / Vừa mới… 〜ばかり (N ばかり, 〜て ばかり います, 〜た ばかりです・〜た ばかりの N, khác 〜た ところです)
+ *  - g137: Đôi khi có lúc… 〜る ことが あります (〜ない ことが あります, tính từ / danh từ, ことも あります, khác 〜た ことが あります)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1605,10 +1606,50 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn Nhật hỏi thời tiết ở chỗ bạn dạo này thế nào. Bạn nói dạo này toàn mưa:', a: 10, wrong: [['さいきん あめばかり ふりました。', 'saikin ame bakari furimashita.'], ['さいきん あめが ばかり ふって います。', 'saikin ame ga bakari futte imasu.']] },
       ],
     },
+    g137: {
+      title: 'Đôi khi có lúc…', jp: '〜る ことが あります', icon: 'bus',
+      goal: 'Nói "đôi khi / có lúc…" bằng động từ thể từ điển + ことが あります, có lúc không làm (〜ない ことが あります), dùng với tính từ và danh từ, và phân biệt với 〜た ことが あります (đã từng)',
+      pattern: { parts: [['Động từ thể từ điển / thể ない', 'v'], ['ことが あります', 'p', 'koto ga arimasu']], mean: 'Đôi khi có lúc …' },
+      points: [
+        '<b>Thể từ điển + <span class="jp">ことが あります</span></b> = <b>đôi khi có lúc</b> …, không phải lúc nào cũng thế: <span class="jp">バスが おくれる<b> ことが あります</b></span> (có lúc xe buýt đến muộn). Hay đi cùng <b class="jp">ときどき</b> (thỉnh thoảng) hoặc <b class="jp">たまに</b> (hiếm khi).',
+        '<b>Thể ない + <span class="jp">ことが あります</span></b> = <b>có lúc không</b> làm: <span class="jp">あさごはんを たべ<b>ない ことが あります</b></span> (thỉnh thoảng mình không ăn sáng). Nhớ dùng thể ない ngắn, không dùng <span class="jp">たべません ことが</span> ✗.',
+        'Với <b>tính từ</b> và <b>danh từ</b> cũng được: tính từ い giữ nguyên <span class="jp">さむい ことが あります</span>; tính từ な thêm <b class="jp">な</b> <span class="jp">ひま<b>な</b> ことが あります</span>; danh từ thêm <b class="jp">の</b> <span class="jp">パンだけ<b>の</b> ことが あります</span>. Đổi が thành <b class="jp">も</b> → <b class="jp">ことも あります</b> = "<b>cũng</b> có lúc …", nghe mềm hơn.',
+        'Đừng nhầm với bài g66: <b class="jp">〜<u>た</u> ことが あります</b> = <b>đã từng</b> (trải nghiệm trong đời): <span class="jp">ふじさんに のぼった ことが あります</span>. Còn <b class="jp">〜<u>る</u> ことが あります</b> = <b>chuyện thỉnh thoảng xảy ra</b>: <span class="jp">よる ドラマを みる ことが あります</span>. Chỉ khác một chữ た mà nghĩa khác hẳn!',
+      ],
+      tip: 'Câu rất có ích khi đi làm thêm: <b class="jp">いそがしい ときは おそく なる ことが あります</b> (lúc bận thì có khi về muộn) — báo trước một cách nhẹ nhàng mà không hứa chắc. Lỗi hay gặp: dùng thể ます (<span class="jp">します ことが</span> ✗) hoặc thể て (<span class="jp">して ことが</span> ✗) trước こと. Trước こと luôn là thể ngắn: <b class="jp">する ことが</b>.',
+      ex: [
+        { j: 'ときどき |バスが |おくれる ことが |あります。', r: 'tokidoki|basu ga|okureru koto ga|arimasu.', v: 'Thỉnh thoảng xe buýt đến muộn.', k: '時々バスが遅れることがあります。' },
+        { j: 'わたしは |ときどき |あさごはんを |たべない ことが |あります。', r: 'watashi wa|tokidoki|asagohan o|tabenai koto ga|arimasu.', v: 'Thỉnh thoảng tôi không ăn sáng.', k: '私は時々朝ご飯を食べないことがあります。' },
+        { j: 'にちようびは |ともだちと |サッカーを |する ことが |あります。', r: 'nichiyoubi wa|tomodachi to|sakkaa o|suru koto ga|arimasu.', v: 'Chủ nhật có khi tôi đá bóng với bạn.', k: '日曜日は友達とサッカーをすることがあります。' },
+        { j: 'いそがしい ときは |よる じゅうじまで |はたらく ことが |あります。', r: 'isogashii toki wa|yoru juuji made|hataraku koto ga|arimasu.', v: 'Lúc bận có khi tôi làm việc đến 10 giờ tối.', k: '忙しい時は夜十時まで働くことがあります。' },
+        { j: 'この みちは |あさ |こむ ことが |あります。', r: 'kono michi wa|asa|komu koto ga|arimasu.', v: 'Con đường này buổi sáng có lúc bị đông nghẹt.', k: 'この道は朝混むことがあります。' },
+        { j: 'ほっかいどうは |ごがつでも |さむい ことが |あります。', r: 'hokkaidou wa|gogatsu demo|samui koto ga|arimasu.', v: 'Ở Hokkaido dù tháng Năm cũng có lúc lạnh.', k: '北海道は五月でも寒いことがあります。' },
+        { j: 'この みせは |どようびでも |ひまな ことが |あります。', r: 'kono mise wa|doyoubi demo|hima na koto ga|arimasu.', v: 'Cửa hàng này dù thứ Bảy cũng có lúc vắng khách.', k: 'この店は土曜日でも暇なことがあります。' },
+        { j: 'ひるごはんは |パンだけの ことが |あります。', r: 'hirugohan wa|pan dake no koto ga|arimasu.', v: 'Bữa trưa có hôm tôi chỉ ăn bánh mì.', k: '昼ご飯はパンだけのことがあります。' },
+        { j: 'スマホを |いえに |わすれる ことが |あります。', r: 'sumaho o|ie ni|wasureru koto ga|arimasu.', v: 'Có lúc tôi để quên điện thoại ở nhà.', k: 'スマホを家に忘れることがあります。' },
+        { j: 'ゆきの ひは |でんしゃが |とまる ことも |あります。', r: 'yuki no hi wa|densha ga|tomaru koto mo|arimasu.', v: 'Ngày tuyết rơi cũng có lúc tàu dừng chạy.', k: '雪の日は電車が止まることもあります。' },
+        { j: 'よる |にほんの ドラマを |みる ことが |あります。', r: 'yoru|nihon no dorama o|miru koto ga|arimasu.', v: 'Buổi tối có khi tôi xem phim truyền hình Nhật.', k: '夜日本のドラマを見ることがあります。' },
+        { j: 'しゅうまつは |りょうりを |する ことが |ありますか。', r: 'shuumatsu wa|ryouri o|suru koto ga|arimasu ka.', v: 'Cuối tuần bạn có khi nào nấu ăn không?', k: '週末は料理をすることがありますか。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['おくれて ことが', 'おくれます ことが'], why: 'Trước こと dùng <b>thể từ điển</b>: <span class="jp">おくれます → おくれる</span> → <b class="jp">おくれる ことが あります</b> = có lúc đến muộn.' },
+        { ex: 1, tok: 3, wrong: ['たべなくて ことが', 'たべません ことが'], why: '"Có lúc không…" dùng <b>thể ない</b> ngắn: <span class="jp">たべません → たべない</span> → <b class="jp">たべない ことが あります</b>.' },
+        { ex: 6, tok: 2, wrong: ['ひまの ことが', 'ひま ことが'], why: 'Tính từ な đứng trước こと phải thêm <b class="jp">な</b>: <b class="jp">ひまな ことが あります</b> = có lúc vắng khách.' },
+        { ex: 7, tok: 1, wrong: ['パンだけな ことが', 'パンだけ ことが'], why: 'Danh từ đứng trước こと thì nối bằng <b class="jp">の</b>: <b class="jp">パンだけの ことが あります</b>.' },
+        { ex: 9, tok: 2, wrong: ['とまって ことも', 'とまります ことも'], why: 'Thể từ điển + こと: <span class="jp">とまります → とまる</span>. Dùng <b class="jp">ことも</b> = "cũng có lúc", nghe nhẹ nhàng hơn.' },
+      ],
+      talk: [
+        { sit: 'Bạn đến chỗ làm thêm hơi muộn. Bạn giải thích với quản lý là xe buýt thỉnh thoảng đến muộn:', a: 0, wrong: [['ときどき バスが おくれて ことが あります。', 'tokidoki basu ga okurete koto ga arimasu.'], ['ときどき バスが おくれます ことが あります。', 'tokidoki basu ga okuremasu koto ga arimasu.']] },
+        { sit: 'Bác sĩ hỏi về thói quen ăn uống. Bạn thú thật là thỉnh thoảng không ăn sáng:', a: 1, wrong: [['わたしは ときどき あさごはんを たべません ことが あります。', 'watashi wa tokidoki asagohan o tabemasen koto ga arimasu.'], ['わたしは ときどき あさごはんを たべなくて ことが あります。', 'watashi wa tokidoki asagohan o tabenakute koto ga arimasu.']] },
+        { sit: 'Bạn Nhật định đi Hokkaido tháng Năm và chỉ mang áo mỏng. Bạn nhắc là ở đó tháng Năm vẫn có lúc lạnh:', a: 5, wrong: [['ほっかいどうは ごがつでも さむいな ことが あります。', 'hokkaidou wa gogatsu demo samui na koto ga arimasu.'], ['ほっかいどうは ごがつでも さむくて ことが あります。', 'hokkaidou wa gogatsu demo samukute koto ga arimasu.']] },
+        { sit: 'Bạn muốn biết người bạn cùng phòng cuối tuần có khi nào tự nấu ăn không. Bạn hỏi:', a: 11, wrong: [['しゅうまつは りょうりを します ことが ありますか。', 'shuumatsu wa ryouri o shimasu koto ga arimasu ka.'], ['しゅうまつは りょうりを して ことが ありますか。', 'shuumatsu wa ryouri o shite koto ga arimasu ka.']] },
+        { sit: 'Trời sắp có tuyết. Bạn dặn người mới vào làm nên đi sớm, vì ngày tuyết cũng có lúc tàu dừng chạy:', a: 9, wrong: [['ゆきの ひは でんしゃが とまって ことも あります。', 'yuki no hi wa densha ga tomatte koto mo arimasu.'], ['ゆきの ひは でんしゃが とまるの ことも あります。', 'yuki no hi wa densha ga tomaru no koto mo arimasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137'],
   });
 })(window.SJ);
