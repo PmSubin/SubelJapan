@@ -40,6 +40,7 @@
  *  - g135: Định… / cố… thì… 〜ようと します (cố mà không được, 〜ようと した とき, 〜ようと しません không chịu)
  *  - g136: Toàn là… / Vừa mới… 〜ばかり (N ばかり, 〜て ばかり います, 〜た ばかりです・〜た ばかりの N, khác 〜た ところです)
  *  - g137: Đôi khi có lúc… 〜る ことが あります (〜ない ことが あります, tính từ / danh từ, ことも あります, khác 〜た ことが あります)
+ *  - g138: Bạn ấy bảo là… 〜って (trích dẫn thân mật, 〜だって nghe nói, N って = … là gì, なんて いいましたか)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1646,10 +1647,50 @@ window.SJ = window.SJ || {};
         { sit: 'Trời sắp có tuyết. Bạn dặn người mới vào làm nên đi sớm, vì ngày tuyết cũng có lúc tàu dừng chạy:', a: 9, wrong: [['ゆきの ひは でんしゃが とまって ことも あります。', 'yuki no hi wa densha ga tomatte koto mo arimasu.'], ['ゆきの ひは でんしゃが とまるの ことも あります。', 'yuki no hi wa densha ga tomaru no koto mo arimasu.']] },
       ],
     },
+    g138: {
+      title: 'Bạn ấy bảo là…', jp: '〜って', icon: 'phone',
+      goal: 'Dùng って thay cho と khi kể lại lời người khác (〜って いって いました), nói "nghe nói" ngắn gọn ở cuối câu (〜だって), hỏi nghĩa của từ (「…」って なんですか) và hỏi lại なんて いいましたか',
+      pattern: { parts: [['Câu thể ngắn / danh từ', 'v'], ['って', 'p', 'tte']], mean: '(Ai đó nói) là … / nghe nói … / … là gì' },
+      points: [
+        '<b class="jp">って</b> là cách nói <b>thân mật</b> của trợ từ trích dẫn <b class="jp">と</b>: <span class="jp">こない<b>と</b> いいました</span> → <span class="jp">こない<b>って</b> いいました</span>. Trước って dùng <b>thể ngắn</b> (thể từ điển, thể ない, thể た): <span class="jp">たなかさんは あした こない<b>って</b> いって いました</span> (anh Tanaka bảo là mai không đến). Danh từ và tính từ な thì thêm <b class="jp">だ</b>: <span class="jp">げんき<b>だって</b></span>.',
+        '<b>Đặt って ở cuối câu</b> = "<b>nghe nói…</b> / người ta bảo…" — kể lại tin vừa nghe, giống <span class="jp">〜そうです</span> (bài g105) nhưng thân mật hơn: <span class="jp">あした あめ<b>だって</b>。</span> (nghe nói mai mưa đấy), <span class="jp">ともだちが けっこん する<b>って</b>。</span>. Chỉ dùng với bạn bè, người nhà.',
+        '<b>Danh từ + <span class="jp">って</span></b> = "<b>… là gì / … ấy mà</b>" (nêu chủ đề): <span class="jp">「ありがとう」<b>って</b> ベトナムごで なんて いいますか</span>, <span class="jp">すし<b>って</b> おいしいですね</span>. Đây là cách nói gọn của <span class="jp">〜と いうのは</span>.',
+        '<b class="jp">なんて</b> = <span class="jp">なんと</span> (nói là gì): khi không nghe rõ, hỏi lại <b class="jp">すみません、いま なんて いいましたか</b>. Đừng nhầm với <span class="jp">なんで</span> (tại sao) — chỉ khác một dấu mà nghĩa khác hẳn!',
+      ],
+      tip: 'Người Nhật nói chuyện hằng ngày dùng って rất nhiều, nhiều hơn と. Khi viết văn bản hoặc nói với khách, cấp trên thì quay về <b class="jp">〜と いって いました</b> / <b class="jp">〜そうです</b> cho lịch sự. Lỗi hay gặp: quên だ sau danh từ (<span class="jp">あめなって</span> ✗ → <b class="jp">あめだって</b>) và dùng を thay って (<span class="jp">こないを いいました</span> ✗).',
+      ex: [
+        { j: 'たなかさんは |あした |こないって |いって いました。', r: 'tanaka-san wa|ashita|konai tte|itte imashita.', v: 'Anh Tanaka bảo là mai không đến.', k: '田中さんは明日来ないって言っていました。' },
+        { j: 'せんせいが |しゅくだいは |らいしゅうで いいって |いいました。', r: 'sensei ga|shukudai wa|raishuu de ii tte|iimashita.', v: 'Cô giáo bảo là bài tập nộp tuần sau cũng được.', k: '先生が宿題は来週でいいって言いました。' },
+        { j: 'あした |あめだって。', r: 'ashita|ame da tte.', v: 'Nghe nói mai trời mưa đấy.', k: '明日雨だって。' },
+        { j: '「ありがとう」って |ベトナムごで |なんて いいますか。', r: '"arigatou" tte|betonamugo de|nan te iimasu ka.', v: '"Arigatou" tiếng Việt nói thế nào ạ?', k: '「ありがとう」ってベトナム語で何て言いますか。' },
+        { j: 'すしって |おいしいですね。', r: 'sushi tte|oishii desu ne.', v: 'Sushi ngon thật đấy nhỉ.', k: '寿司っておいしいですね。' },
+        { j: 'にほんごって |むずかしいけど |おもしろいです。', r: 'nihongo tte|muzukashii kedo|omoshiroi desu.', v: 'Tiếng Nhật khó nhưng mà thú vị.', k: '日本語って難しいけど面白いです。' },
+        { j: 'ははは |でんわで |げんきだって |いって いました。', r: 'haha wa|denwa de|genki da tte|itte imashita.', v: 'Mẹ tôi nói qua điện thoại là mẹ vẫn khỏe.', k: '母は電話で元気だって言っていました。' },
+        { j: 'すみません、|いま |なんて |いいましたか。', r: 'sumimasen,|ima|nan te|iimashita ka.', v: 'Xin lỗi, vừa rồi bạn nói gì vậy?', k: 'すみません、今何て言いましたか。' },
+        { j: 'やまださんって |どんな ひとですか。', r: 'yamada-san tte|donna hito desu ka.', v: 'Anh Yamada là người thế nào vậy?', k: '山田さんってどんな人ですか。' },
+        { j: 'てんちょうが |きょうは |はやく かえって いいって |いいました。', r: 'tenchou ga|kyou wa|hayaku kaette ii tte|iimashita.', v: 'Cửa hàng trưởng bảo hôm nay về sớm cũng được.', k: '店長が今日は早く帰っていいって言いました。' },
+        { j: 'ともだちが |らいげつ |けっこん するって。', r: 'tomodachi ga|raigetsu|kekkon suru tte.', v: 'Nghe nói bạn tôi tháng sau cưới đấy.', k: '友達が来月結婚するって。' },
+        { j: 'リンさんから |おくれるって |れんらくが |ありました。', r: 'rin-san kara|okureru tte|renraku ga|arimashita.', v: 'Bạn Linh nhắn là sẽ đến muộn.', k: 'リンさんから遅れるって連絡がありました。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['こないを', 'こないに'], why: 'Kể lại lời người khác dùng trợ từ trích dẫn <b class="jp">と</b>, nói thân mật là <b class="jp">って</b>: <b class="jp">こないって いって いました</b>. Không dùng を hay に.' },
+        { ex: 2, tok: 1, wrong: ['あめなって。', 'あめだを。'], why: 'Danh từ đứng trước って phải thêm <b class="jp">だ</b>: <span class="jp">あめ + だ + って</span> → <b class="jp">あめだって</b> = nghe nói mưa đấy.' },
+        { ex: 6, tok: 2, wrong: ['げんきなって', 'げんきって'], why: 'Tính từ な khi kể lại lời nói cũng thêm <b class="jp">だ</b> như danh từ: <b class="jp">げんきだって</b> (không dùng な trước って).' },
+        { ex: 7, tok: 2, wrong: ['なんで', 'なにが'], why: 'Hỏi "nói là gì" dùng <b class="jp">なんて</b> (= なんと). <span class="jp">なんで</span> nghĩa là "tại sao", nghĩa khác hẳn.' },
+        { ex: 9, tok: 2, wrong: ['はやく かえる いいって', 'はやく かえって いいを'], why: '"… cũng được" là <span class="jp">〜て いい</span> → <span class="jp">かえって いい</span>, rồi thêm <b class="jp">って</b> để kể lại lời cửa hàng trưởng.' },
+      ],
+      talk: [
+        { sit: 'Đồng nghiệp hỏi mai anh Tanaka có đến làm không. Bạn kể lại lời anh ấy:', a: 0, wrong: [['たなかさんは あした こないを いって いました。', 'tanaka-san wa ashita konai o itte imashita.'], ['たなかさんは あした こないって いきました。', 'tanaka-san wa ashita konai tte ikimashita.']] },
+        { sit: 'Người Nhật nói nhanh quá, bạn không nghe kịp. Bạn lịch sự hỏi lại:', a: 7, wrong: [['すみません、いま なんで いいましたか。', 'sumimasen, ima nande iimashita ka.'], ['すみません、いま なにを いいましたって。', 'sumimasen, ima nani o iimashita tte.']] },
+        { sit: 'Bạn Nhật muốn học một câu tiếng Việt. Bạn ấy hỏi bạn từ "arigatou" nói thế nào:', a: 3, wrong: [['「ありがとう」を ベトナムごで なんで いいますか。', '"arigatou" o betonamugo de nande iimasu ka.'], ['「ありがとう」って ベトナムごで なんだって いいますか。', '"arigatou" tte betonamugo de nan da tte iimasu ka.']] },
+        { sit: 'Bạn cùng phòng định phơi đồ ngoài trời. Bạn vừa xem dự báo thời tiết nên báo luôn:', a: 2, wrong: [['あした あめなって。', 'ashita ame na tte.'], ['あした あめだを。', 'ashita ame da o.']] },
+        { sit: 'Cả nhóm đang đợi bạn Linh. Linh vừa nhắn tin, bạn báo với mọi người:', a: 11, wrong: [['リンさんから おくれるを れんらくが ありました。', 'rin-san kara okureru o renraku ga arimashita.'], ['リンさんから おくれるって れんらくを ありました。', 'rin-san kara okureru tte renraku o arimashita.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138'],
   });
 })(window.SJ);
