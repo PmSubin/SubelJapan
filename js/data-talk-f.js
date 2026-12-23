@@ -43,6 +43,7 @@
  *  - g138: Bạn ấy bảo là… 〜って (trích dẫn thân mật, 〜だって nghe nói, N って = … là gì, なんて いいましたか)
  *  - g139: Cái gọi là… / tên là… 〜と いう N (なんと いう N, 〜だと いう はなし, 〜って いう N, どういう いみですか)
  *  - g140: Giống như… 〜の ような N・〜みたいな N (〜の ように・〜みたいに trước động từ / tính từ, nêu ví dụ, まるで, どの ような)
+ *  - g141: Làm cho… trở nên… 〜く します・〜に します (〜く / 〜に して ください, いい → よく, khác 〜く / 〜に なります)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1769,10 +1770,50 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn lên núi ngắm núi Phú Sĩ và hồ nước. Cảnh đẹp quá, bạn thốt lên:', a: 10, wrong: [['まるで えの ように けしきです。', 'marude e no you ni keshiki desu.'], ['まるで えみたいの けしきです。', 'marude e mitai no keshiki desu.']] },
       ],
     },
+    g141: {
+      title: 'Làm cho… trở nên…', jp: '〜く します・〜に します', icon: 'scissors',
+      goal: 'Nói mình chủ động làm cho một thứ thay đổi (làm sạch, vặn nhỏ, làm ngắn…) bằng tính từ い → 〜く します, tính từ な / danh từ → 〜に します, nhờ người khác 〜く / 〜に して ください, và phân biệt với 〜く / 〜に なります',
+      pattern: { parts: [['N を', 'n'], ['Tính từ 〜く / 〜に', 'v'], ['します', 'p', 'shimasu']], mean: 'Làm cho N (trở nên) …' },
+      points: [
+        '<b>Tính từ い</b>: bỏ い, thêm <b class="jp">く します</b> = "<b>làm cho … lên</b>": <span class="jp">おと<b>を</b> ちいさ<b>く します</b></span> (vặn nhỏ tiếng), <span class="jp">へや<b>を</b> あたたか<b>く します</b></span> (làm ấm phòng). Riêng <b class="jp">いい → よく します</b> (làm cho tốt hơn), không nói いく します ✗.',
+        '<b>Tính từ な</b> và <b>danh từ</b>: thêm <b class="jp">に します</b>: <span class="jp">へやを きれい<b>に します</b></span> (dọn phòng cho sạch), <span class="jp">しずか<b>に します</b></span> (giữ yên lặng), <span class="jp">むすこを いしゃ<b>に したい</b></span> (muốn cho con trai làm bác sĩ), <span class="jp">かいぎを さんじ<b>に します</b></span> (đặt cuộc họp vào 3 giờ).',
+        '<b>Nhờ người khác</b> làm thay đổi: <b class="jp">〜く して ください</b> / <b class="jp">〜に して ください</b>. Rất hay dùng ở tiệm cắt tóc (<span class="jp">みじかく して ください</span>), khi mặc cả (<span class="jp">やすく して くれませんか</span>) hay trong thư viện (<span class="jp">しずかに して ください</span>).',
+        'So với bài g63: <b class="jp">N が 〜く / 〜に なります</b> = N <b>tự</b> trở nên (<span class="jp">へやが きれいに なりました</span> = phòng đã sạch rồi), còn <b class="jp">N を 〜く / 〜に します</b> = <b>mình</b> làm cho nó thay đổi (<span class="jp">へやを きれいに しました</span> = tôi đã dọn phòng sạch). なります đi với <b class="jp">が</b>, します đi với <b class="jp">を</b>.',
+      ],
+      tip: 'Mẹo nhớ: <b>tự thay đổi → なります, có người ra tay → します</b>. Lỗi hay gặp: giữ nguyên い rồi thêm に (<span class="jp">ちいさいに します</span> ✗ → <b class="jp">ちいさく します</b>), cho tính từ な đuôi く (<span class="jp">しずかく</span> ✗, <span class="jp">きれいく</span> ✗ — きれい là tính từ な → <b class="jp">きれいに</b>), và dùng が với します (<span class="jp">へやが きれいに しました</span> ✗ → <b class="jp">へやを</b>).',
+      ex: [
+        { j: 'へやを |きれいに |しました。', r: 'heya o|kirei ni|shimashita.', v: 'Tôi đã dọn phòng cho sạch đẹp.', k: '部屋をきれいにしました。' },
+        { j: 'テレビの おとを |ちいさく して |ください。', r: 'terebi no oto o|chiisaku shite|kudasai.', v: 'Vặn nhỏ tiếng tivi giúp mình nhé.', k: 'テレビの音を小さくしてください。' },
+        { j: 'としょかんでは |しずかに して |ください。', r: 'toshokan de wa|shizuka ni shite|kudasai.', v: 'Trong thư viện xin hãy giữ yên lặng.', k: '図書館では静かにしてください。' },
+        { j: 'かみを |みじかく して |ください。', r: 'kami o|mijikaku shite|kudasai.', v: 'Cắt tóc ngắn giúp tôi ạ.', k: '髪を短くしてください。' },
+        { j: 'もう すこし |やすく して |くれませんか。', r: 'mou sukoshi|yasuku shite|kuremasen ka.', v: 'Bớt cho tôi thêm một chút được không?', k: 'もう少し安くしてくれませんか。' },
+        { j: 'さとうを いれて |あまく |しました。', r: 'satou o irete|amaku|shimashita.', v: 'Tôi cho đường vào để làm ngọt.', k: '砂糖を入れて甘くしました。' },
+        { j: 'へやを |あたたかく |しましょう。', r: 'heya o|atatakaku|shimashou.', v: 'Mình làm ấm phòng lên nào.', k: '部屋を暖かくしましょう。' },
+        { j: 'スマホの がめんを |あかるく |しました。', r: 'sumaho no gamen o|akaruku|shimashita.', v: 'Tôi đã chỉnh màn hình điện thoại sáng lên.', k: 'スマホの画面を明るくしました。' },
+        { j: 'にほんごの べんきょうを |もっと |たのしく したいです。', r: 'nihongo no benkyou o|motto|tanoshiku shitai desu.', v: 'Tôi muốn làm cho việc học tiếng Nhật vui hơn nữa.', k: '日本語の勉強をもっと楽しくしたいです。' },
+        { j: 'むすこを |いしゃに |したいです。', r: 'musuko o|isha ni|shitai desu.', v: 'Tôi muốn cho con trai làm bác sĩ.', k: '息子を医者にしたいです。' },
+        { j: 'かいぎを |さんじに |しても いいですか。', r: 'kaigi o|sanji ni|shite mo ii desu ka.', v: 'Đặt cuộc họp vào 3 giờ có được không?', k: '会議を三時にしてもいいですか。' },
+        { j: 'この まちを |もっと よく |したいです。', r: 'kono machi o|motto yoku|shitai desu.', v: 'Tôi muốn làm cho thị trấn này tốt đẹp hơn nữa.', k: 'この町をもっと良くしたいです。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['きれいく', 'きれいな'], why: '<span class="jp">きれい</span> là tính từ <b>な</b> (dù kết thúc bằng い), nên dùng <b class="jp">きれいに します</b>. Không nói きれいく ✗.' },
+        { ex: 1, tok: 1, wrong: ['ちいさいに して', 'ちいさい して'], why: 'Tính từ い: bỏ い thêm <b class="jp">く</b> → <b class="jp">ちいさく して ください</b> = vặn nhỏ giúp mình.' },
+        { ex: 2, tok: 1, wrong: ['しずかく して', 'しずかな して'], why: 'Tính từ な thêm <b class="jp">に</b> rồi mới đến して: <b class="jp">しずかに して ください</b>.' },
+        { ex: 9, tok: 1, wrong: ['いしゃく', 'いしゃが'], why: 'Danh từ + <b class="jp">に します</b> = làm cho thành…: <b class="jp">いしゃに したい</b> = muốn cho (con) làm bác sĩ.' },
+        { ex: 11, tok: 1, wrong: ['もっと いく', 'もっと いいに'], why: '<span class="jp">いい</span> là ngoại lệ: chia thành <b class="jp">よく</b> → <b class="jp">もっと よく したい</b>.' },
+      ],
+      talk: [
+        { sit: 'Ở tiệm cắt tóc, thợ hỏi bạn muốn cắt thế nào. Bạn muốn tóc ngắn hơn:', a: 3, wrong: [['かみを みじかいに して ください。', 'kami o mijikai ni shite kudasai.'], ['かみを みじかく なって ください。', 'kami o mijikaku natte kudasai.']] },
+        { sit: 'Đã khuya mà bạn cùng phòng vẫn bật tivi to. Bạn nhờ nhẹ nhàng:', a: 1, wrong: [['テレビの おとを ちいさいく して ください。', 'terebi no oto o chiisaiku shite kudasai.'], ['テレビの おとが ちいさく なって ください。', 'terebi no oto ga chiisaku natte kudasai.']] },
+        { sit: 'Ở chợ đồ cũ, món đồ hơi đắt. Bạn mặc cả với người bán:', a: 4, wrong: [['もう すこし やすいに して くれませんか。', 'mou sukoshi yasui ni shite kuremasen ka.'], ['もう すこし やすく なって くれませんか。', 'mou sukoshi yasuku natte kuremasen ka.']] },
+        { sit: 'Bạn làm thêm ở thư viện. Có mấy em nhỏ đang nói chuyện ồn ào, bạn nhắc:', a: 2, wrong: [['としょかんでは しずかく して ください。', 'toshokan de wa shizukaku shite kudasai.'], ['としょかんでは しずかな して ください。', 'toshokan de wa shizuka na shite kudasai.']] },
+        { sit: 'Bạn bè hỏi chủ nhật bạn làm gì. Bạn kể là đã dọn phòng sạch sẽ:', a: 0, wrong: [['へやを きれいく しました。', 'heya o kireiku shimashita.'], ['へやが きれいに しました。', 'heya ga kirei ni shimashita.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141'],
   });
 })(window.SJ);
