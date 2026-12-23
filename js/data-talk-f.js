@@ -44,6 +44,7 @@
  *  - g139: Cái gọi là… / tên là… 〜と いう N (なんと いう N, 〜だと いう はなし, 〜って いう N, どういう いみですか)
  *  - g140: Giống như… 〜の ような N・〜みたいな N (〜の ように・〜みたいに trước động từ / tính từ, nêu ví dụ, まるで, どの ような)
  *  - g141: Làm cho… trở nên… 〜く します・〜に します (〜く / 〜に して ください, いい → よく, khác 〜く / 〜に なります)
+ *  - g142: Đi rồi về… / Dần dần… 〜て いきます・〜て きます (いって きます, もって いく / くる, hướng chuyển động, 〜て きました đến giờ, 〜て いきます từ nay)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1810,10 +1811,50 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn bè hỏi chủ nhật bạn làm gì. Bạn kể là đã dọn phòng sạch sẽ:', a: 0, wrong: [['へやを きれいく しました。', 'heya o kireiku shimashita.'], ['へやが きれいに しました。', 'heya ga kirei ni shimashita.']] },
       ],
     },
+    g142: {
+      title: 'Đi rồi về… / Dần dần…', jp: '〜て いきます・〜て きます', icon: 'walk',
+      goal: 'Nói "đi làm việc gì rồi quay về" bằng 〜て きます (いって きます, かって きます), mang theo / dẫn theo bằng 〜て いきます・〜て きます, hướng chuyển động (bay đi, chạy lại), và thay đổi dần dần: đến bây giờ 〜て きました, từ nay về sau 〜て いきます',
+      pattern: { parts: [['Động từ thể て', 'v'], ['いきます / きます', 'p', 'ikimasu / kimasu']], mean: 'Làm … rồi đi / làm … rồi về; dần dần …' },
+      points: [
+        '<b class="jp">〜て きます</b> = "<b>đi làm … rồi quay về đây</b>": <span class="jp">ちょっと コンビニに いって <b>きます</b></span> (mình ra cửa hàng một chút rồi về), <span class="jp">のみものを かって <b>きます</b></span> (đi mua đồ uống rồi quay lại). Câu chào khi ra khỏi nhà <b class="jp">いって きます</b> cũng chính là mẫu này: "tôi đi rồi sẽ về".',
+        'Mang theo / dẫn theo: <b class="jp">もって いきます</b> = mang (đồ) đi <b>tới nơi khác</b>, <b class="jp">もって きます</b> = mang (đồ) <b>tới đây</b>: <span class="jp">かさを もって いきます</span> (mang ô đi), <span class="jp">パーティーに ケーキを もって きました</span> (mang bánh kem đến). Người thì dùng <span class="jp">つれて いきます・つれて きます</span>.',
+        'Chỉ <b>hướng</b> chuyển động: <b class="jp">いきます</b> = đi xa khỏi chỗ mình, <b class="jp">きます</b> = tiến lại gần mình: <span class="jp">とりが そらへ とんで <b>いきました</b></span> (chim bay đi mất), <span class="jp">こどもが はしって <b>きました</b></span> (đứa trẻ chạy lại đây).',
+        '<b>Thay đổi theo thời gian</b>: <b class="jp">〜て きました</b> = từ trước <b>đến bây giờ</b> dần dần…, hoặc một việc bắt đầu xảy ra: <span class="jp">さむく なって きましたね</span> (trời lạnh dần lên rồi nhỉ), <span class="jp">あめが ふって きました</span> (trời bắt đầu mưa rồi). <b class="jp">〜て いきます</b> = từ <b>bây giờ trở đi</b>: <span class="jp">これからも べんきょうを つづけて いきます</span> (từ nay sẽ tiếp tục học).',
+      ],
+      tip: 'Mẹo nhớ: lấy <b>chỗ mình đứng và lúc này</b> làm mốc. Hướng về mình / về hiện tại → <b class="jp">きます</b>; rời xa mình / đi về tương lai → <b class="jp">いきます</b>. Khi viết chữ Kanji, いく・くる đứng sau thể て thường viết bằng Hiragana: <span class="jp">もって いきます</span>. Lỗi hay gặp: chia sai thể て (<span class="jp">いきて</span> ✗ → <b class="jp">いって</b>, <span class="jp">ふりて</span> ✗ → <b class="jp">ふって</b>) và nói <span class="jp">さむく なって いきました</span> khi muốn nói "đã lạnh dần lên đến giờ" (→ <b class="jp">なって きました</b>).',
+      ex: [
+        { j: 'ちょっと |コンビニに |いって きます。', r: 'chotto|konbini ni|itte kimasu.', v: 'Mình ra cửa hàng tiện lợi một chút rồi về nhé.', k: 'ちょっとコンビニに行ってきます。' },
+        { j: 'のみものを |かって きますね。', r: 'nomimono o|katte kimasu ne.', v: 'Mình đi mua đồ uống rồi quay lại ngay nhé.', k: '飲み物を買ってきますね。' },
+        { j: 'あめが ふりそうだから、|かさを |もって いきます。', r: 'ame ga furisou da kara,|kasa o|motte ikimasu.', v: 'Trời có vẻ sắp mưa nên tôi mang ô đi.', k: '雨が降りそうだから、傘を持っていきます。' },
+        { j: 'パーティーに |ケーキを |もって きました。', r: 'paatii ni|keeki o|motte kimashita.', v: 'Tôi mang bánh kem đến bữa tiệc.', k: 'パーティーにケーキを持ってきました。' },
+        { j: 'えきまで |あるいて いきましょう。', r: 'eki made|aruite ikimashou.', v: 'Mình đi bộ ra ga nhé.', k: '駅まで歩いていきましょう。' },
+        { j: 'むこうから |こどもが |はしって きました。', r: 'mukou kara|kodomo ga|hashitte kimashita.', v: 'Một bạn nhỏ từ phía bên kia chạy lại đây.', k: '向こうから子どもが走ってきました。' },
+        { j: 'とりが |そらへ |とんで いきました。', r: 'tori ga|sora e|tonde ikimashita.', v: 'Con chim bay vút lên trời mất rồi.', k: '鳥が空へ飛んでいきました。' },
+        { j: 'だんだん |さむく なって きましたね。', r: 'dandan|samuku natte kimashita ne.', v: 'Trời dần dần lạnh lên rồi nhỉ.', k: 'だんだん寒くなってきましたね。' },
+        { j: 'にほんごが |すこしずつ |わかって きました。', r: 'nihongo ga|sukoshizutsu|wakatte kimashita.', v: 'Tôi đã dần dần hiểu được tiếng Nhật rồi.', k: '日本語が少しずつ分かってきました。' },
+        { j: 'あめが |ふって きました。', r: 'ame ga|futte kimashita.', v: 'Trời bắt đầu mưa rồi kìa.', k: '雨が降ってきました。' },
+        { j: 'これからも |にほんごの べんきょうを |つづけて いきます。', r: 'korekara mo|nihongo no benkyou o|tsuzukete ikimasu.', v: 'Từ nay về sau tôi sẽ tiếp tục học tiếng Nhật.', k: 'これからも日本語の勉強を続けていきます。' },
+        { j: 'これから |もっと |あつく なって いくでしょう。', r: 'korekara|motto|atsuku natte iku deshou.', v: 'Từ giờ chắc trời sẽ còn nóng dần lên nữa.', k: 'これからもっと暑くなっていくでしょう。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['いって いきます', 'いきて きます'], why: 'Đi rồi <b>quay về</b> đây thì dùng <b class="jp">〜て きます</b>. Thể て của いきます là <b class="jp">いって</b> (không phải いきて): <b class="jp">いって きます</b>.' },
+        { ex: 2, tok: 2, wrong: ['もつて いきます', 'もって いくます'], why: 'Thể て của もちます là <b class="jp">もって</b>. Mang đồ theo khi đi ra ngoài: <b class="jp">もって いきます</b>.' },
+        { ex: 7, tok: 1, wrong: ['さむいに なって きましたね', 'さむく なって いきましたね'], why: 'Thay đổi từ trước <b>đến bây giờ</b> thì dùng <b class="jp">〜て きました</b>. Tính từ い bỏ い thêm く: <b class="jp">さむく なって きました</b>.' },
+        { ex: 9, tok: 1, wrong: ['ふって いきました', 'ふりて きました'], why: 'Một việc <b>bắt đầu xảy ra</b> (mưa bắt đầu rơi) dùng <b class="jp">〜て きました</b>. Thể て của ふります là <b class="jp">ふって</b>.' },
+        { ex: 10, tok: 2, wrong: ['つづけて きます', 'つづいて いきます'], why: 'Từ <b>bây giờ trở đi</b> thì dùng <b class="jp">〜て いきます</b>. Có を nên dùng tha động từ <b class="jp">つづけます</b> → <b class="jp">つづけて いきます</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn đang ở nhà người quen. Bạn muốn chạy ra cửa hàng tiện lợi một chút rồi quay về, bạn nói:', a: 0, wrong: [['ちょっと コンビニに いって いきます。', 'chotto konbini ni itte ikimasu.'], ['ちょっと コンビニに いきて きます。', 'chotto konbini ni ikite kimasu.']] },
+        { sit: 'Đang học nhóm, mọi người khát nước. Bạn xung phong đi mua đồ uống rồi quay lại:', a: 1, wrong: [['のみものを かって いきますね。', 'nomimono o katte ikimasu ne.'], ['のみものを かいて きますね。', 'nomimono o kaite kimasu ne.']] },
+        { sit: 'Cuối tháng Mười Một, sáng nào cũng lạnh hơn hôm trước. Bạn nói với đồng nghiệp:', a: 7, wrong: [['だんだん さむく なって いきましたね。', 'dandan samuku natte ikimashita ne.'], ['だんだん さむいに なって きましたね。', 'dandan samui ni natte kimashita ne.']] },
+        { sit: 'Đang đi dạo với bạn thì có mấy giọt mưa rơi xuống. Bạn kêu lên:', a: 9, wrong: [['あめが ふって いきました。', 'ame ga futte ikimashita.'], ['あめが ふりて きました。', 'ame ga furite kimashita.']] },
+        { sit: 'Buổi học cuối khoá, thầy hỏi dự định của bạn. Bạn hứa sẽ tiếp tục học tiếng Nhật:', a: 10, wrong: [['これからも にほんごの べんきょうを つづけて きます。', 'korekara mo nihongo no benkyou o tsuzukete kimasu.'], ['これからも にほんごの べんきょうを つづいて いきます。', 'korekara mo nihongo no benkyou o tsuzuite ikimasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142'],
   });
 })(window.SJ);
