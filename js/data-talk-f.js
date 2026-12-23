@@ -42,6 +42,7 @@
  *  - g137: Đôi khi có lúc… 〜る ことが あります (〜ない ことが あります, tính từ / danh từ, ことも あります, khác 〜た ことが あります)
  *  - g138: Bạn ấy bảo là… 〜って (trích dẫn thân mật, 〜だって nghe nói, N って = … là gì, なんて いいましたか)
  *  - g139: Cái gọi là… / tên là… 〜と いう N (なんと いう N, 〜だと いう はなし, 〜って いう N, どういう いみですか)
+ *  - g140: Giống như… 〜の ような N・〜みたいな N (〜の ように・〜みたいに trước động từ / tính từ, nêu ví dụ, まるで, どの ような)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1728,10 +1729,50 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn cùng lớp hỏi sao hôm nay mọi người ôn bài chăm thế. Bạn giải thích là có email báo tuần sau thi:', a: 7, wrong: [['らいしゅう しけんが あるの いう メールが きました。', 'raishuu shiken ga aru no iu meeru ga kimashita.'], ['らいしゅう しけんが あって いう メールが きました。', 'raishuu shiken ga atte iu meeru ga kimashita.']] },
       ],
     },
+    g140: {
+      title: 'Giống như…', jp: '〜の ような N・〜みたいな N', icon: 'cat',
+      goal: 'So sánh "giống như…" bằng N の ような N / N みたいな N (trước danh từ) và N の ように / N みたいに (trước động từ, tính từ), nêu ví dụ "như là sushi, tempura…", hỏi lịch sự どの ような',
+      pattern: { parts: [['Danh từ để so sánh', 'n'], ['の ような / みたいな', 'p', 'no you na / mitai na'], ['Danh từ', 'n']], mean: '(Cái) N giống như … / N như là …' },
+      points: [
+        '<b>N1 + <span class="jp">の ような</span> + N2</b> = "<b>N2 giống như N1</b>": <span class="jp">ゆめ<b>の ような</b> はなし</span> (chuyện như mơ). Nói chuyện thường ngày thì dùng <b class="jp">みたいな</b>, gắn <b>thẳng</b> vào danh từ, không cần の: <span class="jp">ねこ<b>みたいな</b> ひと</span> (người giống như con mèo). ような / みたいな đứng trước danh từ nên luôn có <b class="jp">な</b>, giống tính từ な.',
+        'Còn dùng để <b>nêu ví dụ</b> "như là…": <span class="jp">すしや てんぷら<b>の ような</b> にほんりょうり</span> (các món Nhật như sushi, tempura), <span class="jp">ハノイ<b>みたいな</b> にぎやかな まち</span> (thành phố nhộn nhịp như Hà Nội).',
+        'Trước <b>động từ hoặc tính từ</b> thì đổi な thành <b class="jp">に</b>: <b class="jp">N の ように</b> / <b class="jp">N みたいに</b> = làm… / … như N: <span class="jp">にほんじん<b>の ように</b> はなしたい</span> (muốn nói như người Nhật), <span class="jp">なつ<b>みたいに</b> あつい</span> (nóng như mùa hè), <span class="jp">ゆき<b>の ように</b> しろい</span> (trắng như tuyết).',
+        'Nhấn mạnh "cứ như là" thì thêm <b class="jp">まるで</b> ở đầu: <span class="jp">まるで えの ような けしき</span>. Hỏi lịch sự "như thế nào" dùng <b class="jp">どの ような</b> (= <span class="jp">どんな</span>), và <b class="jp">この ような</b> = như thế này: <span class="jp">この ような メール</span>.',
+      ],
+      tip: 'Đừng nhầm với hai bài trước: <span class="jp">〜ようです・〜みたいです</span> ở <b>cuối câu</b> = "hình như…" (bài g106), còn <span class="jp">động từ + ように</span> = "để…" (bài g112). Bài này là <b>so sánh</b>: ような + danh từ, ように + động từ / tính từ. Lỗi hay gặp: thêm の trước みたい (<span class="jp">ねこの みたいな</span> ✗ → <b class="jp">ねこみたいな</b>) và dùng ような trước động từ (<span class="jp">にほんじんの ような はなしたい</span> ✗ → <b class="jp">にほんじんの ように</b>).',
+      ex: [
+        { j: 'ゆめの ような |はなしですね。', r: 'yume no you na|hanashi desu ne.', v: 'Chuyện cứ như mơ ấy nhỉ.', k: '夢のような話ですね。' },
+        { j: 'あねは |ねこみたいな |ひとです。', r: 'ane wa|neko mitai na|hito desu.', v: 'Chị gái tôi là người giống như con mèo.', k: '姉は猫みたいな人です。' },
+        { j: 'すしや てんぷらの ような |にほんりょうりが |すきです。', r: 'sushi ya tenpura no you na|nihon ryouri ga|suki desu.', v: 'Tôi thích các món Nhật như sushi hay tempura.', k: '寿司や天ぷらのような日本料理が好きです。' },
+        { j: 'ハノイみたいな |にぎやかな まちに |すみたいです。', r: 'hanoi mitai na|nigiyaka na machi ni|sumitai desu.', v: 'Tôi muốn sống ở một thành phố nhộn nhịp như Hà Nội.', k: 'ハノイみたいなにぎやかな町に住みたいです。' },
+        { j: 'にほんじんの ように |じょうずに |はなしたいです。', r: 'nihonjin no you ni|jouzu ni|hanashitai desu.', v: 'Tôi muốn nói giỏi như người Nhật.', k: '日本人のように上手に話したいです。' },
+        { j: 'あかちゃんみたいに |よく |ねて いますね。', r: 'akachan mitai ni|yoku|nete imasu ne.', v: 'Ngủ say như em bé ấy nhỉ.', k: '赤ちゃんみたいによく寝ていますね。' },
+        { j: 'かのじょの はだは |ゆきの ように |しろいです。', r: 'kanojo no hada wa|yuki no you ni|shiroi desu.', v: 'Da cô ấy trắng như tuyết.', k: '彼女の肌は雪のように白いです。' },
+        { j: 'きょうは |なつみたいに |あついですね。', r: 'kyou wa|natsu mitai ni|atsui desu ne.', v: 'Hôm nay nóng như mùa hè nhỉ.', k: '今日は夏みたいに暑いですね。' },
+        { j: 'わたしも |おかあさんの ような |やさしい ひとに |なりたいです。', r: 'watashi mo|okaasan no you na|yasashii hito ni|naritai desu.', v: 'Tôi cũng muốn trở thành người hiền dịu như mẹ.', k: '私もお母さんのような優しい人になりたいです。' },
+        { j: 'どの ような |へやが |よろしいですか。', r: 'dono you na|heya ga|yoroshii desu ka.', v: 'Quý khách muốn phòng như thế nào ạ?', k: 'どのような部屋がよろしいですか。' },
+        { j: 'まるで |えの ような |けしきです。', r: 'marude|e no you na|keshiki desu.', v: 'Phong cảnh đẹp cứ như tranh vẽ vậy.', k: 'まるで絵のような景色です。' },
+        { j: 'この ような |メールは |あけないで ください。', r: 'kono you na|meeru wa|akenaide kudasai.', v: 'Xin đừng mở những email như thế này.', k: 'このようなメールは開けないでください。' },
+      ],
+      fill: [
+        { ex: 0, tok: 0, wrong: ['ゆめな ような', 'ゆめの ようの'], why: 'Danh từ nối với ような bằng <b class="jp">の</b>, và trước danh từ はなし thì dùng <b class="jp">な</b>: <b class="jp">ゆめの ような はなし</b>.' },
+        { ex: 1, tok: 1, wrong: ['ねこの みたいな', 'ねこみたいの'], why: '<b class="jp">みたいな</b> gắn thẳng vào danh từ, không thêm の: <b class="jp">ねこみたいな ひと</b>. Trước danh từ luôn dùng <b class="jp">な</b>.' },
+        { ex: 4, tok: 0, wrong: ['にほんじんの ような', 'にほんじんの ようで'], why: 'Đứng trước động từ (<span class="jp">はなしたい</span>) thì dùng <b class="jp">ように</b>: <b class="jp">にほんじんの ように はなしたい</b>.' },
+        { ex: 7, tok: 1, wrong: ['なつみたいな', 'なつの みたいに'], why: 'Đứng trước tính từ (<span class="jp">あつい</span>) thì dùng <b class="jp">みたいに</b>, gắn thẳng vào danh từ: <b class="jp">なつみたいに あつい</b>.' },
+        { ex: 9, tok: 0, wrong: ['どんな ような', 'なんの ような'], why: 'Hỏi lịch sự "như thế nào" là <b class="jp">どの ような</b> (= どんな). Không ghép どんな với ような.' },
+      ],
+      talk: [
+        { sit: 'Bạn làm thêm ở quầy lễ tân khách sạn. Khách muốn đặt phòng, bạn hỏi lịch sự khách muốn phòng thế nào:', a: 9, wrong: [['どんな ような へやが よろしいですか。', 'donna you na heya ga yoroshii desu ka.'], ['どの ように へやが よろしいですか。', 'dono you ni heya ga yoroshii desu ka.']] },
+        { sit: 'Bạn Nhật hỏi bạn thích đồ ăn Nhật nào. Bạn kể ví dụ hai món mình thích:', a: 2, wrong: [['すしや てんぷらの ように にほんりょうりが すきです。', 'sushi ya tenpura no you ni nihon ryouri ga suki desu.'], ['すしや てんぷらみたいの にほんりょうりが すきです。', 'sushi ya tenpura mitai no nihon ryouri ga suki desu.']] },
+        { sit: 'Thầy giáo hỏi mục tiêu học tiếng Nhật của bạn. Bạn nói muốn nói giỏi như người Nhật:', a: 4, wrong: [['にほんじんの ような じょうずに はなしたいです。', 'nihonjin no you na jouzu ni hanashitai desu.'], ['にほんじんみたいな じょうずに はなしたいです。', 'nihonjin mitai na jouzu ni hanashitai desu.']] },
+        { sit: 'Mới tháng Năm mà trời đã nóng hầm hập. Bạn nói với đồng nghiệp:', a: 7, wrong: [['きょうは なつみたいな あついですね。', 'kyou wa natsu mitai na atsui desu ne.'], ['きょうは なつの みたいに あついですね。', 'kyou wa natsu no mitai ni atsui desu ne.']] },
+        { sit: 'Bạn lên núi ngắm núi Phú Sĩ và hồ nước. Cảnh đẹp quá, bạn thốt lên:', a: 10, wrong: [['まるで えの ように けしきです。', 'marude e no you ni keshiki desu.'], ['まるで えみたいの けしきです。', 'marude e mitai no keshiki desu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140'],
   });
 })(window.SJ);
