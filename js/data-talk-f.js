@@ -45,6 +45,7 @@
  *  - g140: Giống như… 〜の ような N・〜みたいな N (〜の ように・〜みたいに trước động từ / tính từ, nêu ví dụ, まるで, どの ような)
  *  - g141: Làm cho… trở nên… 〜く します・〜に します (〜く / 〜に して ください, いい → よく, khác 〜く / 〜に なります)
  *  - g142: Đi rồi về… / Dần dần… 〜て いきます・〜て きます (いって きます, もって いく / くる, hướng chuyển động, 〜て きました đến giờ, 〜て いきます từ nay)
+ *  - g143: Làm… đi! (bảo nhẹ) 〜なさい (bố mẹ / thầy cô bảo, lời dặn trong đề thi, おかえりなさい・おやすみなさい, không dùng với người trên)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1851,10 +1852,50 @@ window.SJ = window.SJ || {};
         { sit: 'Buổi học cuối khoá, thầy hỏi dự định của bạn. Bạn hứa sẽ tiếp tục học tiếng Nhật:', a: 10, wrong: [['これからも にほんごの べんきょうを つづけて きます。', 'korekara mo nihongo no benkyou o tsuzukete kimasu.'], ['これからも にほんごの べんきょうを つづいて いきます。', 'korekara mo nihongo no benkyou o tsuzuite ikimasu.']] },
       ],
     },
+    g143: {
+      title: 'Làm… đi! (bảo nhẹ)', jp: '〜なさい', icon: 'family',
+      goal: 'Hiểu và dùng 〜なさい — cách bố mẹ bảo con, thầy cô bảo học trò (おきなさい, たべなさい), đọc được lời dặn trong đề thi (こたえなさい, えらびなさい), biết おかえりなさい・おやすみなさい cũng từ mẫu này, và nhớ không dùng với người trên',
+      pattern: { parts: [['Động từ bỏ ます', 'v'], ['なさい', 'p', 'nasai']], mean: 'Làm … đi! (bảo người dưới làm)' },
+      points: [
+        'Cách chia: lấy thể ます, <b>bỏ ます</b> rồi thêm <b class="jp">なさい</b>: <span class="jp">おきます → おき<b>なさい</b></span> (dậy đi), <span class="jp">たべます → たべ<b>なさい</b></span> (ăn đi), <span class="jp">します → し<b>なさい</b></span> (làm đi), <span class="jp">きます → き<b>なさい</b></span> (lại đây). Không ghép với thể từ điển (<span class="jp">おきるなさい</span> ✗).',
+        'Ai dùng? <b>Người trên nói với người dưới</b> một cách nhẹ nhàng mà dứt khoát: bố mẹ bảo con (<span class="jp">はやく ねなさい</span>), thầy cô bảo học trò (<span class="jp">よく ききなさい</span>). Nghe như "… đi con", "… nào", nhẹ hơn mệnh lệnh cộc lốc nhưng vẫn là bảo, không phải nhờ.',
+        'Trong <b>đề thi, sách bài tập</b> tiếng Nhật, lời dặn thường viết bằng なさい: <span class="jp">つぎの しつもんに こたえなさい</span> (trả lời câu hỏi sau), <span class="jp">ただしい ものを えらびなさい</span> (chọn đáp án đúng). Đây chỉ là văn hướng dẫn, không hề thô lỗ.',
+        'Lời chào quen thuộc <b class="jp">おかえりなさい</b> (mừng về nhà) và <b class="jp">おやすみなさい</b> (chúc ngủ ngon) cũng mượn đuôi なさい, nên ai cũng dùng được. Còn khi tự mình <b>nhờ</b> ai, nhất là người trên, hãy dùng <b class="jp">〜て ください</b> hay <b class="jp">〜て くださいませんか</b>, đừng dùng なさい.',
+      ],
+      tip: 'Mẹo nhớ: <b>なさい = giọng của mẹ và cô giáo</b>. Nói với bạn bè thì dùng thể て (<span class="jp">はやく おきて！</span>), với khách hay người trên thì <b class="jp">〜て ください</b>. Lỗi hay gặp: ghép với thể từ điển (<span class="jp">たべるなさい</span> ✗) hay thể て (<span class="jp">たべて なさい</span> ✗) → <b class="jp">たべなさい</b>; và chia sai nhóm 1: <span class="jp">あらう → あらい<b>なさい</b></span>, <span class="jp">えらぶ → えらび<b>なさい</b></span>.',
+      ex: [
+        { j: 'はやく |おきなさい。', r: 'hayaku|okinasai.', v: 'Dậy nhanh lên nào con.', k: '早く起きなさい。' },
+        { j: 'ごはんを |ぜんぶ |たべなさい。', r: 'gohan o|zenbu|tabenasai.', v: 'Ăn hết cơm đi con.', k: 'ご飯を全部食べなさい。' },
+        { j: 'しゅくだいを |さきに |しなさい。', r: 'shukudai o|saki ni|shinasai.', v: 'Làm bài tập trước đã nào.', k: '宿題を先にしなさい。' },
+        { j: 'もう |おそいから |ねなさい。', r: 'mou|osoi kara|nenasai.', v: 'Muộn rồi, đi ngủ thôi con.', k: 'もう遅いから寝なさい。' },
+        { j: 'ただしい ものを |ひとつ |えらびなさい。', r: 'tadashii mono o|hitotsu|erabinasai.', v: 'Hãy chọn một đáp án đúng.', k: '正しいものを一つ選びなさい。' },
+        { j: 'つぎの しつもんに |こたえなさい。', r: 'tsugi no shitsumon ni|kotaenasai.', v: 'Hãy trả lời câu hỏi sau.', k: '次の質問に答えなさい。' },
+        { j: 'てを |よく |あらいなさい。', r: 'te o|yoku|arainasai.', v: 'Rửa tay thật sạch đi con.', k: '手をよく洗いなさい。' },
+        { j: 'ちゃんと |はを |みがきなさい。', r: 'chanto|ha o|migakinasai.', v: 'Đánh răng cho đàng hoàng nào.', k: 'ちゃんと歯を磨きなさい。' },
+        { j: 'じぶんの へやを |かたづけなさい。', r: 'jibun no heya o|katazukenasai.', v: 'Dọn phòng của con đi.', k: '自分の部屋を片付けなさい。' },
+        { j: 'あぶないから |ここで |まって いなさい。', r: 'abunai kara|koko de|matte inasai.', v: 'Nguy hiểm lắm, cứ đứng đợi ở đây nhé.', k: '危ないからここで待っていなさい。' },
+        { j: 'せんせいの はなしを |よく |ききなさい。', r: 'sensei no hanashi o|yoku|kikinasai.', v: 'Hãy nghe kỹ lời thầy cô nói.', k: '先生の話をよく聞きなさい。' },
+        { j: 'ゲームは |もう |やめなさい。', r: 'geemu wa|mou|yamenasai.', v: 'Thôi, dừng chơi game đi con.', k: 'ゲームはもうやめなさい。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['おきるなさい', 'おきて なさい'], why: 'Bỏ ます rồi thêm なさい: <span class="jp">おきます</span> → <b class="jp">おきなさい</b>. Không ghép với thể từ điển hay thể て.' },
+        { ex: 2, tok: 2, wrong: ['するなさい', 'しるなさい'], why: '<span class="jp">します</span> bỏ ます còn <b class="jp">し</b> → <b class="jp">しなさい</b>.' },
+        { ex: 4, tok: 2, wrong: ['えらぶなさい', 'えらんで なさい'], why: 'Nhóm 1: <span class="jp">えらびます</span> bỏ ます → <b class="jp">えらびなさい</b> (chọn đi). Đây là câu hay gặp trong đề thi.' },
+        { ex: 6, tok: 2, wrong: ['あらうなさい', 'あらって なさい'], why: '<span class="jp">あらいます</span> bỏ ます → <b class="jp">あらいなさい</b>.' },
+        { ex: 11, tok: 2, wrong: ['やめるなさい', 'やめりなさい'], why: 'Nhóm 2: <span class="jp">やめます</span> bỏ ます → <b class="jp">やめなさい</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn là mẹ. Đã 7 giờ sáng mà con vẫn còn ngủ, sắp muộn học rồi. Bạn gọi con:', a: 0, wrong: [['はやく おきるなさい。', 'hayaku okirunasai.'], ['はやく おきて なさい。', 'hayaku okite nasai.']] },
+        { sit: 'Bạn làm giáo viên, đang soạn đề kiểm tra. Dòng hướng dẫn đầu câu 1 bạn viết:', a: 5, wrong: [['つぎの しつもんに こたえるなさい。', 'tsugi no shitsumon ni kotaerunasai.'], ['つぎの しつもんを こたえなさい。', 'tsugi no shitsumon o kotaenasai.']] },
+        { sit: 'Con đi chơi ngoài công viên về, chạy thẳng vào bàn định bốc bánh ăn. Bạn nhắc:', a: 6, wrong: [['てを よく あらうなさい。', 'te o yoku araunasai.'], ['てを よく あらって なさい。', 'te o yoku aratte nasai.']] },
+        { sit: 'Đã 11 giờ đêm mà con vẫn ngồi chơi game. Bạn bảo con:', a: 11, wrong: [['ゲームは もう やめるなさい。', 'geemu wa mou yamerunasai.'], ['ゲームは もう やめりなさい。', 'geemu wa mou yamerinasai.']] },
+        { sit: 'Thầy giáo viết chữ trên bảng nhỏ quá, bạn ngồi cuối lớp không nhìn rõ. Với người trên không dùng なさい, bạn nhờ:', a: ['すみません、もう すこし おおきく かいて くださいませんか。', 'sumimasen, mou sukoshi ookiku kaite kudasaimasen ka.', 'Xin lỗi thầy, thầy viết to hơn một chút giúp em được không ạ?'], wrong: [['すみません、もう すこし おおきく かきなさい。', 'sumimasen, mou sukoshi ookiku kakinasai.'], ['すみません、もう すこし おおきく かいて なさい。', 'sumimasen, mou sukoshi ookiku kaite nasai.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143'],
   });
 })(window.SJ);
