@@ -47,6 +47,7 @@
  *  - g142: Đi rồi về… / Dần dần… 〜て いきます・〜て きます (いって きます, もって いく / くる, hướng chuyển động, 〜て きました đến giờ, 〜て いきます từ nay)
  *  - g143: Làm… đi! (bảo nhẹ) 〜なさい (bố mẹ / thầy cô bảo, lời dặn trong đề thi, おかえりなさい・おやすみなさい, không dùng với người trên)
  *  - g144: Nên làm thế nào? 〜ば いいですか・〜たら いいですか (từ để hỏi + 〜ば いいですか, kiểm tra lại, trả lời 〜ば いいですよ)
+ *  - g145: Bao lâu một lần? 〜に 〜かい・〜おきに・〜ごとに (しゅうに いっかい, じゅっぷん おきに, いちにち おきに khác いちにち ごとに, なんかい)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1933,10 +1934,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn cùng lớp bị cảm, hỏi bạn nên làm gì. Bạn khuyên:', a: 11, wrong: [['くすりを のんで、ゆっくり やすむば いいですよ。', 'kusuri o nonde, yukkuri yasumuba ii desu yo.'], ['くすりを のんで、ゆっくり やすみば いいですよ。', 'kusuri o nonde, yukkuri yasumiba ii desu yo.']] },
       ],
     },
+    g145: {
+      title: 'Bao lâu một lần?', jp: '〜に 〜かい・〜おきに・〜ごとに', icon: 'train',
+      goal: 'Nói tần suất "bao lâu làm một lần": しゅうに いっかい (mỗi tuần một lần), じゅっぷん おきに (cứ 10 phút một chuyến), いちじかん ごとに (cứ mỗi tiếng), và hỏi なんかい・なんぷん おきに',
+      pattern: { parts: [['Khoảng thời gian', 'n'], ['に', 'p', 'ni'], ['Số lần (〜かい・〜ど)', 'n']], mean: 'Trong (khoảng thời gian) làm … lần' },
+      points: [
+        '<b class="jp">khoảng thời gian + に + số lần</b> = "trong … làm … lần": <span class="jp">いちにち<b>に</b> さんかい</span> (một ngày 3 lần), <span class="jp">しゅう<b>に</b> いっかい</span> (một tuần 1 lần), <span class="jp">つき<b>に</b> にかい</span> (một tháng 2 lần), <span class="jp">よねん<b>に</b> いちど</span> (4 năm một lần). <span class="jp">〜かい</span> và <span class="jp">〜ど</span> đều là "lần".',
+        'Đếm lần có biến âm: <span class="jp"><b>いっかい</b>・にかい・さんかい・よんかい・ごかい・<b>ろっかい</b>・ななかい・<b>はっかい</b>・きゅうかい・<b>じゅっかい</b></span>. Hỏi "mấy lần?" là <b class="jp">なんかい</b>: <span class="jp">しゅうに なんかい ジムに いきますか</span>.',
+        '<b class="jp">số + おきに</b> = "cứ cách … một lần". Với phút, giờ, mét thì hiểu như "cứ mỗi …": <span class="jp">じゅっぷん おきに</span> (cứ 10 phút), <span class="jp">よじかん おきに</span> (cứ 4 tiếng), <span class="jp">じゅうメートル おきに</span> (cứ 10 mét). Riêng <b class="jp">いちにち おきに</b> = "cách một ngày" = hôm làm, hôm nghỉ (2 ngày một lần).',
+        '<b class="jp">N + ごとに</b> = "cứ mỗi …, theo từng …": <span class="jp">いちじかん ごとに</span> (cứ mỗi tiếng), <span class="jp">きせつ ごとに</span> (mỗi mùa). ごとに còn đi được với danh từ không có số như <span class="jp">きせつ</span>, còn おきに thì luôn đi sau số.',
+      ],
+      tip: 'Dễ nhầm nhất: <b class="jp">いちにち おきに</b> = 2 ngày một lần (cách 1 ngày), còn <b class="jp">いちにち ごとに</b> = ngày nào cũng (mỗi ngày một lần). Mới học thì nói tần suất bằng <span class="jp">〜に 〜かい</span> là chắc ăn nhất. Nhớ dùng trợ từ <b class="jp">に</b>, không phải で: <span class="jp">しゅうで いっかい</span> ✗ → <span class="jp">しゅう<b>に</b> いっかい</span> ✓; và không thêm に trước おきに: <span class="jp">じゅっぷんに おきに</span> ✗.',
+      ex: [
+        { j: 'この バスは |じゅっぷん おきに |きます。', r: 'kono basu wa|juppun okini|kimasu.', v: 'Xe buýt này cứ 10 phút có một chuyến.', k: 'このバスは10分おきに来ます。' },
+        { j: 'くすりは |よじかん おきに |のんで ください。', r: 'kusuri wa|yojikan okini|nonde kudasai.', v: 'Thuốc này cứ 4 tiếng uống một lần nhé.', k: '薬は4時間おきに飲んでください。' },
+        { j: 'いちにち おきに |ジョギングを |して います。', r: 'ichinichi okini|jogingu o|shite imasu.', v: 'Tôi chạy bộ cách ngày (hôm chạy, hôm nghỉ).', k: '一日おきにジョギングをしています。' },
+        { j: 'いっしゅうかんに |いっかい |へやを そうじします。', r: 'isshuukan ni|ikkai|heya o souji shimasu.', v: 'Mỗi tuần tôi dọn phòng một lần.', k: '一週間に一回部屋を掃除します。' },
+        { j: 'いちにちに |さんかい |はを みがきます。', r: 'ichinichi ni|sankai|ha o migakimasu.', v: 'Một ngày tôi đánh răng 3 lần.', k: '一日に三回歯を磨きます。' },
+        { j: 'つきに |にかい |えいがを みに いきます。', r: 'tsuki ni|nikai|eiga o mi ni ikimasu.', v: 'Một tháng tôi đi xem phim 2 lần.', k: '月に二回映画を見に行きます。' },
+        { j: 'オリンピックは |よねんに |いちど |あります。', r: 'orinpikku wa|yonen ni|ichido|arimasu.', v: 'Thế vận hội 4 năm có một lần.', k: 'オリンピックは四年に一度あります。' },
+        { j: 'この みちには |じゅうメートル おきに |さくらの きが あります。', r: 'kono michi ni wa|juu meetoru okini|sakura no ki ga arimasu.', v: 'Con đường này cứ 10 mét lại có một cây anh đào.', k: 'この道には10メートルおきに桜の木があります。' },
+        { j: 'いちじかん ごとに |やすみを |とります。', r: 'ichijikan goto ni|yasumi o|torimasu.', v: 'Cứ mỗi tiếng tôi lại nghỉ giải lao.', k: '一時間ごとに休みを取ります。' },
+        { j: 'きせつ ごとに |いろいろな はなが |さきます。', r: 'kisetsu goto ni|iroirona hana ga|sakimasu.', v: 'Mỗi mùa lại có nhiều loài hoa khác nhau nở.', k: '季節ごとにいろいろな花が咲きます。' },
+        { j: 'バスは |なんぷん おきに |きますか。', r: 'basu wa|nanpun okini|kimasu ka.', v: 'Xe buýt bao nhiêu phút có một chuyến ạ?', k: 'バスは何分おきに来ますか。' },
+        { j: 'しゅうに |なんかい |ジムに いきますか。', r: 'shuu ni|nankai|jimu ni ikimasu ka.', v: 'Một tuần bạn đi tập gym mấy lần?', k: '週に何回ジムに行きますか。' },
+        { j: 'しゅうに いっかいは |かぞくに |でんわします。', r: 'shuu ni ikkai wa|kazoku ni|denwa shimasu.', v: 'Mỗi tuần ít nhất một lần tôi gọi điện cho gia đình.', k: '週に一回は家族に電話します。' },
+      ],
+      fill: [
+        { ex: 3, tok: 1, wrong: ['いちかい', 'ひとかい'], why: '"Một lần" có biến âm: <b class="jp">いっかい</b> (giống いっぽん, いっぷん).' },
+        { ex: 0, tok: 1, wrong: ['じゅっぷん おきで', 'じゅっぷんに おきに'], why: '<b class="jp">số + おきに</b> ghép thẳng, không thêm に trước và không đổi thành で: <b class="jp">じゅっぷん おきに</b>.' },
+        { ex: 6, tok: 1, wrong: ['よねんで', 'よねんを'], why: 'Nói "trong … có … lần" dùng trợ từ <b class="jp">に</b>: <b class="jp">よねんに いちど</b>.' },
+        { ex: 8, tok: 0, wrong: ['いちじかん ごとで', 'いちじかん ごとを'], why: '<b class="jp">ごとに</b> luôn đi với に: <b class="jp">いちじかん ごとに</b> = cứ mỗi tiếng.' },
+        { ex: 11, tok: 1, wrong: ['なにかい', 'いくかい'], why: 'Hỏi "mấy lần?" là <b class="jp">なんかい</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn mới quen kể là hay đi tập gym. Bạn tò mò hỏi một tuần bạn ấy đi mấy lần:', a: 11, wrong: [['しゅうで なんかい ジムに いきますか。', 'shuu de nankai jimu ni ikimasu ka.'], ['しゅうに なにかい ジムに いきますか。', 'shuu ni nanikai jimu ni ikimasu ka.']] },
+        { sit: 'Ở hiệu thuốc, dược sĩ dặn bạn cách uống thuốc hạ sốt. Dược sĩ nói:', a: 1, wrong: [['くすりは よじかんに おきに のんで ください。', 'kusuri wa yojikan ni okini nonde kudasai.'], ['くすりは よじかん おきで のんで ください。', 'kusuri wa yojikan okide nonde kudasai.']] },
+        { sit: 'Nha sĩ hỏi bạn thường đánh răng mấy lần một ngày. Bạn trả lời "3 lần":', a: 4, wrong: [['いちにちで さんかい はを みがきます。', 'ichinichi de sankai ha o migakimasu.'], ['いちにちに さんかいを はを みがきます。', 'ichinichi ni sankai o ha o migakimasu.']] },
+        { sit: 'Đứng ở trạm xe buýt lạ, bạn muốn biết bao nhiêu phút thì có một chuyến. Bạn hỏi người đứng chờ bên cạnh:', a: 10, wrong: [['バスは なんぷんに おきに きますか。', 'basu wa nanpun ni okini kimasu ka.'], ['バスは なんかい おきに きますか。', 'basu wa nankai okini kimasu ka.']] },
+        { sit: 'Bạn kể với cô giáo là bạn đang tập chạy bộ, chạy một hôm rồi nghỉ một hôm:', a: 2, wrong: [['いちにち ごとに ジョギングを して います。', 'ichinichi goto ni jogingu o shite imasu.'], ['いちにちに おきに ジョギングを して います。', 'ichinichi ni okini jogingu o shite imasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145'],
   });
 })(window.SJ);
