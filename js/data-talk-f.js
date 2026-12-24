@@ -46,6 +46,7 @@
  *  - g141: Làm cho… trở nên… 〜く します・〜に します (〜く / 〜に して ください, いい → よく, khác 〜く / 〜に なります)
  *  - g142: Đi rồi về… / Dần dần… 〜て いきます・〜て きます (いって きます, もって いく / くる, hướng chuyển động, 〜て きました đến giờ, 〜て いきます từ nay)
  *  - g143: Làm… đi! (bảo nhẹ) 〜なさい (bố mẹ / thầy cô bảo, lời dặn trong đề thi, おかえりなさい・おやすみなさい, không dùng với người trên)
+ *  - g144: Nên làm thế nào? 〜ば いいですか・〜たら いいですか (từ để hỏi + 〜ば いいですか, kiểm tra lại, trả lời 〜ば いいですよ)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1892,10 +1893,50 @@ window.SJ = window.SJ || {};
         { sit: 'Thầy giáo viết chữ trên bảng nhỏ quá, bạn ngồi cuối lớp không nhìn rõ. Với người trên không dùng なさい, bạn nhờ:', a: ['すみません、もう すこし おおきく かいて くださいませんか。', 'sumimasen, mou sukoshi ookiku kaite kudasaimasen ka.', 'Xin lỗi thầy, thầy viết to hơn một chút giúp em được không ạ?'], wrong: [['すみません、もう すこし おおきく かきなさい。', 'sumimasen, mou sukoshi ookiku kakinasai.'], ['すみません、もう すこし おおきく かいて なさい。', 'sumimasen, mou sukoshi ookiku kaite nasai.']] },
       ],
     },
+    g144: {
+      title: 'Nên làm thế nào?', jp: '〜ば いいですか・〜たら いいですか', icon: 'map',
+      goal: 'Hỏi xin cách làm, lời khuyên bằng 〜ば いいですか・〜たら いいですか: どう すれば いいですか (nên làm thế nào?), きっぷは どこで かえば いいですか (vé mua ở đâu?), và trả lời 〜ば いいですよ (chỉ cần … là được)',
+      pattern: { parts: [['(Từ để hỏi) + động từ thể ば / たら', 'v'], ['いいですか', 'p', 'ii desu ka']], mean: 'Nên … thì được? / … là được phải không?' },
+      points: [
+        '<b class="jp">どう すれば いいですか</b> = "nên làm thế nào ạ?". Cấu trúc: động từ thể <b>ば</b> (học ở bài 〜ば・〜なら) + <b class="jp">いいですか</b>, nghĩa đen là "nếu làm … thì có tốt không?". Đây là câu hỏi xin chỉ dẫn rất hay dùng khi gặp chuyện chưa biết xử lý.',
+        'Ghép với <b>từ để hỏi</b> để hỏi cụ thể: <span class="jp"><b>どこで</b> かえば いいですか</span> (mua ở đâu?), <span class="jp"><b>なにを</b> もって いけば いいですか</span> (nên mang gì?), <span class="jp"><b>なんじに</b> くれば いいですか</span> (mấy giờ đến?), <span class="jp"><b>だれに</b> きけば いいですか</span> (hỏi ai?).',
+        'Không có từ để hỏi thì là câu <b>kiểm tra lại</b>: <span class="jp">この ボタンを おせば いいですか</span> = bấm nút này là được phải không ạ? Muốn nói thân mật, tự nhiên hơn thì thay thể ば bằng thể <b>たら</b>: <b class="jp">どう したら いいですか</b>, <span class="jp">どの でんしゃに のったら いいですか</span>. Nghĩa giống nhau.',
+        'Khi trả lời hay khuyên ai, dùng <b class="jp">〜ば いいですよ・〜たら いいですよ</b> = "chỉ cần … là được": <span class="jp">あそこで かえば いいですよ</span>, <span class="jp">ゆっくり やすめば いいですよ</span>.',
+      ],
+      tip: 'Mẹo nhớ cách chia thể ば: nhóm 1 đổi đuôi <b>-u → -e</b> rồi thêm ば (<span class="jp">かう → か<b>え</b>ば</span>, <span class="jp">いく → い<b>け</b>ば</span>, <span class="jp">かく → か<b>け</b>ば</span>, <span class="jp">やすむ → やす<b>め</b>ば</span>); nhóm 2 bỏ る thêm れば (<span class="jp">たべる → たべれば</span>); bất quy tắc <b class="jp">する → すれば</b>, <b class="jp">くる → くれば</b>. Lỗi hay gặp: <span class="jp">かいば・いくば・するば</span> ✗. Hỏi bây giờ thì dùng <b class="jp">いいですか</b>; <span class="jp">〜ば よかったですか</span> là hỏi về chuyện đã qua (bài 〜ば よかった).',
+      ex: [
+        { j: 'どう |すれば |いいですか。', r: 'dou|sureba|ii desu ka.', v: 'Nên làm thế nào đây ạ?', k: 'どうすればいいですか。' },
+        { j: 'きっぷは |どこで |かえば |いいですか。', r: 'kippu wa|doko de|kaeba|ii desu ka.', v: 'Vé thì mua ở đâu ạ?', k: '切符はどこで買えばいいですか。' },
+        { j: 'なにを |もって いけば |いいですか。', r: 'nani o|motte ikeba|ii desu ka.', v: 'Tôi nên mang gì đi ạ?', k: '何を持っていけばいいですか。' },
+        { j: 'なんじに |くれば |いいですか。', r: 'nanji ni|kureba|ii desu ka.', v: 'Mấy giờ tôi nên đến ạ?', k: '何時に来ればいいですか。' },
+        { j: 'だれに |きけば |いいですか。', r: 'dare ni|kikeba|ii desu ka.', v: 'Tôi nên hỏi ai ạ?', k: '誰に聞けばいいですか。' },
+        { j: 'この ボタンを |おせば |いいですか。', r: 'kono botan o|oseba|ii desu ka.', v: 'Bấm nút này là được phải không ạ?', k: 'このボタンを押せばいいですか。' },
+        { j: 'ここに |なまえを |かけば |いいですか。', r: 'koko ni|namae o|kakeba|ii desu ka.', v: 'Tôi viết tên vào đây là được ạ?', k: 'ここに名前を書けばいいですか。' },
+        { j: 'えきまで |どうやって |いけば |いいですか。', r: 'eki made|dou yatte|ikeba|ii desu ka.', v: 'Đến ga thì đi bằng cách nào ạ?', k: '駅までどうやって行けばいいですか。' },
+        { j: 'どう |したら |いいですか。', r: 'dou|shitara|ii desu ka.', v: 'Phải làm sao bây giờ ạ?', k: 'どうしたらいいですか。' },
+        { j: 'どの でんしゃに |のったら |いいですか。', r: 'dono densha ni|nottara|ii desu ka.', v: 'Tôi nên lên tàu nào ạ?', k: 'どの電車に乗ったらいいですか。' },
+        { j: 'あそこの きっぷうりばで |かえば |いいですよ。', r: 'asoko no kippu uriba de|kaeba|ii desu yo.', v: 'Mua ở quầy bán vé đằng kia là được đấy.', k: 'あそこの切符売り場で買えばいいですよ。' },
+        { j: 'くすりを のんで、|ゆっくり |やすめば |いいですよ。', r: 'kusuri o nonde,|yukkuri|yasumeba|ii desu yo.', v: 'Uống thuốc rồi nghỉ ngơi thong thả là được.', k: '薬を飲んで、ゆっくり休めばいいですよ。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['しれば', 'するば'], why: '<span class="jp">する</span> là động từ bất quy tắc: thể ば là <b class="jp">すれば</b> → <b class="jp">どう すれば いいですか</b>.' },
+        { ex: 1, tok: 2, wrong: ['かいば', 'かうば'], why: 'Nhóm 1 đổi đuôi -u → -e rồi thêm ば: <span class="jp">かう</span> → <b class="jp">かえば</b>.' },
+        { ex: 2, tok: 1, wrong: ['もって いくば', 'もって いきば'], why: '<span class="jp">いく</span> → <b class="jp">いけば</b>, nên "mang đi" là <b class="jp">もって いけば</b>.' },
+        { ex: 3, tok: 1, wrong: ['くるば', 'きれば'], why: '<span class="jp">くる</span> là bất quy tắc: thể ば là <b class="jp">くれば</b>.' },
+        { ex: 8, tok: 1, wrong: ['しったら', 'するたら'], why: 'Thể た của する là <b class="jp">した</b>, thêm ら → <b class="jp">したら</b>: <b class="jp">どう したら いいですか</b>.' },
+      ],
+      talk: [
+        { sit: 'Lần đầu đi tàu ở Nhật, bạn không biết mua vé ở đâu. Bạn hỏi nhân viên nhà ga:', a: 1, wrong: [['きっぷは どこで かいば いいですか。', 'kippu wa doko de kaiba ii desu ka.'], ['きっぷは どこで かえば よかったですか。', 'kippu wa doko de kaeba yokatta desu ka.']] },
+        { sit: 'Bạn Nhật mời bạn đến dự tiệc ở nhà. Bạn không biết nên mang gì theo, bạn hỏi:', a: 2, wrong: [['なにを もって いくば いいですか。', 'nani o motte ikuba ii desu ka.'], ['なにを もって いきば いいですか。', 'nani o motte ikiba ii desu ka.']] },
+        { sit: 'Ở しやくしょ, nhân viên đưa bạn tờ đơn. Bạn chỉ vào ô trống và hỏi lại cho chắc:', a: 6, wrong: [['ここに なまえを かきば いいですか。', 'koko ni namae o kakiba ii desu ka.'], ['ここに なまえを かくば いいですか。', 'koko ni namae o kakuba ii desu ka.']] },
+        { sit: 'Bạn làm mất thẻ ngoại kiều, lo quá chưa biết xử lý ra sao. Bạn hỏi người quen:', a: 8, wrong: [['どう しったら いいですか。', 'dou shittara ii desu ka.'], ['どう するたら いいですか。', 'dou surutara ii desu ka.']] },
+        { sit: 'Bạn cùng lớp bị cảm, hỏi bạn nên làm gì. Bạn khuyên:', a: 11, wrong: [['くすりを のんで、ゆっくり やすむば いいですよ。', 'kusuri o nonde, yukkuri yasumuba ii desu yo.'], ['くすりを のんで、ゆっくり やすみば いいですよ。', 'kusuri o nonde, yukkuri yasumiba ii desu yo.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144'],
   });
 })(window.SJ);
