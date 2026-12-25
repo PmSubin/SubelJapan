@@ -48,6 +48,7 @@
  *  - g143: Làm… đi! (bảo nhẹ) 〜なさい (bố mẹ / thầy cô bảo, lời dặn trong đề thi, おかえりなさい・おやすみなさい, không dùng với người trên)
  *  - g144: Nên làm thế nào? 〜ば いいですか・〜たら いいですか (từ để hỏi + 〜ば いいですか, kiểm tra lại, trả lời 〜ば いいですよ)
  *  - g145: Bao lâu một lần? 〜に 〜かい・〜おきに・〜ごとに (しゅうに いっかい, じゅっぷん おきに, いちにち おきに khác いちにち ごとに, なんかい)
+ *  - g146: Đã được làm sẵn… 〜て あります (kết quả của hành động cố ý, khác 〜て います với tự động từ, khác 〜て おきます)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -1975,10 +1976,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn kể với cô giáo là bạn đang tập chạy bộ, chạy một hôm rồi nghỉ một hôm:', a: 2, wrong: [['いちにち ごとに ジョギングを して います。', 'ichinichi goto ni jogingu o shite imasu.'], ['いちにちに おきに ジョギングを して います。', 'ichinichi ni okini jogingu o shite imasu.']] },
       ],
     },
+    g146: {
+      title: 'Đã được làm sẵn…', jp: '〜て あります', icon: 'window',
+      goal: 'Tả trạng thái do ai đó đã cố ý làm sẵn bằng 〜て あります: まどが あけて あります (cửa sổ đã được mở sẵn), かべに カレンダーが はって あります (trên tường có dán lịch), và phân biệt với 〜て います (まどが あいて います)',
+      pattern: { parts: [['N', 'n'], ['が', 'p', 'ga'], ['động từ thể て (tha động từ)', 'v'], ['あります', 'p', 'arimasu']], mean: 'N đã được (ai đó) … sẵn, giờ vẫn đang như thế' },
+      points: [
+        '<b class="jp">thể て + あります</b> tả <b>kết quả còn lại</b> sau khi có người <b>cố ý</b> làm gì với đồ vật: <span class="jp">まどを あけました</span> (ai đó đã mở cửa sổ) → <span class="jp">まど<b>が</b> あけて あります</span> (cửa sổ đang ở trạng thái đã được mở). Người làm thường không cần nhắc tới.',
+        'Đồ vật đứng trước <b class="jp">が</b> (hoặc <b class="jp">は</b> khi nói về chủ đề): <span class="jp">かべに カレンダー<b>が</b> はって あります</span>, <span class="jp">ビール<b>は</b> れいぞうこに いれて あります</span>. Hay dùng với động từ tác động lên đồ vật: <span class="jp">あける・しめる・つける・けす・はる・おく・かく・いれる・しまう・かう</span>.',
+        'So với <b class="jp">〜て います</b>: tự động từ <span class="jp">あく・しまる・つく</span> + <b class="jp">います</b> chỉ tả điều mắt thấy: <span class="jp">まどが <b>あいて います</b></span> (cửa sổ đang mở, không biết ai mở). Tha động từ <span class="jp">あける・しめる・つける</span> + <b class="jp">あります</b> thì ngầm hiểu "có người đã mở sẵn, có mục đích": <span class="jp">まどが <b>あけて あります</b></span>.',
+        'Hay dùng để báo <b>đã chuẩn bị xong</b>, đi kèm <b class="jp">もう</b>: <span class="jp">レストランは もう よやくして あります</span>, <span class="jp">のみものは もう かって あります</span>. Hỏi chữ ghi gì: <b class="jp">なんと かいて ありますか</b>; hỏi đồ cất ở đâu: <span class="jp">どこに しまって ありますか</span>.',
+      ],
+      tip: 'Mẹo nhớ: <b class="jp">〜て おきます</b> (bài làm sẵn) là <b>hành động</b> "mình làm sẵn trước": <span class="jp">ビールを ひやして おきます</span>; còn <b class="jp">〜て あります</b> là <b>kết quả</b> còn lại để người khác nhìn thấy: <span class="jp">ビールが ひやして あります</span>. Lỗi hay gặp: dùng あります với tự động từ <span class="jp">まどが あいて あります</span> ✗ → <span class="jp">あいて います</span> ✓; và nhớ chia đúng thể て: <span class="jp">はる → はって</span>, <span class="jp">おく → おいて</span>, <span class="jp">かく → かいて</span>.',
+      ex: [
+        { j: 'まどが |あけて あります。', r: 'mado ga|akete arimasu.', v: 'Cửa sổ đã được mở sẵn.', k: '窓が開けてあります。' },
+        { j: 'かべに |カレンダーが |はって あります。', r: 'kabe ni|karendaa ga|hatte arimasu.', v: 'Trên tường có dán một tờ lịch.', k: '壁にカレンダーが貼ってあります。' },
+        { j: 'つくえの うえに |メモが |おいて あります。', r: 'tsukue no ue ni|memo ga|oite arimasu.', v: 'Trên bàn có để sẵn một mẩu ghi chú.', k: '机の上にメモが置いてあります。' },
+        { j: 'ここに |なまえが |かいて あります。', r: 'koko ni|namae ga|kaite arimasu.', v: 'Ở đây có ghi tên.', k: 'ここに名前が書いてあります。' },
+        { j: 'ビールは |れいぞうこに |いれて あります。', r: 'biiru wa|reizouko ni|irete arimasu.', v: 'Bia thì đã cho sẵn vào tủ lạnh rồi.', k: 'ビールは冷蔵庫に入れてあります。' },
+        { j: 'レストランは |もう |よやくして あります。', r: 'resutoran wa|mou|yoyaku shite arimasu.', v: 'Nhà hàng thì đã đặt chỗ sẵn rồi.', k: 'レストランはもう予約してあります。' },
+        { j: 'へやの エアコンが |つけて あります。', r: 'heya no eakon ga|tsukete arimasu.', v: 'Điều hoà trong phòng đã được bật sẵn.', k: '部屋のエアコンがつけてあります。' },
+        { j: 'まどが |あいて います。', r: 'mado ga|aite imasu.', v: 'Cửa sổ đang mở (chỉ tả điều mắt thấy).', k: '窓が開いています。' },
+        { j: 'この かみに |なんと |かいて ありますか。', r: 'kono kami ni|nan to|kaite arimasu ka.', v: 'Trên tờ giấy này ghi gì vậy?', k: 'この紙に何と書いてありますか。' },
+        { j: 'かぎは |どこに |しまって ありますか。', r: 'kagi wa|doko ni|shimatte arimasu ka.', v: 'Chìa khoá được cất ở đâu vậy?', k: '鍵はどこにしまってありますか。' },
+        { j: 'のみものは |もう |かって あります。', r: 'nomimono wa|mou|katte arimasu.', v: 'Đồ uống thì đã mua sẵn rồi.', k: '飲み物はもう買ってあります。' },
+        { j: 'へやは |もう |そうじして あります。', r: 'heya wa|mou|souji shite arimasu.', v: 'Phòng thì đã dọn sạch sẵn rồi.', k: '部屋はもう掃除してあります。' },
+        { j: 'かいぎの しりょうは |コピーして あります。', r: 'kaigi no shiryou wa|kopii shite arimasu.', v: 'Tài liệu cuộc họp đã được photo sẵn.', k: '会議の資料はコピーしてあります。' },
+      ],
+      fill: [
+        { ex: 1, tok: 2, wrong: ['はりて あります。', 'はて あります。'], why: '<span class="jp">はる</span> (dán) là nhóm 1 đuôi る → thể て là <b class="jp">はって</b>: <b class="jp">はって あります</b>.' },
+        { ex: 2, tok: 2, wrong: ['おきて あります。', 'おって あります。'], why: '<span class="jp">おく</span> (đặt, để) đuôi く → thể て là <b class="jp">おいて</b>. (<span class="jp">おきて</span> là thể て của おきる = thức dậy.)' },
+        { ex: 7, tok: 1, wrong: ['あいて あります。', 'あきて います。'], why: '<span class="jp">あく</span> là tự động từ (cửa tự "mở") nên đi với <b class="jp">います</b>: <b class="jp">あいて います</b>. あります chỉ đi với tha động từ: <span class="jp">あけて あります</span>.' },
+        { ex: 8, tok: 1, wrong: ['なにを', 'なんで'], why: 'Hỏi nội dung chữ được viết: <b class="jp">なんと かいて ありますか</b> (と đánh dấu nội dung được ghi).' },
+        { ex: 4, tok: 2, wrong: ['いって あります。', 'いれりて あります。'], why: '<span class="jp">いれる</span> (cho vào) là nhóm 2: bỏ る thêm て → <b class="jp">いれて あります</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn về đến phòng khách sạn, thấy mát sẵn. Nhân viên giải thích là đã bật điều hoà trước cho bạn:', a: 6, wrong: [['へやの エアコンが ついて あります。', 'heya no eakon ga tsuite arimasu.'], ['へやの エアコンが つけって あります。', 'heya no eakon ga tsukette arimasu.']] },
+        { sit: 'Bạn nhặt được một tờ giấy viết toàn Kanji, bạn đưa cho bạn Nhật và hỏi trên đó ghi gì:', a: 8, wrong: [['この かみに なにを かいて ありますか。', 'kono kami ni nani o kaite arimasu ka.'], ['この かみに なんと かきて ありますか。', 'kono kami ni nan to kakite arimasu ka.']] },
+        { sit: 'Tối nay có tiệc ở nhà. Bạn cùng phòng hỏi đồ uống chuẩn bị chưa. Bạn đáp là đã mua sẵn rồi:', a: 10, wrong: [['のみものは もう かいて あります。', 'nomimono wa mou kaite arimasu.'], ['のみものは もう かって います。', 'nomimono wa mou katte imasu.']] },
+        { sit: 'Đồng nghiệp lo lắng hỏi chỗ ăn tối với khách đã lo chưa. Bạn trấn an:', a: 5, wrong: [['レストランは もう よやくするて あります。', 'resutoran wa mou yoyaku surute arimasu.'], ['レストランは もう よやくしって あります。', 'resutoran wa mou yoyaku shitte arimasu.']] },
+        { sit: 'Bạn đi ngang phòng học, thấy cửa sổ đang mở toang nhưng không biết ai mở. Bạn nói với thầy:', a: 7, wrong: [['まどが あいて あります。', 'mado ga aite arimasu.'], ['まどが あきて います。', 'mado ga akite imasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146'],
   });
 })(window.SJ);
