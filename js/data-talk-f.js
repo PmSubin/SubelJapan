@@ -50,6 +50,7 @@
  *  - g145: Bao lâu một lần? 〜に 〜かい・〜おきに・〜ごとに (しゅうに いっかい, じゅっぷん おきに, いちにち おきに khác いちにち ごとに, なんかい)
  *  - g146: Đã được làm sẵn… 〜て あります (kết quả của hành động cố ý, khác 〜て います với tự động từ, khác 〜て おきます)
  *  - g147: Hễ… là… 〜と (kết quả tự nhiên, chỉ máy móc / chỉ đường, tính từ な / danh từ + だと, vế sau không nhờ vả → dùng たら)
+ *  - g148: Cách làm… 〜かた (động từ bỏ ます + かた, を đổi thành の, する → しかた, えきへの いきかた, どう やって)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -2060,10 +2061,52 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn tiễn bạn thân ra ga lúc tối muộn, dặn về đến nhà thì nhắn cho mình:', a: 13, wrong: [['うちに かえると、でんわして ください。', 'uchi ni kaeru to, denwa shite kudasai.'], ['うちに かえったと、でんわして ください。', 'uchi ni kaetta to, denwa shite kudasai.']] },
       ],
     },
+    g148: {
+      title: 'Cách làm…', jp: '〜かた', icon: 'onigiri',
+      goal: 'Nói "cách làm…" bằng động từ bỏ ます + かた: おにぎりの つくりかた (cách làm cơm nắm), かんじの よみかた (cách đọc chữ Kanji), và hỏi cách dùng, cách đi bằng 〜かたを おしえて ください',
+      pattern: { parts: [['N', 'n'], ['の', 'p', 'no'], ['động từ bỏ ます', 'v'], ['かた', 'p', 'kata']], mean: 'cách … (cái gì đó)' },
+      points: [
+        '<b class="jp">động từ bỏ ます + かた</b> = "cách làm…": <span class="jp">よみます → よみ<b>かた</b></span> (cách đọc), <span class="jp">つくります → つくり<b>かた</b></span> (cách làm), <span class="jp">つかいます → つかい<b>かた</b></span> (cách dùng). Không ghép với thể từ điển: <span class="jp">よむかた</span> ✗.',
+        '〜かた là <b>danh từ</b>, nên trợ từ <b class="jp">を</b> của động từ phải đổi thành <b class="jp">の</b>: <span class="jp">かんじ<b>を</b> よみます</span> → <span class="jp">かんじ<b>の</b> よみかた</span>. Chỉ đường thì thêm の sau trợ từ: <span class="jp">えき<b>への</b> いきかた</span> (cách đi đến ga).',
+        'Động từ <b class="jp">する</b> → <b class="jp">しかた</b>: <span class="jp">べんきょうの しかた</span> (cách học), không nói <span class="jp">べんきょうしかた</span>. Một vài từ hay gặp: <span class="jp">かきかた・はなしかた・もちかた・みかた・あそびかた・かいかた</span>.',
+        'Hay đi với <b class="jp">〜を おしえて ください</b>, <b class="jp">〜が わかりません</b>, <b class="jp">〜を ならいました</b>. Muốn hỏi ngắn gọn thì dùng <b class="jp">どう やって</b> + động từ: <span class="jp">どう やって つくりますか</span> (làm thế nào vậy?).',
+      ],
+      tip: 'Mẹo nhớ: "かた" giống chữ <b>"cách"</b> trong tiếng Việt, đứng ngay sau động từ đã bỏ ます: <span class="jp">たべ・ます → たべ<b>かた</b></span>. Nhớ 2 lỗi hay gặp: giữ nguyên を (<span class="jp">はしを もちかた</span> ✗ → <span class="jp">はし<b>の</b> もちかた</span> ✓) và quên bỏ ます (<span class="jp">よみますかた</span> ✗).',
+      ex: [
+        { j: 'この かんじの |よみかたを |おしえて ください。', r: 'kono kanji no|yomikata o|oshiete kudasai.', v: 'Chỉ giúp mình cách đọc chữ Kanji này với.', k: 'この漢字の読み方を教えてください。' },
+        { j: 'おにぎりの |つくりかたを |ならいました。', r: 'onigiri no|tsukurikata o|naraimashita.', v: 'Mình đã học cách làm cơm nắm.', k: 'おにぎりの作り方を習いました。' },
+        { j: 'この きかいの |つかいかたが |わかりません。', r: 'kono kikai no|tsukaikata ga|wakarimasen.', v: 'Mình không biết cách dùng cái máy này.', k: 'この機械の使い方が分かりません。' },
+        { j: 'えきへの |いきかたを |おしえて いただけませんか。', r: 'eki e no|ikikata o|oshiete itadakemasen ka.', v: 'Bạn có thể chỉ giúp tôi đường đến nhà ga được không ạ?', k: '駅への行き方を教えていただけませんか。' },
+        { j: 'はしの |もちかたが |じょうずですね。', r: 'hashi no|mochikata ga|jouzu desu ne.', v: 'Bạn cầm đũa khéo ghê!', k: '箸の持ち方が上手ですね。' },
+        { j: 'きっぷの |かいかたは |かんたんです。', r: 'kippu no|kaikata wa|kantan desu.', v: 'Cách mua vé thì đơn giản lắm.', k: '切符の買い方は簡単です。' },
+        { j: 'にほんごの |べんきょうの しかたを |かえました。', r: 'nihongo no|benkyou no shikata o|kaemashita.', v: 'Mình đã đổi cách học tiếng Nhật.', k: '日本語の勉強の仕方を変えました。' },
+        { j: 'かれの |はなしかたは |やさしいです。', r: 'kare no|hanashikata wa|yasashii desu.', v: 'Cách nói chuyện của anh ấy rất nhẹ nhàng.', k: '彼の話し方は優しいです。' },
+        { j: 'ひらがなの |かきかたを |れんしゅうします。', r: 'hiragana no|kakikata o|renshuu shimasu.', v: 'Mình luyện cách viết chữ Hiragana.', k: 'ひらがなの書き方を練習します。' },
+        { j: 'せんたくきの |つかいかたを |みせて ください。', r: 'sentakuki no|tsukaikata o|misete kudasai.', v: 'Chỉ cho mình xem cách dùng máy giặt nhé.', k: '洗濯機の使い方を見せてください。' },
+        { j: 'ごはんの |たきかたを |しって いますか。', r: 'gohan no|takikata o|shitte imasu ka.', v: 'Bạn có biết cách nấu cơm không?', k: 'ご飯の炊き方を知っていますか。' },
+        { j: 'この ゲームの |あそびかたを |せつめいします。', r: 'kono geemu no|asobikata o|setsumei shimasu.', v: 'Mình sẽ giải thích cách chơi trò này.', k: 'このゲームの遊び方を説明します。' },
+        { j: 'どう やって |つくりますか。', r: 'dou yatte|tsukurimasu ka.', v: 'Làm thế nào vậy?', k: 'どうやって作りますか。' },
+        { j: 'ちずの |みかたが |よく わかりません。', r: 'chizu no|mikata ga|yoku wakarimasen.', v: 'Mình không rành cách xem bản đồ lắm.', k: '地図の見方がよく分かりません。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['よむかたを', 'よみますかたを'], why: 'Bỏ ます rồi thêm かた: <span class="jp">よみます → </span><b class="jp">よみかた</b>. Không ghép với thể từ điển hay thể ます.' },
+        { ex: 2, tok: 0, wrong: ['この きかいを', 'この きかいで'], why: '<span class="jp">つかいかた</span> là danh từ nên を phải đổi thành <b class="jp">の</b>: <b class="jp">きかいの つかいかた</b>.' },
+        { ex: 3, tok: 0, wrong: ['えきへ', 'えきに'], why: 'Trước danh từ <span class="jp">いきかた</span> phải có <b class="jp">の</b>: <b class="jp">えきへの いきかた</b> = cách đi đến ga.' },
+        { ex: 6, tok: 1, wrong: ['べんきょうするかたを', 'べんきょうの するかたを'], why: 'する bỏ ます là し → <b class="jp">しかた</b>. Danh từ べんきょう nối bằng の: <b class="jp">べんきょうの しかた</b>.' },
+        { ex: 10, tok: 1, wrong: ['たくかたを', 'たきてかたを'], why: '<span class="jp">たきます</span> (nấu cơm) bỏ ます thêm かた → <b class="jp">たきかた</b>.' },
+      ],
+      talk: [
+        { sit: 'Ở cửa hàng tiện lợi, bạn đứng trước máy photo mà không biết bấm thế nào. Bạn nói với nhân viên:', a: 2, wrong: [['この きかいを つかいかたが わかりません。', 'kono kikai o tsukaikata ga wakarimasen.'], ['この きかいの つかうかたが わかりません。', 'kono kikai no tsukaukata ga wakarimasen.']] },
+        { sit: 'Bạn bị lạc, muốn hỏi một người lạ đường đến nhà ga thật lịch sự:', a: 3, wrong: [['えきに いきかたを おしえて いただけませんか。', 'eki ni ikikata o oshiete itadakemasen ka.'], ['えきへの いくかたを おしえて いただけませんか。', 'eki e no ikukata o oshiete itadakemasen ka.']] },
+        { sit: 'Bạn người nước ngoài ăn mì bằng đũa rất thạo. Bạn khen:', a: 4, wrong: [['はしを もちかたが じょうずですね。', 'hashi o mochikata ga jouzu desu ne.'], ['はしの もつかたが じょうずですね。', 'hashi no motsukata ga jouzu desu ne.']] },
+        { sit: 'Gặp một chữ Kanji lạ trong sách, bạn hỏi cô giáo cách đọc:', a: 0, wrong: [['この かんじを よみかたを おしえて ください。', 'kono kanji o yomikata o oshiete kudasai.'], ['この かんじの よみますかたを おしえて ください。', 'kono kanji no yomimasukata o oshiete kudasai.']] },
+        { sit: 'Bạn kể với bạn thân là dạo này mình đã thay đổi cách học tiếng Nhật:', a: 6, wrong: [['にほんごの べんきょうするかたを かえました。', 'nihongo no benkyou surukata o kaemashita.'], ['にほんごの べんきょうを しかたを かえました。', 'nihongo no benkyou o shikata o kaemashita.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148'],
   });
 })(window.SJ);
