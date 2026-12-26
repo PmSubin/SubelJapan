@@ -53,6 +53,7 @@
  *  - g148: Cách làm… 〜かた (động từ bỏ ます + かた, を đổi thành の, する → しかた, えきへの いきかた, どう やって)
  *  - g149: Việc… 〜のは・〜のが・〜のを (danh từ hoá động từ, のが すき・じょうず, のを わすれる, みる・きく chỉ dùng の, しゅみは 〜ことです)
  *  - g150: Mừng vì đã… / May mà… 〜て よかったです (〜なくて よかった, tính từ くて / で, 〜て よかったですね mừng cho người khác, ngược nghĩa với 〜ば よかった)
+ *  - g151: Phải… (cách nói hằng ngày) 〜ないと いけません (mềm hơn なければ なりません, 〜ないと だめです, thân mật 〜ないと。, khác 〜ては いけません = cấm)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -2190,10 +2191,53 @@ window.SJ = window.SJ || {};
         { sit: 'Cuối buổi tiệc chia tay, bạn cảm ơn mọi người và nói mình vui vì đã được gặp mọi người:', a: 4, wrong: [['みんなに あえて よかったでした。', 'minna ni aete yokatta deshita.'], ['みんなに あえれば よかったです。', 'minna ni aereba yokatta desu.']] },
       ],
     },
+    g151: {
+      title: 'Phải… (cách nói hằng ngày)', jp: '〜ないと いけません', icon: 'alarm',
+      goal: 'Nói "phải làm…" thật tự nhiên trong đời sống bằng thể ない + と いけません: もう かえらないと いけません (mình phải về rồi), まいにち くすりを のまないと いけません (ngày nào cũng phải uống thuốc), và nói gọn thân mật はやく ねないと。(phải ngủ thôi)',
+      pattern: { parts: [['Động từ thể ない', 'v'], ['と', 'p', 'to'], ['いけません', 'e', 'ikemasen']], mean: 'Phải … (không … thì không được)' },
+      points: [
+        '<b class="jp">thể ない + と いけません</b> = "phải…". Dịch từng chữ là "nếu không làm (<span class="jp">ない</span>) thì (<span class="jp">と</span>) không ổn (<span class="jp">いけません</span>)", hai lần "không" thành "phải". Nhớ chia thể ない cho đúng: <span class="jp">かえる → かえ<b>ら</b>ない</span>, <span class="jp">のむ → の<b>ま</b>ない</span>, <span class="jp">おきる → おきない</span>, <span class="jp">する → <b>しない</b></span>, <span class="jp">くる → <b>こない</b></span>.',
+        'Nghĩa giống <b class="jp">〜なければ なりません</b> (bài g74), nhưng <b class="jp">〜ないと いけません</b> nghe mềm và tự nhiên hơn, người Nhật dùng rất nhiều khi nói chuyện. <span class="jp">なければ なりません</span> cứng hơn, hay gặp trong quy định, văn viết. Nói <b class="jp">〜ないと だめです</b> cũng được: <span class="jp">そうじしないと だめです</span>.',
+        'Nói thân mật với bạn bè hoặc tự nhắc mình thì <b>bỏ hẳn いけません</b>, dừng ở <b class="jp">〜ないと</b>: <span class="jp">もう じゅうにじだ。はやく ねないと。</span> (12 giờ rồi, phải ngủ thôi). Hỏi "có phải… không?" thì thêm か: <span class="jp">また こないと いけませんか</span>. Trả lời không cần: <b class="jp">〜なくても いいですよ</b>.',
+        'Đừng nhầm với <b class="jp">〜ては いけません</b> = "<b>không được</b> làm": <span class="jp">たばこを すっ<b>ては</b> いけません</span> (không được hút thuốc). Còn <span class="jp">くつを ぬが<b>ないと</b> いけません</span> = <b>phải</b> cởi giày. Cùng đuôi いけません mà nghĩa ngược nhau, nên nghe kỹ chữ đứng trước: <b class="jp">ないと</b> = phải, <b class="jp">ては</b> = cấm.',
+      ],
+      tip: 'Mẹo nhớ: <b class="jp">ないと いけません</b> = "<b>không</b> làm thì <b>không</b> ổn" → hai cái "không" cộng lại thành <b>"phải"</b>. Giống như chiếc đồng hồ báo thức kêu reng reng: <span class="jp">おきないと！</span> (phải dậy thôi!).',
+      ex: [
+        { j: 'もう |かえらないと |いけません。', r: 'mou|kaeranai to|ikemasen.', v: 'Mình phải về rồi.', k: 'もう帰らないといけません。' },
+        { j: 'まいにち |くすりを |のまないと |いけません。', r: 'mainichi|kusuri o|nomanai to|ikemasen.', v: 'Ngày nào mình cũng phải uống thuốc.', k: '毎日薬を飲まないといけません。' },
+        { j: 'あした |しけんが あるから、|べんきょうしないと |いけません。', r: 'ashita|shiken ga aru kara,|benkyou shinai to|ikemasen.', v: 'Mai có bài kiểm tra nên mình phải học.', k: '明日試験があるから、勉強しないといけません。' },
+        { j: 'じゅうじまでに |えきに |いかないと |いけません。', r: 'juuji made ni|eki ni|ikanai to|ikemasen.', v: 'Mình phải đến ga trước 10 giờ.', k: '十時までに駅に行かないといけません。' },
+        { j: 'あさ |ろくじに |おきないと |いけません。', r: 'asa|rokuji ni|okinai to|ikemasen.', v: 'Sáng mình phải dậy lúc 6 giờ.', k: '朝六時に起きないといけません。' },
+        { j: 'らいしゅう |また |こないと |いけませんか。', r: 'raishuu|mata|konai to|ikemasen ka.', v: 'Tuần sau tôi có phải đến lại không ạ?', k: '来週また来ないといけませんか。' },
+        { j: 'いいえ、|こなくても |いいですよ。', r: 'iie,|konakute mo|ii desu yo.', v: 'Không, không cần đến cũng được ạ.', k: 'いいえ、来なくてもいいですよ。' },
+        { j: 'レポートを |きんようびまでに |ださないと |いけません。', r: "repooto o|kin'youbi made ni|dasanai to|ikemasen.", v: 'Mình phải nộp báo cáo trước thứ Sáu.', k: 'レポートを金曜日までに出さないといけません。' },
+        { j: 'へやを |そうじしないと |だめです。', r: 'heya o|souji shinai to|dame desu.', v: 'Phải dọn phòng thôi. (〜ないと だめです cũng là "phải")', k: '部屋を掃除しないとだめです。' },
+        { j: 'もう じゅうにじだ。|はやく ねないと。', r: 'mou juuniji da.|hayaku nenai to.', v: '12 giờ rồi. Phải ngủ sớm thôi. (thân mật, bỏ いけません)', k: 'もう十二時だ。早く寝ないと。' },
+        { j: 'でんしゃの なかでは |しずかに しないと |いけません。', r: 'densha no naka de wa|shizuka ni shinai to|ikemasen.', v: 'Trong tàu điện phải giữ yên lặng.', k: '電車の中では静かにしないといけません。' },
+        { j: 'ここで |くつを |ぬがないと |いけません。', r: 'koko de|kutsu o|nuganai to|ikemasen.', v: 'Ở đây phải cởi giày.', k: 'ここで靴を脱がないといけません。' },
+        { j: 'かいぎの まえに |しりょうを |よまないと |いけません。', r: 'kaigi no mae ni|shiryou o|yomanai to|ikemasen.', v: 'Trước cuộc họp mình phải đọc tài liệu.', k: '会議の前に資料を読まないといけません。' },
+        { j: 'ここで |たばこを |すっては |いけません。', r: 'koko de|tabako o|sutte wa|ikemasen.', v: 'Không được hút thuốc ở đây. (〜ては いけません = cấm, ngược với 〜ないと いけません = phải)', k: 'ここでたばこを吸ってはいけません。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['かえりないと', 'かえるないと'], why: '<span class="jp">かえる</span> (về nhà) chia thể ない là <b class="jp">かえらない</b> (giống <span class="jp">はいる → はいらない</span>), rồi thêm と: <b class="jp">かえらないと</b> いけません.' },
+        { ex: 1, tok: 2, wrong: ['のみないと', 'のむないと'], why: '<span class="jp">のむ</span> đuôi む → đổi sang hàng あ: <b class="jp">のまない</b> + と → <b class="jp">のまないと</b>.' },
+        { ex: 2, tok: 2, wrong: ['べんきょうするないと', 'べんきょうさないと'], why: '<span class="jp">する</span> chia thể ない là <b class="jp">しない</b>: <b class="jp">べんきょうしないと</b> いけません.' },
+        { ex: 5, tok: 2, wrong: ['きないと', 'くないと'], why: '<span class="jp">くる</span> là động từ bất quy tắc, thể ない là <b class="jp">こない</b>: <b class="jp">こないと</b> いけませんか.' },
+        { ex: 11, tok: 2, wrong: ['ぬいでは', 'ぬぎないと'], why: 'Phải cởi giày thì dùng <b class="jp">ぬがないと</b> (<span class="jp">ぬぐ → ぬがない</span>). <span class="jp">ぬいでは いけません</span> lại là "không được cởi", nghĩa ngược hẳn.' },
+      ],
+      talk: [
+        { sit: 'Bạn chơi ở nhà bạn đến tối muộn. Bạn xin phép về:', a: 0, wrong: [['もう かえらなくても いいです。', 'mou kaeranakute mo ii desu.'], ['もう かえっては いけません。', 'mou kaette wa ikemasen.']] },
+        { sit: 'Bác sĩ dặn bạn uống thuốc hằng ngày. Bạn kể lại với bạn cùng phòng:', a: 1, wrong: [['まいにち くすりを のみないと いけません。', 'mainichi kusuri o nominai to ikemasen.'], ['まいにち くすりを のんでは いけません。', 'mainichi kusuri o nonde wa ikemasen.']] },
+        { sit: 'Bạn bè rủ tối nay đi karaoke, nhưng mai bạn có bài kiểm tra. Bạn từ chối:', a: 2, wrong: [['あした しけんが あるから、べんきょうしなくても いいです。', 'ashita shiken ga aru kara, benkyou shinakute mo ii desu.'], ['あした しけんが あるから、べんきょうするないと いけません。', 'ashita shiken ga aru kara, benkyou surunai to ikemasen.']] },
+        { sit: 'Khám xong ở bệnh viện, bạn hỏi bác sĩ tuần sau có phải đến khám lại không:', a: 5, wrong: [['らいしゅう また きないと いけませんか。', 'raishuu mata kinai to ikemasen ka.'], ['らいしゅう また きては いけませんか。', 'raishuu mata kite wa ikemasen ka.']] },
+        { sit: 'Bạn người nước ngoài định đi giày bước lên chiếu tatami. Bạn nhắc nhẹ:', a: 11, wrong: [['ここで くつを ぬいでは いけません。', 'koko de kutsu o nuide wa ikemasen.'], ['ここで くつを ぬがなくても いいです。', 'koko de kutsu o nuganakute mo ii desu.']] },
+        { sit: 'Đã 12 giờ đêm mà bạn cùng phòng còn rủ chơi game tiếp. Bạn nói thân mật:', a: 9, wrong: [['もう じゅうにじだ。はやく ねなくても いい。', 'mou juuniji da. hayaku nenakute mo ii.'], ['もう じゅうにじだ。はやく ねるないと。', 'mou juuniji da. hayaku nerunai to.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです), phải… cách nói hằng ngày (〜ないと いけません)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151'],
   });
 })(window.SJ);
