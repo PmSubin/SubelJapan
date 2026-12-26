@@ -52,6 +52,7 @@
  *  - g147: Hễ… là… 〜と (kết quả tự nhiên, chỉ máy móc / chỉ đường, tính từ な / danh từ + だと, vế sau không nhờ vả → dùng たら)
  *  - g148: Cách làm… 〜かた (động từ bỏ ます + かた, を đổi thành の, する → しかた, えきへの いきかた, どう やって)
  *  - g149: Việc… 〜のは・〜のが・〜のを (danh từ hoá động từ, のが すき・じょうず, のを わすれる, みる・きく chỉ dùng の, しゅみは 〜ことです)
+ *  - g150: Mừng vì đã… / May mà… 〜て よかったです (〜なくて よかった, tính từ くて / で, 〜て よかったですね mừng cho người khác, ngược nghĩa với 〜ば よかった)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -2146,10 +2147,53 @@ window.SJ = window.SJ || {};
         { sit: 'Đi phỏng vấn làm thêm, người ta hỏi sở thích của bạn. Bạn trả lời là chụp ảnh:', a: 12, wrong: [['しゅみは しゃしんを とるのです。', 'shumi wa shashin o toru no desu.'], ['しゅみは しゃしんを とるです。', 'shumi wa shashin o toru desu.']] },
       ],
     },
+    g150: {
+      title: 'Mừng vì đã… / May mà…', jp: '〜て よかったです', icon: 'happy',
+      goal: 'Nói mình vui, nhẹ nhõm vì một chuyện đã xảy ra bằng thể て + よかったです: にほんに きて よかったです (mừng vì đã đến Nhật), かさを もって きて よかったです (may mà mang ô), và mừng cho người khác bằng 〜て よかったですね',
+      pattern: { parts: [['Động từ thể て / 〜なくて', 'v'], ['よかったです', 'e', 'yokatta desu']], mean: 'Mừng vì đã … / May mà (đã / không) …' },
+      points: [
+        '<b class="jp">thể て + よかったです</b> = "mừng vì đã…", "may mà…": chuyện <b>đã xảy ra</b> và kết quả tốt nên mình thấy vui, nhẹ nhõm. <span class="jp">にほんに き<b>て</b> よかったです</span> (mừng vì đã đến Nhật), <span class="jp">でんしゃに まにあっ<b>て</b> よかったです</span> (may mà kịp tàu).',
+        'May mà <b>không</b>…: thể ない bỏ い thêm <b class="jp">くて</b>: <span class="jp">おくれない → おくれな<b>くて</b> よかったです</span> (may mà không trễ), <span class="jp">けがを しな<b>くて</b> よかったです</span> (may mà không bị thương). Tính từ cũng dùng được: <span class="jp">てんきが よ<b>くて</b> よかったです</span> (いい → よくて), <span class="jp">しずか<b>で</b> よかったです</span>.',
+        'Mừng cho <b>người khác</b> thì thêm <b class="jp">ね</b>: <span class="jp">さいふが みつかって よかったですね</span> (tìm được ví rồi, mừng cho bạn nhé). Nói thân mật bỏ です: <span class="jp">きて くれて よかった！</span> (may quá bạn đến rồi!). Muốn nhấn mạnh thì thêm <span class="jp">ほんとうに</span>.',
+        'Đừng nhầm với <b class="jp">〜ば よかったです</b> (bài g126) = "giá mà đã…" là <b>tiếc nuối</b> vì đã <b>không</b> làm: <span class="jp">かさを もって くれ<b>ば</b> よかったです</span> (giá mà mang ô, tức là đã không mang). Còn <span class="jp">もって き<b>て</b> よかったです</span> là đã mang và thấy may. Luôn nói <b class="jp">よかったです</b>, không nói <span class="jp">いいでした</span> hay <span class="jp">よかったでした</span>.',
+      ],
+      tip: 'Mẹo nhớ: <b class="jp">て</b> là chuyện <b>đã làm rồi</b> → vui ("may mà"); <b class="jp">ば</b> là chuyện <b>chưa làm</b> → tiếc ("giá mà"). Cùng đuôi よかったです mà nghĩa ngược nhau, nên nghe kỹ chữ đứng ngay trước よかった nhé.',
+      ex: [
+        { j: 'にほんに |きて |よかったです。', r: 'nihon ni|kite|yokatta desu.', v: 'Mình mừng vì đã đến Nhật.', k: '日本に来てよかったです。' },
+        { j: 'にほんごを |べんきょうして |よかったです。', r: 'nihongo o|benkyou shite|yokatta desu.', v: 'Mình mừng vì đã học tiếng Nhật.', k: '日本語を勉強してよかったです。' },
+        { j: 'かさを |もって きて |よかったです。', r: 'kasa o|motte kite|yokatta desu.', v: 'May mà mình mang ô theo.', k: '傘を持ってきてよかったです。' },
+        { j: 'でんしゃに |まにあって |よかったです。', r: 'densha ni|maniatte|yokatta desu.', v: 'May mà kịp tàu.', k: '電車に間に合ってよかったです。' },
+        { j: 'みんなに |あえて |よかったです。', r: 'minna ni|aete|yokatta desu.', v: 'Mình vui vì đã được gặp mọi người.', k: 'みんなに会えてよかったです。' },
+        { j: 'じゅぎょうに |おくれなくて |よかったです。', r: 'jugyou ni|okurenakute|yokatta desu.', v: 'May mà không bị trễ giờ học.', k: '授業に遅れなくてよかったです。' },
+        { j: 'けがを |しなくて |よかったです。', r: 'kega o|shinakute|yokatta desu.', v: 'May mà không bị thương.', k: '怪我をしなくてよかったです。' },
+        { j: 'さいふが |みつかって |よかったですね。', r: 'saifu ga|mitsukatte|yokatta desu ne.', v: 'Tìm được ví rồi, mừng cho bạn nhé.', k: '財布が見つかってよかったですね。' },
+        { j: 'てんきが |よくて |よかったです。', r: 'tenki ga|yokute|yokatta desu.', v: 'May mà trời đẹp.', k: '天気が良くてよかったです。' },
+        { j: 'ホテルが |しずかで |よかったです。', r: 'hoteru ga|shizuka de|yokatta desu.', v: 'May mà khách sạn yên tĩnh.', k: 'ホテルが静かでよかったです。' },
+        { j: 'この ほんを |よんで |よかったです。', r: 'kono hon o|yonde|yokatta desu.', v: 'Mình mừng vì đã đọc cuốn sách này.', k: 'この本を読んでよかったです。' },
+        { j: 'ここに |すんで |ほんとうに |よかったです。', r: 'koko ni|sunde|hontou ni|yokatta desu.', v: 'Sống ở đây thật sự là quá tốt.', k: 'ここに住んで本当によかったです。' },
+        { j: 'きて くれて |よかった！', r: 'kite kurete|yokatta!', v: 'May quá, bạn đến rồi! (thân mật)', k: '来てくれてよかった！' },
+        { j: 'もっと |はやく |くれば |よかったです。', r: 'motto|hayaku|kureba|yokatta desu.', v: 'Giá mà mình đến sớm hơn. (〜ば よかった = tiếc nuối, ngược nghĩa với 〜て よかった)', k: 'もっと早く来ればよかったです。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['きた', 'くれば'], why: 'Mừng vì đã đến thì dùng thể て: <span class="jp">くる → </span><b class="jp">きて</b> よかったです. <span class="jp">くれば よかった</span> lại là tiếc vì đã không đến.' },
+        { ex: 3, tok: 1, wrong: ['まにあいて', 'まにあえば'], why: '<span class="jp">まにあう</span> đuôi う → <b class="jp">まにあって</b>. Kịp rồi nên vui, dùng て chứ không dùng ば.' },
+        { ex: 6, tok: 1, wrong: ['しないくて', 'しませんで'], why: 'May mà <b>không</b>…: thể ない bỏ い thêm くて → <b class="jp">しなくて</b> よかったです.' },
+        { ex: 8, tok: 1, wrong: ['いくて', 'いいで'], why: 'Tính từ <span class="jp">いい</span> đặc biệt: <span class="jp">いい → </span><b class="jp">よくて</b>.' },
+        { ex: 9, tok: 1, wrong: ['しずかくて', 'しずかなで'], why: 'Tính từ な nối bằng <b class="jp">で</b>: <b class="jp">しずかで</b> よかったです.' },
+      ],
+      talk: [
+        { sit: 'Bạn người Nhật hỏi bạn sống ở Nhật thấy thế nào. Bạn nói mình rất mừng vì đã sang Nhật:', a: 0, wrong: [['にほんに くれば よかったです。', 'nihon ni kureba yokatta desu.'], ['にほんに きた よかったです。', 'nihon ni kita yokatta desu.']] },
+        { sit: 'Vừa ra khỏi ga thì trời đổ mưa to. Bạn mở ô và nói với bạn đi cùng:', a: 2, wrong: [['かさを もって くれば よかったです。', 'kasa o motte kureba yokatta desu.'], ['かさを もって きた よかったです。', 'kasa o motte kita yokatta desu.']] },
+        { sit: 'Bạn chạy hộc tốc ra ga và nhảy lên tàu đúng lúc cửa đóng. Bạn thở phào:', a: 3, wrong: [['でんしゃに まにあいて よかったです。', 'densha ni maniaite yokatta desu.'], ['でんしゃに まにあえば よかったです。', 'densha ni maniaeba yokatta desu.']] },
+        { sit: 'Bạn bị ngã xe đạp nhưng không sao cả. Bạn kể với mẹ:', a: 6, wrong: [['けがを しないくて よかったです。', 'kega o shinaikute yokatta desu.'], ['けがを しませんで よかったです。', 'kega o shimasen de yokatta desu.']] },
+        { sit: 'Bạn cùng lớp làm rơi ví, sáng nay đồn cảnh sát gọi báo đã tìm thấy. Bạn mừng cho bạn ấy:', a: 7, wrong: [['さいふが みつかれば よかったですね。', 'saifu ga mitsukareba yokatta desu ne.'], ['さいふが みつかって いいでしたね。', 'saifu ga mitsukatte ii deshita ne.']] },
+        { sit: 'Cuối buổi tiệc chia tay, bạn cảm ơn mọi người và nói mình vui vì đã được gặp mọi người:', a: 4, wrong: [['みんなに あえて よかったでした。', 'minna ni aete yokatta deshita.'], ['みんなに あえれば よかったです。', 'minna ni aereba yokatta desu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150'],
   });
 })(window.SJ);
