@@ -56,6 +56,7 @@
  *  - g151: Phải… (cách nói hằng ngày) 〜ないと いけません (mềm hơn なければ なりません, 〜ないと だめです, thân mật 〜ないと。, khác 〜ては いけません = cấm)
  *  - g152: Thì có… nhưng… 〜ことは 〜が (lặp lại cùng từ, tính từ い / な, thân mật けど, trả lời khiêm tốn, khác 〜た ことが あります)
  *  - g153: Vì… nên… 〜ので (thể thường + ので, danh từ / tính từ な + なので, xin phép / bỏ lửng từ chối khéo, 〜ですので, lý do cuối câu dùng からです)
+ *  - g154: Trong lúc còn… 〜うちに (tính từ い / な + な / danh từ + の / 〜て いる, thể ない + うちに = kẻo…, 〜て いる うちに = lúc nào không hay, khác 〜まえに)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -2319,10 +2320,52 @@ window.SJ = window.SJ || {};
         { sit: 'Thầy hỏi どうして きのう やすんだんですか. Bạn trả lời là vì bị sốt:', a: 12, wrong: [['ねつが あったのでです。', 'netsu ga atta node desu.'], ['ねつが あったのにです。', 'netsu ga atta noni desu.']] },
       ],
     },
+    g154: {
+      title: 'Trong lúc còn… / Nhân lúc…', jp: '〜うちに', icon: 'ramen',
+      goal: 'Tranh thủ làm việc gì đó khi tình trạng còn kéo dài bằng 〜うちに: あつい うちに たべて ください (ăn khi còn nóng nhé), わすれない うちに メモします (ghi lại kẻo quên), và kể chuyện "đang… thì lúc nào không hay": テレビを みて いる うちに ねて しまいました',
+      pattern: { parts: [['Tình trạng đang kéo dài', 'v'], ['うちに', 'p', 'uchi ni'], ['việc nên tranh thủ làm', 'e']], mean: 'Trong lúc còn … thì (tranh thủ) …' },
+      points: [
+        '<b class="jp">〜うちに</b> = "trong lúc còn…, nhân lúc…". Vế trước là một <b>tình trạng đang kéo dài nhưng rồi sẽ hết</b> (còn nóng, còn trẻ, còn sáng…), vế sau là việc mình <b>tranh thủ làm</b> trước khi tình trạng đó mất đi: <span class="jp">あつい <b>うちに</b> たべて ください</span> = ăn khi còn nóng nhé (nguội thì mất ngon).',
+        'Cách ghép giống khi đứng trước danh từ: <b>tính từ い</b> ghép thẳng <span class="jp">わかい うちに</span>, <span class="jp">あかるい うちに</span>; <b>tính từ な</b> giữ <b class="jp">な</b>: <span class="jp">げんき<b>な</b> うちに</span>; <b>danh từ</b> thêm <b class="jp">の</b>: <span class="jp">がくせい<b>の</b> うちに</span>; động từ dùng thể <b class="jp">〜て いる</b>: <span class="jp">こどもが ねて いる うちに</span>.',
+        '<b>Thể ない + うちに</b> = "trước khi (điều không mong muốn) xảy ra", tranh thủ kẻo muộn: <span class="jp">わすれ<b>ない</b> うちに メモします</span> (ghi lại kẻo quên), <span class="jp">あめが ふら<b>ない</b> うちに かえりましょう</span> (về thôi kẻo mưa). Lời mời rất hay nghe ở Nhật: <span class="jp">さめない うちに どうぞ</span> = mời dùng kẻo nguội.',
+        '<b class="jp">〜て いる うちに、〜</b> còn dùng để kể <b>"đang làm A thì lúc nào không hay B đã xảy ra"</b>: <span class="jp">テレビを みて いる うちに ねて しまいました</span> (đang xem tivi thì ngủ quên mất). Khác với <b class="jp">〜まえに</b> (bài g62) chỉ nói "trước một mốc thời gian": <span class="jp">ねる まえに はを みがきます</span> không có cảm giác "tranh thủ" như うちに.',
+      ],
+      tip: 'Mẹo nhớ: bát ramen nóng hổi đang bốc khói, người Nhật sẽ nói <b class="jp">さめない うちに どうぞ！</b> (mời ăn kẻo nguội!). Cứ thấy việc gì "để lâu là mất" thì nghĩ đến <b class="jp">うちに</b>: còn nóng, còn trẻ, còn sáng, còn nhớ… thì làm ngay!',
+      ex: [
+        { j: 'ラーメンが |あつい うちに |たべて ください。', r: 'raamen ga|atsui uchi ni|tabete kudasai.', v: 'Bạn ăn mì ramen khi còn nóng nhé.', k: 'ラーメンが熱いうちに食べてください。' },
+        { j: 'わかい うちに |いろいろな くにへ |いきたいです。', r: 'wakai uchi ni|iroiro na kuni e|ikitai desu.', v: 'Mình muốn đi nhiều nước khi còn trẻ.', k: '若いうちにいろいろな国へ行きたいです。' },
+        { j: 'がくせいの うちに |うんてんめんきょを |とりたいです。', r: 'gakusei no uchi ni|unten menkyo o|toritai desu.', v: 'Mình muốn lấy bằng lái xe khi còn là sinh viên.', k: '学生のうちに運転免許を取りたいです。' },
+        { j: 'げんきな うちに |ふじさんに |のぼりたいです。', r: 'genki na uchi ni|fujisan ni|noboritai desu.', v: 'Mình muốn leo núi Phú Sĩ khi còn khoẻ.', k: '元気なうちに富士山に登りたいです。' },
+        { j: 'あかるい うちに |いえに |かえりましょう。', r: 'akarui uchi ni|ie ni|kaerimashou.', v: 'Mình về nhà khi trời còn sáng thôi.', k: '明るいうちに家に帰りましょう。' },
+        { j: 'わすれない うちに |メモして おきます。', r: 'wasurenai uchi ni|memo shite okimasu.', v: 'Mình ghi lại sẵn kẻo quên.', k: '忘れないうちにメモしておきます。' },
+        { j: 'あめが ふらない うちに |かえりましょう。', r: 'ame ga furanai uchi ni|kaerimashou.', v: 'Mình về thôi kẻo trời mưa.', k: '雨が降らないうちに帰りましょう。' },
+        { j: 'テレビを みて いる うちに |ねて しまいました。', r: 'terebi o mite iru uchi ni|nete shimaimashita.', v: 'Đang xem tivi thì mình ngủ quên lúc nào không hay.', k: 'テレビを見ているうちに寝てしまいました。' },
+        { j: 'にほんに すんで いる うちに |なっとうが |すきに なりました。', r: 'nihon ni sunde iru uchi ni|nattou ga|suki ni narimashita.', v: 'Sống ở Nhật một thời gian, mình đã thích món natto lúc nào không hay.', k: '日本に住んでいるうちに納豆が好きになりました。' },
+        { j: 'こどもが ねて いる うちに |せんたくを します。', r: 'kodomo ga nete iru uchi ni|sentaku o shimasu.', v: 'Nhân lúc con đang ngủ, mình giặt đồ.', k: '子供が寝ているうちに洗濯をします。' },
+        { j: 'はなして いる うちに |なかよく なりました。', r: 'hanashite iru uchi ni|nakayoku narimashita.', v: 'Nói chuyện một lúc thì hai đứa đã thân nhau lúc nào không hay.', k: '話しているうちに仲良くなりました。' },
+        { j: 'ねる まえに |はを |みがきます。', r: 'neru mae ni|ha o|migakimasu.', v: 'Mình đánh răng trước khi ngủ. (〜まえに chỉ nói trước một mốc, không có ý "tranh thủ")', k: '寝る前に歯を磨きます。' },
+        { j: 'さめない うちに |どうぞ。', r: 'samenai uchi ni|douzo.', v: 'Mời bạn dùng kẻo nguội. (lời mời rất hay nghe khi dọn đồ ăn)', k: '冷めないうちにどうぞ。' },
+      ],
+      fill: [
+        { ex: 0, tok: 1, wrong: ['あついな うちに', 'あつくて うちに'], why: 'Tính từ い ghép thẳng với うちに, không thêm な: <b class="jp">あつい うちに</b>.' },
+        { ex: 2, tok: 0, wrong: ['がくせい うちに', 'がくせいな うちに'], why: 'Danh từ phải thêm <b class="jp">の</b> trước うちに: <b class="jp">がくせいの うちに</b>.' },
+        { ex: 3, tok: 0, wrong: ['げんき うちに', 'げんきの うちに'], why: 'げんき là tính từ な nên giữ <b class="jp">な</b>: <b class="jp">げんきな うちに</b>.' },
+        { ex: 5, tok: 0, wrong: ['わすれた うちに', 'わすれて うちに'], why: 'Muốn nói "kẻo quên" thì dùng thể ない + うちに: <b class="jp">わすれない うちに</b> (trước khi kịp quên). うちに không đi với thể た hay thể て trơn.' },
+        { ex: 7, tok: 0, wrong: ['テレビを みた うちに', 'テレビを みる うちに'], why: '"Đang làm thì lúc nào không hay…" dùng <b class="jp">〜て いる うちに</b>: <b class="jp">みて いる うちに</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn vừa nấu xong món súp nóng hổi cho bạn Nhật đến chơi. Bạn mời:', a: 12, wrong: [['さめた うちに どうぞ。', 'sameta uchi ni douzo.'], ['さめて うちに どうぞ。', 'samete uchi ni douzo.']] },
+        { sit: 'Thầy vừa dặn một điều quan trọng. Bạn muốn ghi lại ngay kẻo quên:', a: 5, wrong: [['わすれた うちに メモして おきます。', 'wasureta uchi ni memo shite okimasu.'], ['わすれて うちに メモして おきます。', 'wasurete uchi ni memo shite okimasu.']] },
+        { sit: 'Trời bắt đầu kéo mây đen. Bạn rủ bạn đi chơi cùng về sớm kẻo mưa:', a: 6, wrong: [['あめが ふった うちに かえりましょう。', 'ame ga futta uchi ni kaerimashou.'], ['あめが ふって うちに かえりましょう。', 'ame ga futte uchi ni kaerimashou.']] },
+        { sit: 'Bạn kể tối qua định xem hết bộ phim mà ngủ quên lúc nào không biết:', a: 7, wrong: [['テレビを みた うちに ねて しまいました。', 'terebi o mita uchi ni nete shimaimashita.'], ['テレビを みる うちに ねて しまいました。', 'terebi o miru uchi ni nete shimaimashita.']] },
+        { sit: 'Bạn là sinh viên năm cuối. Bạn kể muốn lấy bằng lái trước khi ra trường:', a: 2, wrong: [['がくせい うちに うんてんめんきょを とりたいです。', 'gakusei uchi ni unten menkyo o toritai desu.'], ['がくせいな うちに うんてんめんきょを とりたいです。', 'gakusei na uchi ni unten menkyo o toritai desu.']] },
+        { sit: 'Đi leo núi buổi chiều, mặt trời sắp lặn. Bạn rủ cả nhóm về khi trời còn sáng:', a: 4, wrong: [['あかるいな うちに いえに かえりましょう。', 'akarui na uchi ni ie ni kaerimashou.'], ['あかるく うちに いえに かえりましょう。', 'akaruku uchi ni ie ni kaerimashou.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです), phải… cách nói hằng ngày (〜ないと いけません), thì có… nhưng… (〜ことは 〜が), vì… nên… lịch sự (〜ので)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151', 'g152', 'g153'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです), phải… cách nói hằng ngày (〜ないと いけません), thì có… nhưng… (〜ことは 〜が), vì… nên… lịch sự (〜ので), trong lúc còn… / nhân lúc… (〜うちに)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151', 'g152', 'g153', 'g154'],
   });
 })(window.SJ);
