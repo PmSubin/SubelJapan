@@ -55,6 +55,7 @@
  *  - g150: Mừng vì đã… / May mà… 〜て よかったです (〜なくて よかった, tính từ くて / で, 〜て よかったですね mừng cho người khác, ngược nghĩa với 〜ば よかった)
  *  - g151: Phải… (cách nói hằng ngày) 〜ないと いけません (mềm hơn なければ なりません, 〜ないと だめです, thân mật 〜ないと。, khác 〜ては いけません = cấm)
  *  - g152: Thì có… nhưng… 〜ことは 〜が (lặp lại cùng từ, tính từ い / な, thân mật けど, trả lời khiêm tốn, khác 〜た ことが あります)
+ *  - g153: Vì… nên… 〜ので (thể thường + ので, danh từ / tính từ な + なので, xin phép / bỏ lửng từ chối khéo, 〜ですので, lý do cuối câu dùng からです)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -2276,10 +2277,52 @@ window.SJ = window.SJ || {};
         { sit: 'Người ta hỏi bạn có bằng lái xe không. Bạn có nhưng gần như không bao giờ lái:', a: 10, wrong: [['うんてんめんきょは ある ことが ありますが、ほとんど うんてんしません。', 'unten menkyo wa aru koto ga arimasu ga, hotondo unten shimasen.'], ['うんてんめんきょは ない ことは ありますが、ほとんど うんてんしません。', 'unten menkyo wa nai koto wa arimasu ga, hotondo unten shimasen.']] },
       ],
     },
+    g153: {
+      title: 'Vì… nên… (lịch sự, mềm mỏng)', jp: '〜ので', icon: 'rain',
+      goal: 'Nói lý do một cách lịch sự, mềm mỏng bằng 〜ので: でんしゃが おくれたので、ちこくしました (vì tàu trễ nên tôi đến muộn), あしたは やすみなので… (vì mai được nghỉ nên…), xin phép và xin lỗi khéo léo, và biết khi nào phải dùng から',
+      pattern: { parts: [['Lý do (thể thường)', 'v'], ['ので', 'p', 'node'], ['kết quả', 'e']], mean: 'Vì … nên …' },
+      points: [
+        '<b class="jp">Thể thường + ので</b> = "vì… nên…", giống <span class="jp">から</span> (bài "Vì sao?") nhưng nghe <b>mềm và lịch sự hơn</b>. Động từ và tính từ い ghép thẳng: <span class="jp">あめが ふって いる<b>ので</b></span>, <span class="jp">あつい<b>ので</b></span>, quá khứ <span class="jp">おくれた<b>ので</b></span>.',
+        'Danh từ và tính từ な phải thêm <b class="jp">な</b>: <span class="jp">やすみ<b>なので</b></span>, <span class="jp">しずか<b>なので</b></span>. <b>Không nói だので</b>. Nói quá khứ thì dùng <span class="jp">だった</span>: <span class="jp">あめ<b>だったので</b></span> (vì hôm qua mưa).',
+        'Dùng <b class="jp">ので</b> khi <b>giải thích, xin lỗi, xin phép, nhờ vả</b>: <span class="jp">ようじが ある<b>ので</b>、さきに かえっても いいですか</span>. Người Nhật hay <b>bỏ lửng</b> sau ので để từ chối khéo: <span class="jp">すみません、あしたは しごとが ある<b>ので</b>…</span> (người nghe tự hiểu là "không đi được"). Ở cửa hàng, nhà ga còn nghe kiểu rất lịch sự <b class="jp">〜ですので</b>・<b class="jp">〜ますので</b>: <span class="jp">あぶないですので</span>.',
+        'Khi nào dùng <b class="jp">から</b>? Trả lời câu hỏi <span class="jp">どうして</span> bằng cách đặt lý do ở <b>cuối câu</b> thì chỉ dùng <b class="jp">〜からです</b>: <span class="jp">ねつが あった<b>からです</b></span> (<b>không nói のでです</b>). Nêu ý kiến mạnh, ra lệnh với bạn bè cũng hay dùng から. Còn nói với thầy cô, sếp, khách thì chọn ので cho dễ nghe.',
+      ],
+      tip: 'Mẹo nhớ: <b class="jp">ので</b> là chiếc ô che mưa cho câu nói: cùng là lý do nhưng nghe "mềm", không làm ai bị ướt. Nhớ câu "ruột" khi đến muộn: <b class="jp">でんしゃが おくれたので、ちこくしました。すみません。</b> Và luôn nhớ: danh từ / tính từ な + <b class="jp">なので</b>, không bao giờ <span class="jp">だので</span>.',
+      ex: [
+        { j: 'あめが |ふって いるので、|でかけません。', r: 'ame ga|futte iru node,|dekakemasen.', v: 'Vì trời đang mưa nên mình không ra ngoài.', k: '雨が降っているので、出かけません。' },
+        { j: 'きょうは |あついので、|まどを |あけましょう。', r: 'kyou wa|atsui node,|mado o|akemashou.', v: 'Hôm nay nóng nên mình mở cửa sổ nhé.', k: '今日は暑いので、窓を開けましょう。' },
+        { j: 'でんしゃが |おくれたので、|ちこくしました。', r: 'densha ga|okureta node,|chikoku shimashita.', v: 'Vì tàu điện bị trễ nên tôi đã đến muộn.', k: '電車が遅れたので、遅刻しました。' },
+        { j: 'あしたは |やすみなので、|ゆっくり |ねます。', r: 'ashita wa|yasumi na node,|yukkuri|nemasu.', v: 'Mai được nghỉ nên mình sẽ ngủ thật thoải mái.', k: '明日は休みなので、ゆっくり寝ます。' },
+        { j: 'この こうえんは |しずかなので、|よく |さんぽします。', r: 'kono kouen wa|shizuka na node,|yoku|sanpo shimasu.', v: 'Công viên này yên tĩnh nên mình hay đi dạo.', k: 'この公園は静かなので、よく散歩します。' },
+        { j: 'ちょっと |ようじが あるので、|さきに |かえっても いいですか。', r: 'chotto|youji ga aru node,|saki ni|kaette mo ii desu ka.', v: 'Tôi có chút việc bận, tôi về trước có được không ạ?', k: 'ちょっと用事があるので、先に帰ってもいいですか。' },
+        { j: 'かぜを ひいたので、|きょうは |やすませて ください。', r: 'kaze o hiita node,|kyou wa|yasumasete kudasai.', v: 'Tôi bị cảm nên xin cho tôi nghỉ hôm nay ạ.', k: '風邪をひいたので、今日は休ませてください。' },
+        { j: 'きのうは |あめだったので、|いえに いました。', r: 'kinou wa|ame datta node,|ie ni imashita.', v: 'Hôm qua trời mưa nên mình ở nhà.', k: '昨日は雨だったので、家にいました。' },
+        { j: 'にほんごが |まだ へたなので、|ゆっくり |はなして ください。', r: 'nihongo ga|mada heta na node,|yukkuri|hanashite kudasai.', v: 'Tiếng Nhật của tôi còn kém, xin hãy nói chậm giúp tôi.', k: '日本語がまだ下手なので、ゆっくり話してください。' },
+        { j: 'すみません、|あしたは |しごとが あるので…。', r: 'sumimasen,|ashita wa|shigoto ga aru node...', v: 'Xin lỗi, mai mình phải đi làm nên… (bỏ lửng = từ chối khéo)', k: 'すみません、明日は仕事があるので…。' },
+        { j: 'あぶないですので、|はいらないで ください。', r: 'abunai desu node,|hairanaide kudasai.', v: 'Vì nguy hiểm nên xin đừng vào. (〜ですので rất lịch sự, hay thấy ở biển báo, thông báo)', k: '危ないですので、入らないでください。' },
+        { j: 'どうして |きのう |やすんだんですか。', r: 'doushite|kinou|yasunda n desu ka.', v: 'Sao hôm qua bạn nghỉ vậy?', k: 'どうして昨日休んだんですか。' },
+        { j: 'ねつが |あったからです。', r: 'netsu ga|atta kara desu.', v: 'Vì mình bị sốt. (lý do ở cuối câu dùng からです, không nói のでです)', k: '熱があったからです。' },
+      ],
+      fill: [
+        { ex: 3, tok: 1, wrong: ['やすみだので、', 'やすみので、'], why: 'Danh từ đứng trước ので phải thêm <b class="jp">な</b>: <b class="jp">やすみなので</b>. Không nói だので, cũng không ghép thẳng やすみので.' },
+        { ex: 4, tok: 1, wrong: ['しずかだので、', 'しずかので、'], why: 'Tính từ な giữ <b class="jp">な</b> trước ので: <b class="jp">しずかなので</b>.' },
+        { ex: 2, tok: 1, wrong: ['おくれたなので、', 'おくれてので、'], why: 'Động từ ghép thẳng với ので, không thêm な: <b class="jp">おくれたので</b>. Thể て không đi với ので.' },
+        { ex: 7, tok: 1, wrong: ['あめだったなので、', 'あめのだったので、'], why: 'Danh từ ở quá khứ: <b class="jp">あめだった</b> + ので → <b class="jp">あめだったので</b>. Đã có だった thì không thêm な nữa.' },
+        { ex: 12, tok: 1, wrong: ['あったのでです。', 'あったのでした。'], why: 'Trả lời "vì sao" bằng lý do ở cuối câu thì chỉ dùng <b class="jp">からです</b>: <b class="jp">あったからです</b>. Không nói のでです.' },
+      ],
+      talk: [
+        { sit: 'Ở chỗ làm thêm, bạn có việc bận và muốn xin quản lý cho về trước:', a: 5, wrong: [['ちょっと ようじが あるだので、さきに かえっても いいですか。', 'chotto youji ga aru da node, saki ni kaette mo ii desu ka.'], ['ちょっと ようじが あるのに、さきに かえっても いいですか。', 'chotto youji ga aru noni, saki ni kaette mo ii desu ka.']] },
+        { sit: 'Sáng nay bạn bị cảm. Bạn gọi điện cho quản lý xin nghỉ:', a: 6, wrong: [['かぜを ひいたのに、きょうは やすませて ください。', 'kaze o hiita noni, kyou wa yasumasete kudasai.'], ['かぜを ひいてので、きょうは やすませて ください。', 'kaze o hiite node, kyou wa yasumasete kudasai.']] },
+        { sit: 'Bạn vào lớp muộn. Bạn giải thích lịch sự với thầy giáo là do tàu trễ:', a: 2, wrong: [['でんしゃが おくれたなので、ちこくしました。', 'densha ga okureta na node, chikoku shimashita.'], ['でんしゃが おくれたのに、ちこくしました。', 'densha ga okureta noni, chikoku shimashita.']] },
+        { sit: 'Người Nhật nói nhanh quá, bạn nhờ họ nói chậm lại vì tiếng Nhật của mình còn kém:', a: 8, wrong: [['にほんごが まだ へただので、ゆっくり はなして ください。', 'nihongo ga mada heta da node, yukkuri hanashite kudasai.'], ['にほんごが まだ じょうずなので、ゆっくり はなして ください。', 'nihongo ga mada jouzu na node, yukkuri hanashite kudasai.']] },
+        { sit: 'Bạn Nhật rủ mai đi chơi, nhưng bạn phải đi làm. Bạn từ chối khéo:', a: 9, wrong: [['すみません、あしたは しごとが あるのに…。', 'sumimasen, ashita wa shigoto ga aru noni...'], ['すみません、あしたは しごとが あるなので…。', 'sumimasen, ashita wa shigoto ga aru na node...']] },
+        { sit: 'Thầy hỏi どうして きのう やすんだんですか. Bạn trả lời là vì bị sốt:', a: 12, wrong: [['ねつが あったのでです。', 'netsu ga atta node desu.'], ['ねつが あったのにです。', 'netsu ga atta noni desu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです), phải… cách nói hằng ngày (〜ないと いけません), thì có… nhưng… (〜ことは 〜が)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151', 'g152'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです), phải… cách nói hằng ngày (〜ないと いけません), thì có… nhưng… (〜ことは 〜が), vì… nên… lịch sự (〜ので)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151', 'g152', 'g153'],
   });
 })(window.SJ);
