@@ -59,6 +59,7 @@
  *  - g154: Trong lúc còn… 〜うちに (tính từ い / な + な / danh từ + の / 〜て いる, thể ない + うちに = kẻo…, 〜て いる うちに = lúc nào không hay, khác 〜まえに)
  *  - g155: Suốt lúc… / Trong lúc… 〜あいだ・〜あいだに (あいだ + ずっと = suốt cả khoảng, あいだに = một việc xảy ra, N の / 〜て いる, しらない あいだに, khác あいだ vị trí g80 và うちに g154)
  *  - g156: Trường hợp… thì… 〜ばあいは (N の / động từ thể từ điển・ない・た / tính từ い ghép thẳng / tính từ な + な, lời dặn & quy định, việc giả định khác とき, N の ばあいは = còn với…)
+ *  - g157: Chỉ… thôi 〜しか 〜ません (しか + phủ định, が・を biến mất, に・まで giữ lại trước しか, quá khứ 〜ませんでした, phân biệt với だけ)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -2443,10 +2444,50 @@ window.SJ = window.SJ || {};
         { sit: 'Nhân viên khách sạn dẫn bạn lên phòng và nói khi cần gì thì cứ gọi:', a: 6, wrong: [['ひつよう ばあいは、いつでも よんで ください。', 'hitsuyou baai wa, itsudemo yonde kudasai.'], ['ひつようだ ばあいは、いつでも よんで ください。', 'hitsuyou da baai wa, itsudemo yonde kudasai.']] },
       ],
     },
+    g157: {
+      title: 'Chỉ… thôi', jp: '〜しか 〜ません', icon: 'cake',
+      goal: 'Nói "chỉ… thôi" với cảm giác "ít quá, không hơn" bằng 〜しか + động từ thể phủ định: さいふに ごひゃくえんしか ありません (trong ví chỉ có 500 yên thôi), あさは コーヒーしか のみません (buổi sáng mình chỉ uống cà phê), và phân biệt với 〜だけ',
+      pattern: { parts: [['Danh từ / số lượng', 'v'], ['しか', 'p', 'shika'], ['động từ thể phủ định 〜ません', 'e']], mean: 'Chỉ … thôi (không hơn)' },
+      points: [
+        '<b class="jp">〜しか</b> + động từ <b>thể phủ định</b> = "<b>chỉ</b>… thôi". Câu tiếng Nhật nghe như phủ định nhưng nghĩa là "chỉ có": <span class="jp">さいふに ごひゃくえん<b>しか</b> あり<b>ません</b></span> = trong ví chỉ có 500 yên thôi (ý là: ít quá!).',
+        '<b class="jp">しか</b> đứng ngay sau danh từ hoặc số lượng. Trợ từ <b class="jp">が</b> và <b class="jp">を</b> <b>biến mất</b>: <span class="jp">コーヒーを のみます → コーヒー<b>しか</b> のみません</span>. Các trợ từ khác như <b class="jp">に・で・から・まで</b> thì <b>giữ lại</b> và đứng trước しか: <span class="jp">あなた<b>にしか</b></span>, <span class="jp">えき<b>までしか</b></span>.',
+        'しか <b>luôn đi với phủ định</b>: không nói <span class="jp">ごひゃくえんしか あります</span>. Kể chuyện đã qua thì dùng <b class="jp">〜ませんでした</b>: <span class="jp">ひとつしか かいませんでした</span> (mình chỉ mua có một cái).',
+        'So với <b class="jp">〜だけ</b> (g99): だけ đi với câu <b>khẳng định</b>, giọng trung tính: <span class="jp">ケーキが ひとつ<b>だけ</b> のこって います</span> (còn đúng một cái). <b class="jp">しか〜ません</b> nhấn mạnh "<b>ít quá</b>, tiếc ghê": <span class="jp">ケーキが ひとつ<b>しか</b> のこって いません</span> (chỉ còn có một cái thôi à). Đừng ghép だけ với phủ định để nói ý này.',
+      ],
+      tip: 'Mẹo nhớ: しか nghe như "<b>xíu cá</b>" — chỉ có <b>xíu cá</b> thôi, <b>không</b> có gì thêm, nên câu luôn kết thúc bằng "<b>không</b>" (〜ません). Câu "ruột": <b class="jp">さいふに ごひゃくえんしか ありません。</b>',
+      ex: [
+        { j: 'さいふに |ごひゃくえんしか |ありません。', r: 'saifu ni|gohyaku en shika|arimasen.', v: 'Trong ví mình chỉ có 500 yên thôi.', k: '財布に五百円しかありません。' },
+        { j: 'あさは |コーヒーしか |のみません。', r: 'asa wa|koohii shika|nomimasen.', v: 'Buổi sáng mình chỉ uống cà phê thôi.', k: '朝はコーヒーしか飲みません。' },
+        { j: 'きょうしつに |がくせいが |さんにんしか |いません。', r: 'kyoushitsu ni|gakusei ga|sannin shika|imasen.', v: 'Trong lớp chỉ có ba học sinh thôi.', k: '教室に学生が三人しかいません。' },
+        { j: 'この みせは |げんきんしか |つかえません。', r: 'kono mise wa|genkin shika|tsukaemasen.', v: 'Tiệm này chỉ nhận tiền mặt thôi.', k: 'この店は現金しか使えません。' },
+        { j: 'にほんごは |すこししか |わかりません。', r: 'nihongo wa|sukoshi shika|wakarimasen.', v: 'Mình chỉ hiểu chút xíu tiếng Nhật thôi.', k: '日本語は少ししか分かりません。' },
+        { j: 'ゆうべは |さんじかんしか |ねて いません。', r: 'yuube wa|sanjikan shika|nete imasen.', v: 'Tối qua mình chỉ ngủ được ba tiếng thôi.', k: '夕べは三時間しか寝ていません。' },
+        { j: 'この バスは |えきまでしか |いきません。', r: 'kono basu wa|eki made shika|ikimasen.', v: 'Xe buýt này chỉ chạy đến ga thôi.', k: 'このバスは駅までしか行きません。' },
+        { j: 'この ことは |あなたにしか |はなして いません。', r: 'kono koto wa|anata ni shika|hanashite imasen.', v: 'Chuyện này mình chỉ kể với bạn thôi đấy.', k: 'このことはあなたにしか話していません。' },
+        { j: 'やすみは |にちようびしか |ありません。', r: 'yasumi wa|nichiyoubi shika|arimasen.', v: 'Mình chỉ được nghỉ mỗi ngày Chủ nhật thôi.', k: '休みは日曜日しかありません。' },
+        { j: 'ケーキが |ひとつしか |のこって いません。', r: 'keeki ga|hitotsu shika|nokotte imasen.', v: 'Bánh kem chỉ còn có một cái thôi à.', k: 'ケーキが一つしか残っていません。' },
+        { j: 'ケーキが |ひとつだけ |のこって います。', r: 'keeki ga|hitotsu dake|nokotte imasu.', v: 'Bánh kem còn đúng một cái. (だけ + câu khẳng định, giọng trung tính)', k: 'ケーキが一つだけ残っています。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['あります。', 'ありました。'], why: 'しか luôn đi với <b>thể phủ định</b>: <b class="jp">ごひゃくえんしか ありません</b> = chỉ có 500 yên thôi.' },
+        { ex: 1, tok: 1, wrong: ['コーヒーをしか', 'コーヒーしかを'], why: 'Trợ từ <b class="jp">を</b> biến mất khi thêm しか: <b class="jp">コーヒーしか のみません</b>.' },
+        { ex: 4, tok: 2, wrong: ['わかります。', 'わかりました。'], why: 'Có しか thì động từ phải ở thể phủ định: <b class="jp">すこししか わかりません</b>.' },
+        { ex: 6, tok: 1, wrong: ['えきしかまで', 'えきをしか'], why: 'Trợ từ <b class="jp">まで</b> được giữ lại và đứng <b>trước</b> しか: <b class="jp">えきまでしか</b>.' },
+        { ex: 7, tok: 1, wrong: ['あなたしかに', 'あなたをしか'], why: 'Trợ từ <b class="jp">に</b> được giữ lại và đứng <b>trước</b> しか: <b class="jp">あなたにしか</b>.' },
+      ],
+      talk: [
+        { sit: 'Bạn bè rủ đi ăn ở nhà hàng đắt tiền, nhưng trong ví bạn chỉ còn 500 yên:', a: 0, wrong: [['さいふに ごひゃくえんしか あります。', 'saifu ni gohyaku en shika arimasu.'], ['さいふに ごひゃくえんだけ ありません。', 'saifu ni gohyaku en dake arimasen.']] },
+        { sit: 'Ở nhà bạn Nhật, mẹ bạn ấy mời bạn ăn sáng. Bạn ngại ngùng nói buổi sáng bạn chỉ uống cà phê:', a: 1, wrong: [['あさは コーヒーを しか のみません。', 'asa wa koohii o shika nomimasen.'], ['あさは コーヒーしか のみます。', 'asa wa koohii shika nomimasu.']] },
+        { sit: 'Một người Nhật nói rất nhanh với bạn. Bạn xin lỗi vì chỉ hiểu chút ít tiếng Nhật:', a: 4, wrong: [['にほんごは すこししか わかります。', 'nihongo wa sukoshi shika wakarimasu.'], ['にほんごは すこしだけ わかりません。', 'nihongo wa sukoshi dake wakarimasen.']] },
+        { sit: 'Bạn làm thêm ở một quán nhỏ. Khách đưa thẻ tín dụng, bạn báo quán chỉ nhận tiền mặt:', a: 3, wrong: [['この みせは げんきんしか つかえます。', 'kono mise wa genkin shika tsukaemasu.'], ['この みせは げんきんを しか つかえません。', 'kono mise wa genkin o shika tsukaemasen.']] },
+        { sit: 'Bạn kể một bí mật cho bạn thân và dặn là chỉ kể với mỗi bạn ấy thôi:', a: 7, wrong: [['この ことは あなたしかに はなして いません。', 'kono koto wa anata shika ni hanashite imasen.'], ['この ことは あなたにしか はなして います。', 'kono koto wa anata ni shika hanashite imasu.']] },
+        { sit: 'Đồng nghiệp hỏi sao trông bạn mệt thế. Bạn nói tối qua chỉ ngủ được ba tiếng:', a: 5, wrong: [['ゆうべは さんじかんしか ねて います。', 'yuube wa sanjikan shika nete imasu.'], ['ゆうべは さんじかんを しか ねて いません。', 'yuube wa sanjikan o shika nete imasen.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです), phải… cách nói hằng ngày (〜ないと いけません), thì có… nhưng… (〜ことは 〜が), vì… nên… lịch sự (〜ので), trong lúc còn… / nhân lúc… (〜うちに), suốt lúc… / trong lúc… (〜あいだ・〜あいだに), trường hợp… thì… (〜ばあいは)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151', 'g152', 'g153', 'g154', 'g155', 'g156'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです), phải… cách nói hằng ngày (〜ないと いけません), thì có… nhưng… (〜ことは 〜が), vì… nên… lịch sự (〜ので), trong lúc còn… / nhân lúc… (〜うちに), suốt lúc… / trong lúc… (〜あいだ・〜あいだに), trường hợp… thì… (〜ばあいは), chỉ… thôi (〜しか 〜ません)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151', 'g152', 'g153', 'g154', 'g155', 'g156', 'g157'],
   });
 })(window.SJ);
