@@ -62,6 +62,7 @@
  *  - g157: Chỉ… thôi 〜しか 〜ません (しか + phủ định, が・を biến mất, に・まで giữ lại trước しか, quá khứ 〜ませんでした, phân biệt với だけ)
  *  - g158: Đúng lúc… thì… 〜ところに・〜ところへ・〜ところを (〜ようと した・〜て いる・〜た + ところに, việc từ ngoài xen vào, ところを + bị động / 〜て もらう, おいそがしい ところ、すみません, phân biệt với 〜ところです và 〜とき)
  *  - g159: Thử… xem sao? 〜たら どうですか (thể た + ら どうですか gợi ý nhẹ, 〜て みたら どうですか, lịch sự 〜たら いかがですか, thân mật 〜たら どう？, không khuyên người trên, giọng gắt thành trách móc, phân biệt với 〜た ほうが いいです và 〜ませんか)
+ *  - g160: Uống trà hay gì đó nhé? N + でも (rủ / mời nhẹ nhàng, thay を・が, giữ に trước でも にちようびにでも, 〜でも いかがですか, từ để hỏi + でも = bất cứ, phân biệt với でも ngay cả của g92 và でも、đầu câu)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -2565,10 +2566,51 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn bè gợi ý bạn nên nghỉ ngơi một chút. Bạn thấy hợp lý và đồng ý:', a: 8, wrong: [['いいえ、そう します。', 'iie, sou shimasu.'], ['そうですね。そう しました。', 'sou desu ne. sou shimashita.']] },
       ],
     },
+    g160: {
+      title: 'Uống trà hay gì đó nhé?', jp: '〜でも (おちゃでも)', icon: 'tea',
+      goal: 'Rủ rê, mời mọc nhẹ nhàng bằng N + でも = "… hay gì đó", "… chẳng hạn": おちゃでも のみませんか (mình uống trà hay gì đó nhé?), コーヒーでも いかがですか, giữ に trước でも (にちようびにでも), từ để hỏi + でも = bất cứ… (なんでも・いつでも), và phân biệt với でも "dù là / ngay cả" của g92',
+      pattern: { parts: [['Danh từ', 'n'], ['でも', 'p', 'demo'], ['〜ませんか / 〜ましょうか / いかがですか', 'e']], mean: '… hay gì đó / … chẳng hạn (rủ, mời nhẹ nhàng)' },
+      points: [
+        '<b class="jp">N + でも</b> khi rủ hay mời = "<b>… hay gì đó</b>", "<b>… chẳng hạn</b>". Mình nêu ra <b>một ví dụ</b> cho nhẹ nhàng, không bắt buộc phải đúng thứ đó: <span class="jp">おちゃ<b>でも</b> のみませんか</span> (mình uống trà hay gì đó nhé?). Người Nhật rất hay nói vậy để lời rủ <b>mềm</b> hơn, người nghe dễ nhận lời.',
+        'でも thay chỗ cho <b class="jp">を</b> và <b class="jp">が</b>: không nói <span class="jp">おちゃを でも</span>, chỉ nói <span class="jp">おちゃでも</span>. Còn <b class="jp">に・へ</b> thì <b>giữ lại</b> và đứng trước でも: <span class="jp">にちようび<b>にでも</b> あいましょう</span> (gặp nhau vào chủ nhật chẳng hạn nhé).',
+        'Câu hay đi cùng: <b class="jp">〜ませんか</b> (rủ), <b class="jp">〜ましょうか</b> (đề nghị), <b class="jp">〜は いかがですか</b> → <b class="jp">〜でも いかがですか</b> (mời lịch sự), <b class="jp">〜て ください</b>: <span class="jp">ざっしでも よんで いて ください</span> (cứ đọc tạp chí hay gì đó nhé). <b>Từ để hỏi + でも</b> = "<b>bất cứ</b>…": <span class="jp">なんでも・いつでも・どこでも・だれでも</span>.',
+        'So sánh: <b class="jp">こどもでも わかります</b> (g92) = "<b>ngay cả</b> trẻ con cũng hiểu" — đó là でも "dù là / ngay cả", không phải rủ rê. Còn <b class="jp">でも、</b> đứng <b>đầu câu</b> = "nhưng mà". Khi muốn <b>đúng</b> thứ đó (không phải ví dụ) thì dùng を như bình thường: <span class="jp">この くすりを のんで ください</span>.',
+      ],
+      tip: 'Mẹo nhớ: tưởng tượng bạn cầm <b>tách trà</b> mời bạn: "Uống trà <b>hay gì đó</b> nhé?" — でも như một cái khay mời, đặt lên đó món gì cũng được. Câu "ruột": <b class="jp">おちゃでも のみませんか。</b>',
+      ex: [
+        { j: 'おちゃでも |のみませんか。', r: 'ocha demo|nomimasen ka.', v: 'Mình uống trà hay gì đó nhé?', k: 'お茶でも飲みませんか。' },
+        { j: 'えいがでも |みに いきませんか。', r: 'eiga demo|mi ni ikimasen ka.', v: 'Mình đi xem phim hay gì đó không?', k: '映画でも見に行きませんか。' },
+        { j: 'コーヒーでも |いかがですか。', r: 'koohii demo|ikaga desu ka.', v: 'Anh / chị dùng cà phê hay gì đó nhé?', k: 'コーヒーでもいかがですか。' },
+        { j: 'こんどの にちようびにでも |あいましょう。', r: 'kondo no nichiyoubi ni demo|aimashou.', v: 'Mình gặp nhau vào chủ nhật tới chẳng hạn nhé.', k: '今度の日曜日にでも会いましょう。' },
+        { j: 'ひるごはんでも |いっしょに |たべませんか。', r: 'hirugohan demo|issho ni|tabemasen ka.', v: 'Mình cùng ăn trưa hay gì đó không?', k: '昼ご飯でも一緒に食べませんか。' },
+        { j: 'まって いる あいだ、|ざっしでも |よんで いて ください。', r: 'matte iru aida,|zasshi demo|yonde ite kudasai.', v: 'Trong lúc chờ, bạn cứ đọc tạp chí hay gì đó nhé.', k: '待っている間、雑誌でも読んでいてください。' },
+        { j: 'なんでも |いいですよ。', r: 'nan demo|ii desu yo.', v: 'Cái gì cũng được mà.', k: '何でもいいですよ。' },
+        { j: 'いつでも |あそびに きて ください。', r: 'itsu demo|asobi ni kite kudasai.', v: 'Lúc nào cũng được, cứ đến chơi nhé.', k: 'いつでも遊びに来てください。' },
+        { j: 'あついですね。|ジュースでも |のみましょうか。', r: 'atsui desu ne.|juusu demo|nomimashou ka.', v: 'Nóng nhỉ. Mình uống nước ép hay gì đó nhé?', k: '暑いですね。ジュースでも飲みましょうか。' },
+        { j: 'ええ、|いいですね。', r: 'ee,|ii desu ne.', v: 'Ừ, hay đấy.', k: 'ええ、いいですね。' },
+        { j: 'この かんじは |こどもでも |よめます。', r: 'kono kanji wa|kodomo demo|yomemasu.', v: 'Chữ Kanji này ngay cả trẻ con cũng đọc được. (でも = ngay cả, như g92)', k: 'この漢字は子供でも読めます。' },
+      ],
+      fill: [
+        { ex: 0, tok: 0, wrong: ['おちゃを でも', 'おちゃしか'], why: 'でも thay chỗ cho を, nên chỉ nói <b class="jp">おちゃでも</b>. しか phải đi với thể phủ định 〜ません.' },
+        { ex: 3, tok: 0, wrong: ['こんどの にちようびでもに', 'こんどの にちようびを でも'], why: '<b class="jp">に</b> được giữ lại và đứng <b>trước</b> でも: <b class="jp">にちようびにでも</b>.' },
+        { ex: 5, tok: 1, wrong: ['ざっしを でも', 'ざっしでは'], why: 'Nêu một ví dụ nhẹ nhàng "tạp chí hay gì đó": <b class="jp">ざっしでも</b> (không giữ を).' },
+        { ex: 6, tok: 0, wrong: ['なにか', 'なにも'], why: 'Từ để hỏi + でも = "bất cứ": <b class="jp">なんでも いいです</b> = cái gì cũng được.' },
+        { ex: 8, tok: 1, wrong: ['ジュースを でも', 'ジュースしか'], why: 'Rủ nhẹ nhàng "nước ép hay gì đó": <b class="jp">ジュースでも のみましょうか</b>.' },
+      ],
+      talk: [
+        { sit: 'Tan học, bạn muốn rủ bạn cùng lớp đi uống gì đó cho thư giãn. Bạn nói nhẹ nhàng:', a: 0, wrong: [['おちゃを でも のみませんか。', 'ocha o demo nomimasen ka.'], ['おちゃしか のみませんか。', 'ocha shika nomimasen ka.']] },
+        { sit: 'Khách đến nhà chơi. Bạn lịch sự mời khách dùng cà phê:', a: 2, wrong: [['コーヒーでも いかがでしたか。', 'koohii demo ikaga deshita ka.'], ['コーヒーを でも いかがですか。', 'koohii o demo ikaga desu ka.']] },
+        { sit: 'Bạn muốn hẹn bạn thân gặp nhau, chưa chắc ngày nào, chỉ gợi ý chủ nhật tới:', a: 3, wrong: [['こんどの にちようびでもに あいましょう。', 'kondo no nichiyoubi demo ni aimashou.'], ['こんどの にちようびを でも あいましょう。', 'kondo no nichiyoubi o demo aimashou.']] },
+        { sit: 'Bạn bè hỏi bạn muốn ăn món gì. Món nào bạn cũng thích:', a: 6, wrong: [['なにか いいですよ。', 'nani ka ii desu yo.'], ['なにも いいですよ。', 'nani mo ii desu yo.']] },
+        { sit: 'Chia tay bạn mới quen, bạn muốn nói: lúc nào rảnh cứ đến nhà chơi nhé.', a: 7, wrong: [['なんでも あそびに きて ください。', 'nan demo asobi ni kite kudasai.'], ['いつにでも あそびに きて ください。', 'itsu ni demo asobi ni kite kudasai.']] },
+        { sit: 'Trời nóng quá. Bạn đề nghị cả nhóm uống nước ép hay gì đó:', a: 8, wrong: [['あついですね。ジュースしか のみましょうか。', 'atsui desu ne. juusu shika nomimashou ka.'], ['あついですね。ジュースを でも のみましょうか。', 'atsui desu ne. juusu o demo nomimashou ka.']] },
+        { sit: 'Bạn giải thích rằng chữ Kanji này dễ, ngay cả trẻ con cũng đọc được:', a: 10, wrong: [['この かんじは こどもしか よめます。', 'kono kanji wa kodomo shika yomemasu.'], ['この かんじは こどもが でも よめます。', 'kono kanji wa kodomo ga demo yomemasu.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
-    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです), phải… cách nói hằng ngày (〜ないと いけません), thì có… nhưng… (〜ことは 〜が), vì… nên… lịch sự (〜ので), trong lúc còn… / nhân lúc… (〜うちに), suốt lúc… / trong lúc… (〜あいだ・〜あいだに), trường hợp… thì… (〜ばあいは), chỉ… thôi (〜しか 〜ません), đúng lúc… thì… (〜ところに・〜ところへ・〜ところを), thử… xem sao? (〜たら どうですか)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151', 'g152', 'g153', 'g154', 'g155', 'g156', 'g157', 'g158', 'g159'],
+    desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです), phải… cách nói hằng ngày (〜ないと いけません), thì có… nhưng… (〜ことは 〜が), vì… nên… lịch sự (〜ので), trong lúc còn… / nhân lúc… (〜うちに), suốt lúc… / trong lúc… (〜あいだ・〜あいだに), trường hợp… thì… (〜ばあいは), chỉ… thôi (〜しか 〜ません), đúng lúc… thì… (〜ところに・〜ところへ・〜ところを), thử… xem sao? (〜たら どうですか), … hay gì đó / chẳng hạn (〜でも)',
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151', 'g152', 'g153', 'g154', 'g155', 'g156', 'g157', 'g158', 'g159', 'g160'],
   });
 })(window.SJ);
