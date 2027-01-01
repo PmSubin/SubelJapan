@@ -69,6 +69,7 @@
  *  - g164: Ước gì… / Giá mà… thì hay biết mấy 〜ば いいのに・〜たら いいのに (điều ước khác thực tế, thể ば / たら, い ければ・かったら, N / な だったら, phủ định なければ, khuyên nhẹ người khác, phân biệt với 〜ば よかった g126 và 〜と いいですね)
  *  - g165: Bảo / nhắn ai làm gì 〜ように いいます・〜ように つたえて ください (thể từ điển / thể ない + ように, người được bảo đi với に, bị bảo 〜ように いわれました, nhờ nhắn khi gọi điện, たのみます・ちゅういします, phân biệt với trích nguyên lời 「〜て ください」と いいました)
  *  - g166: Không thể nào… 〜はずが ありません (thể thường / N の / な + はずが ありません, はずは ありません, thân mật はず ないよ, phân biệt với 〜ない はずです: động từ trước để thể khẳng định)
+ *  - g167: Nhờ đừng làm… 〜ないで くれませんか・〜ないで もらえませんか・〜ないで いただけませんか (thể ない + で, thân mật 〜ないで くれる？, nói lý do trước cho mềm, phân biệt với 〜て くれませんか và 〜ないで ください)
  * Quy ước như các file data-talk-*.js: j tách cụm bằng "|", cách sau mỗi cụm (分かち書き), r cùng số cụm với j,
  * k là câu có Kanji; fill.tok là cụm cần điền; talk.a là số thứ tự câu mẫu hoặc [chữ, romaji, nghĩa].
  * Bài mới của chặng này nhớ thêm vào SJ.TALK_LEVELS (js/data-grammar.js) để hiện trong Lộ trình ngữ pháp.
@@ -2853,10 +2854,49 @@ window.SJ = window.SJ || {};
         { sit: 'Bạn bè bảo chủ nhật này trung tâm thương mại chắc vắng lắm. Bạn không tin:', a: 4, wrong: [['にちようびの デパートが しずかの はずが ありません。', 'nichiyoubi no depaato ga shizuka no hazu ga arimasen.'], ['にちようびの デパートが しずかだ はずが ありません。', 'nichiyoubi no depaato ga shizuka da hazu ga arimasen.']] },
       ],
     },
+    g167: {
+      title: 'Nhờ đừng làm… 〜ないで くれませんか', jp: '〜ないで くれませんか', icon: 'hand',
+      goal: 'Nhờ người khác ĐỪNG làm một việc thật mềm mỏng: thể ない + で + くれませんか / もらえませんか / いただけませんか (ここで たばこを すわないで くれませんか), thân mật 〜ないで くれる？, thêm lý do trước cho mềm, phân biệt với 〜て くれませんか (nhờ làm) và 〜ないで ください',
+      pattern: { parts: [['Động từ thể ない', 'v'], ['で', 'p', 'de'], ['くれませんか・もらえませんか・いただけませんか', 'p', 'kuremasen ka / moraemasen ka / itadakemasen ka']], mean: 'Bạn / anh chị đừng … giúp mình được không?' },
+      points: [
+        '<b class="jp">〜ないで くれませんか</b> = "bạn <b>đừng</b> … giúp mình được không?". Dùng khi muốn nhờ ai <b>thôi, đừng</b> làm một việc, nghe mềm hơn lời bảo <span class="jp">〜ないで ください</span> (g59). Cách ghép: <b>thể ない + で</b> rồi thêm câu nhờ: <span class="jp">すう → すわない → <b>すわないで くれませんか</b></span>, <span class="jp">する → <b>しないで</b></span>, <span class="jp">たべる → <b>たべないで</b></span>.',
+        'Có 3 mức lịch sự giống bài nhờ giúp g111: <b class="jp">〜ないで くれる？</b> (bạn bè, người nhà) → <b class="jp">〜ないで くれませんか</b> / <b class="jp">〜ないで もらえませんか</b> (lịch sự) → <b class="jp">〜ないで いただけませんか</b> (lịch sự nhất, với khách hay người trên). Nói <span class="jp">〜ないで もらえますか</span> cũng được, nhưng dạng <span class="jp">〜ませんか</span> nghe nhẹ nhàng hơn.',
+        'Cẩn thận kẻo <b>ngược nghĩa</b>: <span class="jp">たばこを <b>すって</b> くれませんか</span> = "hút thuốc giúp mình nhé" ✗, còn <span class="jp">たばこを <b>すわないで</b> くれませんか</span> = "đừng hút thuốc giúp mình nhé" ✓. Không dùng <span class="jp">〜なくて</span> (<span class="jp">すわなくて くれませんか</span> ✗), và không dùng <span class="jp">あげます</span> hay <span class="jp">いただきます</span> trong câu nhờ.',
+        'Người Nhật hay <b>nói lý do trước</b> cho mềm: <span class="jp"><b>さむいので</b>、まどを あけないで もらえませんか</span>, hoặc mở đầu bằng <span class="jp"><b>すみませんが</b>、</span>. Người được nhờ thường đáp <span class="jp">あ、すみません。</span> hay <span class="jp">はい、わかりました。</span> Với người trên, đừng dùng <span class="jp">くれる？</span> mà dùng <b class="jp">いただけませんか</b>.',
+      ],
+      tip: 'Mẹo nhớ: <span class="jp">ないで</span> = "<b>đừng</b>", <span class="jp">くれませんか</span> = "<b>giúp mình nhé?</b>" → ghép lại là "đừng … giúp mình nhé?". Hình dung <b>bàn tay giơ lên "dừng lại"</b> nhưng kèm nụ cười. Câu "ruột": <b class="jp">ここで たばこを すわないで くれませんか。</b>',
+      ex: [
+        { j: 'ここで |たばこを |すわないで |くれませんか。', r: 'koko de|tabako o|suwanaide|kuremasen ka.', v: 'Bạn đừng hút thuốc ở đây được không?', k: 'ここでたばこを吸わないでくれませんか。' },
+        { j: 'よる |おそく |でんわ しないで |もらえませんか。', r: 'yoru|osoku|denwa shinaide|moraemasen ka.', v: 'Bạn đừng gọi điện vào lúc khuya được không?', k: '夜遅く電話しないでもらえませんか。' },
+        { j: 'としょかんで |おおきい |こえで |はなさないで |くれませんか。', r: 'toshokan de|ookii|koe de|hanasanaide|kuremasen ka.', v: 'Bạn đừng nói to trong thư viện được không?', k: '図書館で大きい声で話さないでくれませんか。' },
+        { j: 'この |ことは |だれにも |いわないで |くれませんか。', r: 'kono|koto wa|dare ni mo|iwanaide|kuremasen ka.', v: 'Chuyện này bạn đừng nói với ai được không?', k: 'このことは誰にも言わないでくれませんか。' },
+        { j: 'しゃしんを |とらないで |いただけませんか。', r: 'shashin o|toranaide|itadakemasen ka.', v: 'Xin quý khách vui lòng đừng chụp ảnh được không ạ?', k: '写真を撮らないでいただけませんか。' },
+        { j: 'あしたは |おくれないで |くれる？', r: 'ashita wa|okurenaide|kureru?', v: 'Mai đừng đến muộn nhé? (thân mật)', k: '明日は遅れないでくれる？' },
+        { j: 'わたしの |ケーキを |たべないで |くれる？', r: 'watashi no|keeki o|tabenaide|kureru?', v: 'Đừng ăn bánh kem của chị nhé? (thân mật)', k: '私のケーキを食べないでくれる？' },
+        { j: 'さむいので、|まどを |あけないで |もらえませんか。', r: 'samui node,|mado o|akenaide|moraemasen ka.', v: 'Mình thấy lạnh, nên bạn đừng mở cửa sổ được không?', k: '寒いので、窓を開けないでもらえませんか。' },
+        { j: 'ここに |じてんしゃを |とめないで |いただけませんか。', r: 'koko ni|jitensha o|tomenaide|itadakemasen ka.', v: 'Xin anh chị đừng để xe đạp ở đây được không ạ?', k: 'ここに自転車を止めないでいただけませんか。' },
+        { j: 'すみません、|せきを |けらないで |もらえますか。', r: 'sumimasen,|seki o|keranaide|moraemasu ka.', v: 'Xin lỗi, anh đừng đá vào ghế được không ạ?', k: 'すみません、席を蹴らないでもらえますか。' },
+      ],
+      fill: [
+        { ex: 0, tok: 2, wrong: ['すわなくて', 'すって'], why: 'Nhờ đừng làm: <b>thể ない + で</b> → <b class="jp">すわないで</b> くれませんか. すって くれませんか lại thành "hút giúp mình".' },
+        { ex: 3, tok: 3, wrong: ['いいないで', 'いあないで'], why: 'Động từ đuôi う đổi う → わ: いう → いわない → <b class="jp">いわないで</b>.' },
+        { ex: 4, tok: 2, wrong: ['いただきませんか', 'あげませんか'], why: 'Nhờ lịch sự nhất dùng thể khả năng <b class="jp">いただけませんか</b>. Không dùng いただきます hay あげます để nhờ.' },
+        { ex: 1, tok: 2, wrong: ['でんわ すないで', 'でんわ しなくて'], why: 'する → しない → <b class="jp">しないで</b>: でんわ しないで もらえませんか.' },
+        { ex: 6, tok: 3, wrong: ['あげる？', 'もらう？'], why: 'Nhờ bạn bè, người nhà cho thân mật: <b class="jp">〜ないで くれる？</b>.' },
+      ],
+      talk: [
+        { sit: 'Người bên cạnh hút thuốc ở chỗ không được hút. Bạn nhờ nhẹ nhàng:', a: 0, wrong: [['ここで たばこを すって くれませんか。', 'koko de tabako o sutte kuremasen ka.'], ['ここで たばこを すわなくて くれませんか。', 'koko de tabako o suwanakute kuremasen ka.']] },
+        { sit: 'Bạn vừa kể một bí mật cho bạn thân và muốn bạn ấy giữ kín:', a: 3, wrong: [['この ことは だれにも いって くれませんか。', 'kono koto wa dare ni mo itte kuremasen ka.'], ['この ことは だれにも いわないで あげませんか。', 'kono koto wa dare ni mo iwanaide agemasen ka.']] },
+        { sit: 'Bạn làm ở bảo tàng, thấy một vị khách đang chụp ảnh. Bạn nhắc thật lịch sự:', a: 4, wrong: [['しゃしんを とって いただけませんか。', 'shashin o totte itadakemasen ka.'], ['しゃしんを とらないで いただきませんか。', 'shashin o toranaide itadakimasen ka.']] },
+        { sit: 'Trong rạp chiếu phim, người ngồi sau cứ đá vào ghế của bạn:', a: 9, wrong: [['すみません、せきを けって もらえますか。', 'sumimasen, seki o kette moraemasu ka.'], ['すみません、せきを けないで もらいますか。', 'sumimasen, seki o kenaide moraimasu ka.']] },
+        { sit: 'Em gái hay ăn vụng bánh kem của bạn trong tủ lạnh. Bạn dặn em:', a: 6, wrong: [['わたしの ケーキを たべて くれる？', 'watashi no keeki o tabete kureru?'], ['わたしの ケーキを たべないで あげる？', 'watashi no keeki o tabenaide ageru?']] },
+        { q: 'まどを あけても いいですか。', qr: 'mado o aketemo ii desu ka?', qv: 'Bạn cùng lớp hỏi: Mình mở cửa sổ được không? — Bạn đang thấy lạnh.', a: 7, wrong: [['さむいので、まどを あけて もらえませんか。', 'samui node, mado o akete moraemasen ka.'], ['さむいので、まどを あけないで もらいませんか。', 'samui node, mado o akenaide moraimasen ka.']] },
+      ],
+    },
   });
   SJ.TALK_UNITS && SJ.TALK_UNITS.push({
     id: 'tq13', title: 'Nâng cao', jp: 'もっと じょうずに', icon: 'gradcap', color: '#f2546b',
     desc: 'Ngữ pháp N4 khi đã vững thể て · ない · た: nếu… thì (たら), dù… vẫn (ても), làm được (thể khả năng), định làm (thể ý chí), lỡ… mất rồi (てしまう), cho & nhận, điều kiện (ば・なら), làm sẵn (ておく), nghe nói (そうです), hình như (ようです・みたいです), vậy mà (のに), vừa… lại còn… (〜し), bị / được (thể bị động), bắt / cho làm (thể sai khiến), nhờ giúp & cảm ơn (〜て くれませんか・もらえませんか), để mà (〜ために・〜ように), chắc chắn là (〜はずです), sắp / đang / vừa mới (〜ところです), quyết định làm (〜ことに します・〜ことに なります), kính ngữ cơ bản (いらっしゃいます・めしあがります・おります), khiêm nhường ngữ (まいります・もうします・いたします), kính ngữ おっしゃいます・ごらんに なります・なさいます, kính ngữ dạng お〜に なります・お〜ください, khiêm nhường ngữ dạng お〜します・ご〜します, câu hỏi lồng (〜か・〜か どうか), có lẽ (〜かもしれません), … cũng không sao (〜ても かまいません), mong ai đó làm (〜て ほしいです), dễ / khó làm (〜やすい・〜にくい), giá mà… thì tốt rồi (〜ば よかった), đã làm được rồi (〜ように なります), nghe đồn là / đúng chất (〜らしいです), cố gắng giữ thói quen (〜ように して います), không… mà… (〜ずに・〜ないで), bắt đầu / xong / liên tục (〜はじめます・〜おわります・〜つづけます), cứ để nguyên (〜まま), càng… càng… (〜ば 〜ほど), ai đó đang muốn (〜たがって います), định / cố làm (〜ようと します), toàn là / vừa mới (〜ばかり), đôi khi có lúc (〜る ことが あります), kể lại lời người khác (〜って), N tên là… (〜と いう N), giống như… (〜の ような・〜みたいな), làm cho… trở nên… (〜く します・〜に します), đi rồi về / dần dần (〜て いきます・〜て きます), bảo nhẹ làm… đi (〜なさい), hỏi nên làm thế nào (〜ば いいですか・〜たら いいですか), bao lâu một lần (〜に 〜かい・〜おきに・〜ごとに), đã được làm sẵn (〜て あります), hễ… là… (〜と), cách làm… (〜かた), việc… (〜のは・〜のが・〜のを), mừng vì đã / may mà (〜て よかったです), phải… cách nói hằng ngày (〜ないと いけません), thì có… nhưng… (〜ことは 〜が), vì… nên… lịch sự (〜ので), trong lúc còn… / nhân lúc… (〜うちに), suốt lúc… / trong lúc… (〜あいだ・〜あいだに), trường hợp… thì… (〜ばあいは), chỉ… thôi (〜しか 〜ません), đúng lúc… thì… (〜ところに・〜ところへ・〜ところを), thử… xem sao? (〜たら どうですか), … hay gì đó / chẳng hạn (〜でも), nào là… nào là… thân mật (〜とか 〜とか), nhờ có… / tại vì… (〜おかげで・〜せいで), làm mãi mà vẫn… / dù có… hay không (〜ても 〜ても), ước gì… (〜ば いいのに・〜たら いいのに), bảo / nhắn ai làm gì (〜ように いいます・〜ように つたえて ください), không thể nào… (〜はずが ありません)',
-    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151', 'g152', 'g153', 'g154', 'g155', 'g156', 'g157', 'g158', 'g159', 'g160', 'g161', 'g162', 'g163', 'g164', 'g165', 'g166'],
+    lessons: ['g91', 'g92', 'g93', 'g94', 'g95', 'g96', 'g103', 'g104', 'g105', 'g106', 'g107', 'g108', 'g109', 'g110', 'g111', 'g112', 'g113', 'g114', 'g115', 'g116', 'g117', 'g118', 'g119', 'g120', 'g121', 'g122', 'g123', 'g124', 'g125', 'g126', 'g127', 'g128', 'g129', 'g130', 'g131', 'g132', 'g133', 'g134', 'g135', 'g136', 'g137', 'g138', 'g139', 'g140', 'g141', 'g142', 'g143', 'g144', 'g145', 'g146', 'g147', 'g148', 'g149', 'g150', 'g151', 'g152', 'g153', 'g154', 'g155', 'g156', 'g157', 'g158', 'g159', 'g160', 'g161', 'g162', 'g163', 'g164', 'g165', 'g166', 'g167'],
   });
 })(window.SJ);
